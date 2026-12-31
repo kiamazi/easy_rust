@@ -1,0 +1,688 @@
+<!DOCTYPE HTML>
+<html lang="fa" class="light sidebar-visible" dir="rtl">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>مجموعه‌های دیگر - Easy Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="custom-72cbebc2.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-6319c31a.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-343e02ae.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Easy Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="مجموعههای-دیگر"><a class="header" href="#مجموعههای-دیگر">مجموعه‌های دیگر</a></h1>
+<p>تایپ‌های مجموعه‌ای زیادی در Rust وجود دارند. می‌توانید آنها را در مستندات کتابخانه استاندارد در این آدرس: <a href="https://doc.rust-lang.org/beta/std/collections/">https://doc.rust-lang.org/beta/std/collections/</a> ببینید. این صفحه توضیحات خوبی برای چرایی استفاده از هر کدام از تایپ‌ها دارد، بنابراین اگر نمی‌دانید چه مجموعه‌ای را می‌خواهید، سری به این صفحه بزنید. این مجموعه‌ها همه در <code>std::collections</code> کتابخانه استاندارد هستند. بهترین راه برای استفاده از آن‌ها، استفاده از عبارت <code>use</code> برای <code>import</code> کردن آن‌هاست، همانطور که با <code>enum</code>ها انجام دادیم.</p>
+<p>ما با <code>HashMap</code> شروع می‌کنیم، که بسیار رایج است.</p>
+<h2 id="hashmap-و-btreemap"><a class="header" href="#hashmap-و-btreemap">HashMap (و BTreeMap)</a></h2>
+<p>‫HashMap مجموعه‌ای است که از <strong>کلید</strong>ها و <strong>مقدار</strong>ها ساخته شده است. شما از کلید برای جستجوی مقداری که با کلید مطابقت دارد استفاده می‌کنید. می‌توانید یک <code>HashMap</code> جدید را با <code>HashMap::new()</code> ایجاد و از <code>.insert(key, value)</code> برای افزودن یک کلید-مقدار استفاده کنید.</p>
+<p>در نظر داشته باشید که <code>HashMap</code> مجموعه‌ی مرتب شده یا دارای ترتیب ثابت نیست، بنابراین اگر همه کلیدهای یک <code>HashMap</code> را با هم چاپ کنید، احتمالا هر بار با ترتیب متفاوتی چاپ می‌شوند. بیایید با هم یک مثال را ببینیم:</p>
+<pre class="playground"><code class="language-rust">use std::collections::HashMap; // This is so we can just write HashMap instead of std::collections::HashMap every time
+
+struct City {
+    name: String,
+    population: HashMap&lt;u32, u32&gt;, // This will have the year and the population for the year
+}
+
+fn main() {
+
+    let mut tallinn = City {
+        name: "Tallinn".to_string(),
+        population: HashMap::new(), // So far the HashMap is empty
+    };
+
+    tallinn.population.insert(1372, 3_250); // insert three dates
+    tallinn.population.insert(1851, 24_000);
+    tallinn.population.insert(2020, 437_619);
+
+
+    for (year, population) in tallinn.population { // The HashMap is HashMap&lt;u32, u32&gt; so it returns a two items each time
+        println!("In the year {} the city of {} had a population of {}.", year, tallinn.name, population);
+    }
+}</code></pre>
+<p>ممکن است این را چاپ کند:</p>
+<pre><code class="language-text">In the year 1372 the city of Tallinn had a population of 3250.
+In the year 2020 the city of Tallinn had a population of 437619.
+In the year 1851 the city of Tallinn had a population of 24000.
+</code></pre>
+<p>یا شاید این چاپ شود:</p>
+<pre><code class="language-text">In the year 1851 the city of Tallinn had a population of 24000.
+In the year 2020 the city of Tallinn had a population of 437619.
+In the year 1372 the city of Tallinn had a population of 3250.
+</code></pre>
+<p>همان‌طور که می‌بینید که هیچ ترتیب ثابتی در کار نیست.</p>
+<p>اگر <code>HashMap</code>ی می‌خواهید که بتوانید آن را مرتب کنید، می‌توانید از <code>BTreeMap</code> استفاده کنید. در واقع آنها بسیار شبیه یکدیگر هستند، بنابراین ما می‌توانیم به سرعت <code>HashMap</code> خود را به یک <code>BTreeMap</code> تغییر دهیم. می‌بینید که تقریبا همان کد است:</p>
+<pre class="playground"><code class="language-rust">use std::collections::BTreeMap; // Just change HashMap to BTreeMap
+
+struct City {
+    name: String,
+    population: BTreeMap&lt;u32, u32&gt;, // Just change HashMap to BTreeMap
+}
+
+fn main() {
+
+    let mut tallinn = City {
+        name: "Tallinn".to_string(),
+        population: BTreeMap::new(), // Just change HashMap to BTreeMap
+    };
+
+    tallinn.population.insert(1372, 3_250);
+    tallinn.population.insert(1851, 24_000);
+    tallinn.population.insert(2020, 437_619);
+
+    for (year, population) in tallinn.population {
+        println!("In the year {} the city of {} had a population of {}.", year, tallinn.name, population);
+    }
+}</code></pre>
+<p>اکنون همیشه چاپ خواهد شد:</p>
+<pre><code class="language-text">In the year 1372 the city of Tallinn had a population of 3250.
+In the year 1851 the city of Tallinn had a population of 24000.
+In the year 2020 the city of Tallinn had a population of 437619.
+</code></pre>
+<p>بیایید به <code>HashMap</code> برگردیم.</p>
+<p>با قرار دادن نام کلید در براکت‌های مربعی <code>[ ]</code> می‌توانید مقداری که آن کلید در <code>HashMap</code> ذخیره کرده را دریافت کنید. در مثال بعدی، مقدار کلید <code>Bielefeld</code> را که <code>Germany</code> است، به دست می‌آوریم. اما مراقب باشید، زیرا در صورت وجود نداشتن کلید، برنامه از کار می‌افتد. برای مثال، اگر بنویسید <code>println!("{:?}", city_hashmap["Bielefeldd"]);</code> برنامه از کار خواهد افتاد، زیرا کلید <code>Bielefeldd</code> وجود ندارد.</p>
+<p>اگر مطمئن نیستید که یک کلید وجود دارد، می‌توانید از <code>.get()</code> استفاده کنید که یک <code>Option</code> را برمی‌گرداند. اگر وجود داشته باشد، <code>Some(value)</code> خواهد بود، و در غیر این صورت به جای خراب کردن برنامه، <code>None</code> را دریافت خواهید کرد. به همین دلیل <code>.get()</code> راه امن‌تری برای دریافت مقدار از <code>HashMap</code> است.</p>
+<pre class="playground"><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let canadian_cities = vec!["Calgary", "Vancouver", "Gimli"];
+    let german_cities = vec!["Karlsruhe", "Bad Doberan", "Bielefeld"];
+
+    let mut city_hashmap = HashMap::new();
+
+    for city in canadian_cities {
+        city_hashmap.insert(city, "Canada");
+    }
+    for city in german_cities {
+        city_hashmap.insert(city, "Germany");
+    }
+
+    println!("{:?}", city_hashmap["Bielefeld"]);
+    println!("{:?}", city_hashmap.get("Bielefeld"));
+    println!("{:?}", city_hashmap.get("Bielefeldd"));
+}</code></pre>
+<p>این را چاپ خواهد کرد:</p>
+<pre><code class="language-text">"Germany"
+Some("Germany")
+None
+</code></pre>
+<p>این به این دلیل است که <em>Bielefeld</em> وجود دارد، اما <em>Bielefeldd</em> وجود ندارد.</p>
+<p>اگر کلیدی از قبل در یک <code>HashMap</code> وجود داشته باشد و سعی کنید دوباره کلیدی با همان نام را اضافه کنید، مقدار قبلی کلید بازنویسی خواهد شد:</p>
+<pre class="playground"><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let mut book_hashmap = HashMap::new();
+
+    book_hashmap.insert(1, "L'Allemagne Moderne");
+    book_hashmap.insert(1, "Le Petit Prince");
+    book_hashmap.insert(1, "섀도우 오브 유어 스마일");
+    book_hashmap.insert(1, "Eye of the World");
+
+    println!("{:?}", book_hashmap.get(&amp;1));
+}</code></pre>
+<p>این کد <code>Some("Eye of the World")</code> را چاپ می‌کند، زیرا آخرین موردی بود که از <code>.insert()</code> برای آن استفاده کردید.</p>
+<p>بررسی وجود یک ورودی آسان است، می‌توانید با <code>.get()</code> نتیجه‌ی <code>Option</code> پاسخ را بررسی کنید:</p>
+<pre class="playground"><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let mut book_hashmap = HashMap::new();
+
+    book_hashmap.insert(1, "L'Allemagne Moderne");
+
+    if book_hashmap.get(&amp;1).is_none() { // is_none() returns a bool: true if it's None, false if it's Some
+        book_hashmap.insert(1, "Le Petit Prince");
+    }
+
+    println!("{:?}", book_hashmap.get(&amp;1));
+}</code></pre>
+<p>این <code>Some("L\'Allemagne Moderne")</code> را چاپ می کند زیرا از قبل کلیدی برای <code>1</code> وجود داشت، بنابراین ما <code>Le Petit Prince</code> را وارد نکردیم.</p>
+<p>‫<code>HashMap</code> یک متد بسیار جالب به نام <code>.entry()</code> دارد که قطعا می‌خواهید آن را امتحان کنید. با آن می‌توانید سعی کنید یک ورودی را بررسی کنید، اگر کلید از قبل وجود داشت مقدار آن را بر می‌گرداند و اگر از قبل وجود نداشت می‌توانید از متدی دیگری مانند <code>.or_insert()</code> برای درج مقدار کلید استفاده کنید. بخش جالب این است که در پاسخ، یک reference قابل تغییر به شما بر می‌گرداند که در صورت نیاز مقدار ذخیره شده را تغییر دهید.</p>
+<p>اولین مثال ما کدی است که در آن هر بار که عنوان کتاب را در <code>HashMap</code> وارد می‌کنیم، اگر آن عنوان وجود نداشت، <code>true</code> را به عنوان مقدار به آن اختصاص می‌دهیم.</p>
+<p>بیایید تصور کنیم که یک کتابخانه داریم و می‌خواهیم وضعیت کتاب‌هایمان را پیگیری کنیم.</p>
+<pre class="playground"><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let book_collection = vec!["L'Allemagne Moderne", "Le Petit Prince", "Eye of the World", "Eye of the World"]; // Eye of the World appears twice
+
+    let mut book_hashmap = HashMap::new();
+
+    for book in book_collection {
+        book_hashmap.entry(book).or_insert(true);
+    }
+    for (book, true_or_false) in book_hashmap {
+        println!("Do we have {}? {}", book, true_or_false);
+    }
+}</code></pre>
+<p>این را چاپ می‌کند:</p>
+<pre><code class="language-text">Do we have Eye of the World? true
+Do we have Le Petit Prince? true
+Do we have L'Allemagne Moderne? true
+</code></pre>
+<p>اما این دقیقا همان چیزی نیست که ما می خواهیم. شاید بهتر باشد تعداد کتاب ها را بشماریم تا بدانیم از <em>Eye of the World</em> دو نسخه داریم. ابتدا بیایید ببینیم <code>.entry()</code> و <code>.or_insert()</code> چه می‌کنند. <code>.entry()</code> در واقع یک <code>enum</code> به نام <code>Entry</code> برمی‌گرداند:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>pub fn entry(&amp;mut self, key: K) -&gt; Entry&lt;K, V&gt; // 🚧
+<span class="boring">}</span></code></pre>
+<p><a href="https://doc.rust-lang.org/std/collections/hash_map/enum.Entry.html">این صفحه‌ی مستندات Entry است</a>. اینجا یک نسخه ساده از کد را داریم. <code>K</code> به معنای کلید(Key) و <code>V</code> به معنای مقدار(Value) است.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+use std::collections::hash_map::*;
+
+enum Entry&lt;K, V&gt; {
+    Occupied(OccupiedEntry&lt;K, V&gt;),
+    Vacant(VacantEntry&lt;K, V&gt;),
+}
+<span class="boring">}</span></code></pre>
+<p>وقتی <code>.or_insert()</code> را فراخوانی می‌کنیم، به enum نگاه می‌کند و تصمیم می‌گیرد که چه کاری انجام دهد.</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>fn or_insert(self, default: V) -&gt; &amp;mut V { // 🚧
+    match self {
+        Occupied(entry) =&gt; entry.into_mut(),
+        Vacant(entry) =&gt; entry.insert(default),
+    }
+}
+<span class="boring">}</span></code></pre>
+<p>بخش جالب این است که یک reference قابل تغییر <code>mut</code> را برمی‌گرداند: <code>&amp;mut V</code>. به این معنی که می‌توانید از <code>let</code> برای پیوست کردن آن به یک متغیر استفاده کنید، و با تغییر مقدار متغیر، مقدار را در <code>HashMap</code> نیز تغییر دهید. حالا کد مثال قبلی را اصلاح می‌کنیم، اگر ورودی مورد نظر وجود نداشته باشد، برای هر کتاب یک عدد 0 درج می کنیم. و اگر ورودی از قبل موجود باشد، برای افزایش تعداد از <code>+= 1</code> در reference استفاده می‌کنیم. حالا کد ما به این شکل در می‌آید:</p>
+<pre class="playground"><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let book_collection = vec!["L'Allemagne Moderne", "Le Petit Prince", "Eye of the World", "Eye of the World"];
+
+    let mut book_hashmap = HashMap::new();
+
+    for book in book_collection {
+        let return_value = book_hashmap.entry(book).or_insert(0); // return_value is a mutable reference. If nothing is there, it will be 0
+        *return_value +=1; // Now return_value is at least 1. And if there was another book, it will go up by 1
+    }
+
+    for (book, number) in book_hashmap {
+        println!("{}, {}", book, number);
+    }
+}</code></pre>
+<p>بخش مهم عبارت است از <code>let return_value = book_hashmap.entry(book).or_insert(0);</code>. اگر <code>let</code> را بردارید، <code>book_hashmap.entry(book).or_insert(0)</code> را دریافت خواهید کرد. بدون <code>let</code> پاسخی که بر می‌گردد هیچ اهمیتی ندارد: 0 را وارد می کند و هیچ کس reference قابل تغییر به این مقدار را نمی‌گیرد. بنابراین ما آن را به <code>return_value</code> متصل می کنیم تا بتوانیم 0 را نگه داریم. سپس مقدار را، 1 واحد افزایش می‌دهیم، که به همین دلیل، مقدار حداقل برای هر کتابی که وارد لیست <code>HashMap</code> ما می‌شود 1 خواهد بود. به همین ترتیب وقتی <code>.entry()</code> دوباره به <em>Eye of the World</em> بر می‌خورد، چون کلید از قبل وجود داشته، مقدار جدیدی برای آن وارد نمی‌کند و یک reference تغییر پذیر به مقدار قبلی را بر می‌گرداند، <code>&amp;mut 1</code> و ما آن را به 2 افزایش می‌دهیم، و در نهایت این خروجی را چاپ می‌کند:</p>
+<pre><code class="language-text">L'Allemagne Moderne, 1
+Le Petit Prince, 1
+Eye of the World, 2
+</code></pre>
+<p>همچنین می‌توانید کارهای دیگری را با <code>.or_insert()</code> انجام دهید، مانند insert کردن یک vec به عنوان Value و سپس push کردن به آن vec. بیایید تصور کنیم که از مردان و زنان در خیابان پرسیده‌ایم که درباره یک سیاستمدار چه فکری می‌کنند و از آنها بخواهیم از 0 تا 10 به او امتیاز بدهند. سپس می‌خواهیم اعداد را کنار هم بگذاریم تا ببینیم آیا آن سیاستمدار در بین مردان محبوبیت بیشتری دارد یا زنان. کد ما می‌تواند به این شکل باشد:</p>
+<pre class="playground"><code class="language-rust">use std::collections::HashMap;
+
+fn main() {
+    let data = vec![ // This is the raw data
+        ("male", 9),
+        ("female", 5),
+        ("male", 0),
+        ("female", 6),
+        ("female", 5),
+        ("male", 10),
+    ];
+
+    let mut survey_hash = HashMap::new();
+
+    for item in data { // This gives a tuple of (&amp;str, i32)
+        survey_hash.entry(item.0).or_insert(Vec::new()).push(item.1); // This pushes the number into the Vec inside
+    }
+
+    for (male_or_female, numbers) in survey_hash {
+        println!("{:?}: {:?}", male_or_female, numbers);
+    }
+}</code></pre>
+<p>این را چاپ می‌کند:</p>
+<pre><code class="language-text">"female", [5, 6, 5]
+"male", [9, 0, 10]
+</code></pre>
+<p>خط مهم این است: <code>survey_hash.entry(item.0).or_insert(Vec::new()).push(item.1);</code>. اگر با «female» مواجه شد، بررسی می کند که آیا کلید «female» از قبل در <code>HashMap</code> وجود دارد یا نه. اگر نه، این کلید را می‌سازد و یک <code>Vec::new()</code> به عنوان مقدار آن وارد می‌کند، و بعد از آن امتیاز سیاستمدار را به وکتور ساخته شده push می‌کند. اما اگر کلید «female» از قبل در <code>HashMap</code> وجود داشت، یک Vec جدید به عنوان مقدار وارد نمی‌کند و تنها عدد امتیاز را به وکتور push می‌کند.</p>
+<h2 id="hashset-و-btreeset"><a class="header" href="#hashset-و-btreeset">HashSet و BTreeSet</a></h2>
+<p>یک <code>HashSet</code> در واقع یک <code>HashMap</code> است که فقط کلید دارد. در بالای <a href="https://doc.rust-lang.org/std/collections/struct.HashSet.html">صفحه HashSet</a> به این شکل آن را  توضیح می‌دهد:</p>
+<pre><code class="language-text">A hash set implemented as a HashMap where the value is ().
+</code></pre>
+<p>«یک پیاده سازی از HashMap که مقدار در آن () است.» بنابراین یک <code>HashMap</code> است با کلیدهایش، اما بدون مقدار برای کلید‌ها.</p>
+<p>اگر فقط می‌خواهید بدانید که آیا یک کلید وجود دارد یا وجود ندارد، اغلب از <code>HashSet</code> استفاده می‌کنید.</p>
+<p>تصور کنید که 100 عدد تصادفی دارید و هر عدد بین 1 تا 100 است. اگر کدی برای ساختن این اعداد بنویسید، احتمال دارد که برخی از اعداد بیش از یک بار ظاهر شوند، در حالی که برخی دیگر اصلا ظاهر نمی‌شوند. حالا اگر آنها را در <code>HashSet</code> قرار دهید، لیستی غیر تکراری و یکتا از تمام اعداد ظاهر شده خواهید داشت.</p>
+<pre class="playground"><code class="language-rust">use std::collections::HashSet;
+
+fn main() {
+    let many_numbers = vec![
+        94, 42, 59, 64, 32, 22, 38, 5, 59, 49, 15, 89, 74, 29, 14, 68, 82, 80, 56, 41, 36, 81, 66,
+        51, 58, 34, 59, 44, 19, 93, 28, 33, 18, 46, 61, 76, 14, 87, 84, 73, 71, 29, 94, 10, 35, 20,
+        35, 80, 8, 43, 79, 25, 60, 26, 11, 37, 94, 32, 90, 51, 11, 28, 76, 16, 63, 95, 13, 60, 59,
+        96, 95, 55, 92, 28, 3, 17, 91, 36, 20, 24, 0, 86, 82, 58, 93, 68, 54, 80, 56, 22, 67, 82,
+        58, 64, 80, 16, 61, 57, 14, 11];
+
+    let mut number_hashset = HashSet::new();
+
+    for number in many_numbers {
+        number_hashset.insert(number);
+    }
+
+    let hashset_length = number_hashset.len(); // The length tells us how many numbers are in it
+    println!("There are {} unique numbers, so we are missing {}.", hashset_length, 100 - hashset_length);
+
+    // Let's see what numbers we are missing
+    let mut missing_vec = vec![];
+    for number in 0..100 {
+        if number_hashset.get(&amp;number).is_none() { // If .get() returns None,
+            missing_vec.push(number);
+        }
+    }
+
+    print!("It does not contain: ");
+    for number in missing_vec {
+        print!("{} ", number);
+    }
+}</code></pre>
+<p>این را چاپ می‌کند:</p>
+<pre><code class="language-text">There are 66 unique numbers, so we are missing 34.
+It does not contain: 1 2 4 6 7 9 12 21 23 27 30 31 39 40 45 47 48 50 52 53 62 65 69 70 72 75 77 78 83 85 88 97 98 99
+</code></pre>
+<p>یک <code>BTreeSet</code> شبیه <code>HashSet</code> است، به همان شکلی که <code>BTreeMap</code> شبیه به <code>HashMap</code> است. اگر کلیدهای ذخیره شده در یک <code>HashSet</code> را چاپ کنیم، نمی‌دانیم ترتیب آن چگونه خواهد بود:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>for entry in number_hashset { // 🚧
+    print!("{} ", entry);
+}
+<span class="boring">}</span></code></pre>
+<p>شاید این را چاپ کند، شاید هم نه:</p>
+<pre><code class="language-text">67 28 42 25 95 59 87 11 5 81 64 34 8 15 13 86 10 89 63 93 49 41 46 57 60 29 17 22 74 34 8 15 13 86 10 89 63 93 49 41 46 57 60 29 17 22 74 34 8 6 11 6 35 90 56 54 91 19 94 44 3 0 68 80 51 92 24 20 82 26 58 33 55 96 37 66 79 73
+</code></pre>
+<p>اما تقریبا هرگز دوبار آن را با یک ترتیب چاپ نخواهد کرد.</p>
+<p>در اینجا نیز، اگر به ترتیب ثابت نیاز دارید، می‌توانید <code>HashSet</code> خود را به <code>BTreeSet</code> تغییر دهید. در کد ما، فقط باید دو تغییر ایجاد کنیم تا از <code>HashSet</code> به یک <code>BTreeSet</code> سوئیچ کنیم.</p>
+<pre class="playground"><code class="language-rust">use std::collections::BTreeSet; // Change HashSet to BTreeSet
+
+fn main() {
+    let many_numbers = vec![
+        94, 42, 59, 64, 32, 22, 38, 5, 59, 49, 15, 89, 74, 29, 14, 68, 82, 80, 56, 41, 36, 81, 66,
+        51, 58, 34, 59, 44, 19, 93, 28, 33, 18, 46, 61, 76, 14, 87, 84, 73, 71, 29, 94, 10, 35, 20,
+        35, 80, 8, 43, 79, 25, 60, 26, 11, 37, 94, 32, 90, 51, 11, 28, 76, 16, 63, 95, 13, 60, 59,
+        96, 95, 55, 92, 28, 3, 17, 91, 36, 20, 24, 0, 86, 82, 58, 93, 68, 54, 80, 56, 22, 67, 82,
+        58, 64, 80, 16, 61, 57, 14, 11];
+
+    let mut number_btreeset = BTreeSet::new(); // Change HashSet to BTreeSet
+
+    for number in many_numbers {
+        number_btreeset.insert(number);
+    }
+    for entry in number_btreeset {
+        print!("{} ", entry);
+    }
+}</code></pre>
+<p>اکنون مجموعه‌ی ما همیشه به همین ترتیب چاپ می‌شود:</p>
+<pre><code class="language-text">0 3 5 8 10 11 13 14 15 16 17 18 19 20 22 24 25 26 28 29 32 33 34 35 36 37 38 41 42 43 49 49 5 60 61 63 64 66 67 68 71 73 74 76 79 80 81 82 84 86 87 89 90 91 92 93 94 95 96
+</code></pre>
+<h2 id="binaryheap"><a class="header" href="#binaryheap">BinaryHeap</a></h2>
+<p>‫<code>BinaryHeap</code> یک تایپ مجموعه‌ای جالب است، زیرا اغلب نامرتب است اما در عین حال کمی نظم دارد. بزرگ‌ترین آیتم را در جلو نگه می‌دارد، اما سایر موارد به هر ترتیبی می‌توانند باشند.</p>
+<p>بیایید مانند مثال‌های قبل از یک لیست از اعداد برای مثال استفاده کنیم:</p>
+<pre class="playground"><code class="language-rust">use std::collections::BinaryHeap;
+
+fn show_remainder(input: &amp;BinaryHeap&lt;i32&gt;) -&gt; Vec&lt;i32&gt; { // This function shows the remainder in the BinaryHeap. Actually an iterator would be
+                                                         // faster than a function - we will learn them later.
+    let mut remainder_vec = vec![];
+    for number in input {
+        remainder_vec.push(*number)
+    }
+    remainder_vec
+}
+
+fn main() {
+    let many_numbers = vec![0, 5, 10, 15, 20, 25, 30]; // These numbers are in order
+
+    let mut my_heap = BinaryHeap::new();
+
+    for number in many_numbers {
+        my_heap.push(number);
+    }
+
+    while let Some(number) = my_heap.pop() { // .pop() returns Some(number) if a number is there, None if not. It pops from the front
+        println!("Popped off {}. Remaining numbers are: {:?}", number, show_remainder(&amp;my_heap));
+    }
+}</code></pre>
+<p>این چاپ می‌شود:</p>
+<pre><code class="language-text">Popped off 30. Remaining numbers are: [25, 15, 20, 0, 10, 5]
+Popped off 25. Remaining numbers are: [20, 15, 5, 0, 10]
+Popped off 20. Remaining numbers are: [15, 10, 5, 0]
+Popped off 15. Remaining numbers are: [10, 0, 5]
+Popped off 10. Remaining numbers are: [5, 0]
+Popped off 5. Remaining numbers are: [0]
+Popped off 0. Remaining numbers are: []
+</code></pre>
+<p>می‌توانید ببینید که عدد در اندیس 0 همیشه بزرگترین عدد است: 25، 20، 15، 10، 5، سپس 0. اما اندیس‌های دیگر در هر تکرار متفاوتند.</p>
+<p>یک مثال خوب برای نشان دادن استفاده از <code>BinaryHeap</code>، مدیریت لیستی از کارهایی است که باید انجام شوند. در اینجا یک <code>BinaryHeap&lt;(u8, &amp;str)&gt;</code> ایجاد می‌کنیم که در آن <code>u8</code> یک عدد برای مشخص کردن درجه اهمیت کار است. <code>&amp;str</code> شرحی از کارهایی است که باید انجام داد.</p>
+<pre class="playground"><code class="language-rust">use std::collections::BinaryHeap;
+
+fn main() {
+    let mut jobs = BinaryHeap::new();
+
+    // Add jobs to do throughout the day
+    jobs.push((100, "Write back to email from the CEO"));
+    jobs.push((80, "Finish the report today"));
+    jobs.push((5, "Watch some YouTube"));
+    jobs.push((70, "Tell your team members thanks for always working hard"));
+    jobs.push((30, "Plan who to hire next for the team"));
+
+    while let Some(job) = jobs.pop() {
+        println!("You need to: {}", job.1);
+    }
+}</code></pre>
+<p>همیشه همین خروجی را چاپ می‌کند:</p>
+<pre><code class="language-text">You need to: Write back to email from the CEO
+You need to: Finish the report today
+You need to: Tell your team members thanks for always working hard
+You need to: Plan who to hire next for the team
+You need to: Watch some YouTube
+</code></pre>
+<h2 id="vecdeque"><a class="header" href="#vecdeque">VecDeque</a></h2>
+<p>‫<code>VecDeque</code> یک <code>Vec</code> است که مناسب برای بیرون کشیدن آیتم‌ها از آن هم از ابتدای لیست و هم انتهای لیست است. شاید مهم‌ترین دلیل وجود تایپ مجموعه‌ای <code>VecDeque</code> در Rust، این باشد که <code>Vec</code> برای بیرون کشیدن آخرین آیتم از آن عالی عمل می‌کند، اما در بیرون کشیدن اولین آیتم از آن چندان عالی نیست. وقتی از <code>.pop()</code> روی <code>Vec</code> استفاده می‌کنید، فقط آخرین مورد در سمت راست را حذف می‌کند و هیچ چیز دیگری جابه‌جا نمی‌شود. اما اگر آن را از قسمت دیگری بردارید، همه موارد سمت راست از یک موقعیت به سمت چپ منتقل می شوند. می‌توانید این را در توضیحات <code>.remove()</code> ببینید:</p>
+<pre><code class="language-text">Removes and returns the element at position index within the vector, shifting all elements after it to the left.
+</code></pre>
+<p>عنصر را از ایندکس مشخص شده در وکتور حذف و به عنوان پاسخ برمی‌گرداند، و همه عناصر بعد از آن را به چپ منتقل می‌کند.</p>
+<p>بنابراین اگر این کار را انجام دهید:</p>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut my_vec = vec![9, 8, 7, 6, 5];
+    my_vec.remove(0);
+}</code></pre>
+<p><code>9</code> را حذف می کند. <code>8</code> از ایندکس 1 به ایندکس 0، <code>7</code> از ایندکس 2 به 1 و غیره منتقل می‌شود. یک پارکینگ بزرگ را تصور کنید که هر بار که یک ماشین از آن خارج می‌شود، تمام ماشین‌های سمت راست آن باید جابه‌جا شوند.</p>
+<p>برای مثال، کد زیر برای کامپیوتر یعنی <strong>خیلی</strong> کار برای انجام. در واقع، اگر آن را در Playground اجرا کنید، احتمالا از کار دست می‌کشد زیرا کار بسیار زیادی است.</p>
+<pre class="playground"><code class="language-rust">fn main() {
+    let mut my_vec = vec![0; 600_000];
+    for i in 0..600000 {
+        my_vec.remove(0);
+    }
+}</code></pre>
+<p>این یک <code>Vec</code> از 600,000 (ششصدهزار) صفر است. هر بار که از <code>remove(0)</code> روی آن استفاده می‌کنید، هر صفر باقی‌مانده در لیست، یک فاصله به سمت چپ حرکت می‌کند. و البته آن‌را 600,000 بار انجام می‌دهد.</p>
+<p>اما لازم نیست در مورد این مشکل هنگام کار با <code>VecDeque</code> نگران باشید. معمولا کمی کندتر از <code>Vec</code> است، اما اگر مجبور باشید کارها را در هر دو طرف انجام دهید، بسیار سریع‌تر است. شما فقط می‌توانید از <code>VecDeque::from</code> با یک <code>Vec</code> برای ساختن آن استفاده کنید. بعد از یک اصلاح کوچک، کد ما در بالا به شکل زیر در می‌آید:</p>
+<pre class="playground"><code class="language-rust">use std::collections::VecDeque;
+
+fn main() {
+    let mut my_vec = VecDeque::from(vec![0; 600000]);
+    for i in 0..600000 {
+        my_vec.pop_front(); // pop_front is like .pop but for the front
+    }
+}</code></pre>
+<p>اکنون بسیار سریع‌تر است و Playground به جای تسلیم شدن از اجرای آن، در کمتر از یک ثانیه آن‌را انجام خواهد داد.</p>
+<p>در مثال بعدی ما یک <code>Vec</code> از کارهایی برای انجام داریم. سپس یک <code>VecDeque</code> از آن می‌سازیم و از <code>.push_front()</code> برای قرار دادن آنها در جلوی لیست استفاده می‌کنیم، بنابراین اولین آیتمی که اضافه می‌کنیم در سمت راست خواهد ماند. در ضمن هر آیتم یک <code>(&amp;str، bool)</code> است: <code>&amp;str</code> شرح کاری است که می‌خواهیم انجام بدهیم و <code>false</code> به این معنی است که هنوز انجام نشده است. ما از تابع <code>done()</code> برای بیرون آوردن یک آیتم از پشت لیست استفاده می‌کنیم، اما نمی‌خواهیم آن را حذف کنیم. در عوض، <code>false</code> را به <code>true</code> تغییر می‌دهیم و آن را به جلو فشار می‌دهیم تا بتوانیم آن را حفظ کنیم.</p>
+<p>در پایان کد ما به این شکل دیده خواهد شد:</p>
+<pre class="playground"><code class="language-rust">use std::collections::VecDeque;
+
+fn check_remaining(input: &amp;VecDeque&lt;(&amp;str, bool)&gt;) { // Each item is a (&amp;str, bool)
+    for item in input {
+        if item.1 == false {
+            println!("You must: {}", item.0);
+        }
+    }
+}
+
+fn done(input: &amp;mut VecDeque&lt;(&amp;str, bool)&gt;) {
+    let mut task_done = input.pop_back().unwrap(); // pop off the back
+    task_done.1 = true;                            // now it's done - mark as true
+    input.push_front(task_done);                   // put it at the front now
+}
+
+fn main() {
+    let mut my_vecdeque = VecDeque::new();
+    let things_to_do = vec!["send email to customer", "add new product to list", "phone Loki back"];
+
+    for thing in things_to_do {
+        my_vecdeque.push_front((thing, false));
+    }
+
+    done(&amp;mut my_vecdeque);
+    done(&amp;mut my_vecdeque);
+
+    check_remaining(&amp;my_vecdeque);
+
+    for task in my_vecdeque {
+        print!("{:?} ", task);
+    }
+}</code></pre>
+<p>و در خروجی این چاپ خواهد شد:</p>
+<pre><code class="language-text">You must: phone Loki back
+("add new product to list", true) ("send email to customer", true) ("phone Loki back", false)
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="Chapter_31.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="Chapter_33.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="Chapter_31.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="Chapter_33.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="ace-2a3cd908.js"></script>
+        <script src="mode-rust-2c9d5c9a.js"></script>
+        <script src="editor-16ca416c.js"></script>
+        <script src="theme-dawn-4493f9c8.js"></script>
+        <script src="theme-tomorrow_night-9dbe62a9.js"></script>
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

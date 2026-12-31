@@ -1,0 +1,914 @@
+<!DOCTYPE HTML>
+<html lang="fa" class="light sidebar-visible" dir="rtl">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>trait (ویژگی) - Easy Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="custom-72cbebc2.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-6319c31a.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-343e02ae.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Easy Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="trait-ویژگی"><a class="header" href="#trait-ویژگی">trait (ویژگی)</a></h1>
+<p>ما قبلا ویژگی‌ها را دیده‌ایم: <code>Debug</code>, <code>Copy</code> و <code>Clone</code>. این‌ها همگی یک ویژگی هستند. برای دادن یک ویژگی به یک تایپ، باید آن را پیاده‌سازی کنید. از آنجا که بعضی از ویژگی‌ها مانند سه ویژگی قبلی که نام بردیم، بسیار مورد استفاده هستند، برای بسیاری از تایپ‌ها، آن‌ها از قبل پیاده‌سازی شده‌اند. وقتی <code>#[derive(Debug)]</code> را می‌نویسید این اتفاق می‌افتد: شما به‌طور خودکار <code>Debug</code> را پیاده‌سازی می‌کنید.</p>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct MyStruct {
+    number: usize,
+}
+
+fn main() {}</code></pre>
+<p>اما کار برای traitهای دیگر دشوارتر است،  باید آنها را خودمان با <code>impl</code> پیاده‌سازی کنیم. برای مثال، <code>Add</code> (که در <code>std::ops::Add</code> یافت می‌شود) برای اضافه کردن دو چیز استفاده می‌شود. اما Rust دقیقا نمی‌داند که چگونه می‌خواهید چیزها را به هم اضافه کنید، بنابراین باید این را خودتان به او بگویید.</p>
+<pre class="playground"><code class="language-rust">struct ThingsToAdd {
+    first_thing: u32,
+    second_thing: f32,
+}
+
+fn main() {}</code></pre>
+<p>ما می‌توانیم <code>first_thing</code> را به <code>second_thing</code> اضافه کنیم، اما باید اطلاعات بیشتری ارایه کنیم. شاید ما پاسخ را به صورت یک عدد اعشاری <code>f32</code> بخواهیم، چیزی شبیه به این:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+let result = self.second_thing + self.first_thing as f32
+<span class="boring">}</span></code></pre>
+<p>یا شاید یک عدد صحیح <code>u32</code> بخواهیم، مانند این:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+let result = self.second_thing as u32 + self.first_thing
+<span class="boring">}</span></code></pre>
+<p>یا شاید بخواهیم <code>self.first_thing</code> را به شکل یک رشته در کنار <code>self.second_thing</code> قرار دهیم و بگوییم که اگر 55 را به 33.4 اضافه کنیم، انتظار 5533.4 را داریم و نه 88.4.</p>
+<p>پس بیایید ابتدا نحوه ایجاد یک ویژگی را بررسی کنیم. نکته مهمی که باید در مورد <code>trait</code> به خاطر بسپارید این است که آنها در مورد نحوه رفتار هستند. برای ایجاد یک ویژگی، <code>trait</code> را بنویسید و سپس توابع را برای آن ایجاد کنید.</p>
+<pre class="playground"><code class="language-rust">struct Animal { // A simple struct - an Animal only has a name
+    name: String,
+}
+
+trait Dog { // The dog trait gives some functionality
+    fn bark(&amp;self) { // It can bark
+        println!("Woof woof!");
+    }
+    fn run(&amp;self) { // and it can run
+        println!("The dog is running!");
+    }
+}
+
+impl Dog for Animal {} // Now Animal has the trait Dog
+
+fn main() {
+    let rover = Animal {
+        name: "Rover".to_string(),
+    };
+
+    rover.bark(); // Now Animal can use bark()
+    rover.run();  // and it can use run()
+}</code></pre>
+<p>این کد مشکلی ندارد، اما <code>rover</code> که سگ نیست، پس احتمالا ما نمی‌خواهیم با اجرای متد <code>run</code> عبارت «The <strong>dog</strong> is running» چاپ شود. اما اگر بخواهید می‌توانید متدهایی که یک <code>trait</code> به شما می‌دهد را بازنویسی کنید، اما فراموش نکنید که ورودی و خروجی متد بازنویسی شده، باید اعلان(امضا) یکسانی با متد مرجع داشته باشند. این بدان معناست که باید همان چیزهایی را دریافت کند و برگرداند که متد مرجع(قبل از بازنویسی) می‌گرفت و برمی‌گرداند. برای مثال، می‌توانیم متد <code>.run()</code> را تغییر دهیم، اما باید از امضا پیروی کنیم. امضا می‌گوید:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+trait Dog {
+  //......
+  fn run(&amp;self) {
+      println!("The dog is running!");
+  }
+  //......
+<span class="boring">}</span></code></pre>
+<p>اعلان <code> fn run(&amp;self) {</code> به این معنی است که تابع <code>run</code> یک <code>&amp;self</code> را می‌گیرد و چیزی بر نمی‌گرداند. بنابراین شما نمی توانید در بازنویسی این کار را انجام دهید:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>impl Dog for Animal {
+   //......
+  fn run(&amp;self) -&gt; i32 { // ⚠️
+      5
+  }
+  //......
+<span class="boring">}</span></code></pre>
+<p>در اینجا Rust به ما خواهد گفت:</p>
+<pre><code class="language-text">   = note: expected fn pointer `fn(&amp;Animal)`
+              found fn pointer `fn(&amp;Animal) -&gt; i32`
+</code></pre>
+<p>اما ما می‌توانیم این کار را انجام دهیم:</p>
+<pre class="playground"><code class="language-rust">struct Animal { // A simple struct - an Animal only has a name
+    name: String,
+}
+
+trait Dog { // The dog trait gives some functionality
+    fn bark(&amp;self) { // It can bark
+        println!("Woof woof!");
+    }
+    fn run(&amp;self) { // and it can run
+        println!("The dog is running!");
+    }
+}
+
+impl Dog for Animal {
+    fn run(&amp;self) {
+        println!("{} is running!", self.name);
+    }
+}
+
+fn main() {
+    let rover = Animal {
+        name: "Rover".to_string(),
+    };
+
+    rover.bark(); // Now Animal can use bark()
+    rover.run();  // and it can use run()
+}</code></pre>
+<p>اکنون <code>Rover is running!</code> را چاپ می‌کند. دیگر کد ما مشکلی ندارد زیرا ما <code>()</code> را برمی گردانیم، یا همان «هیچ چیز»، و این دقیقا همان چیزی است که این ویژگی از همان اول می‌گفت.</p>
+<p>وقتی در حال نوشتن یک trait هستید، اگر بخواهید می‌توانید فقط امضای یک تابع را بنویسید. اما اگر این کار را انجام دهید، تابع هنگام پیاده‌سازی باید نوشته شود. بیایید آن را امتحان کنیم. اکنون <code>bark()</code> و <code>run()</code> را تغییر می‌دهیم تا فقط وجود آن‌ها را از قبل اعلام کرده باشیم <code>fn bark(&amp;self);</code> و <code>fn run(&amp;self);</code>. این یک تابع کامل نیست، بنابراین هنگام پیاده‌سازی باید آن را بنویسید.</p>
+<pre class="playground"><code class="language-rust">struct Animal {
+    name: String,
+}
+
+trait Dog {
+    fn bark(&amp;self); // bark() says it needs a &amp;self and returns nothing
+    fn run(&amp;self); // run() says it needs a &amp;self and returns nothing.
+                   // So now we have to write them ourselves.
+}
+
+impl Dog for Animal {
+    fn bark(&amp;self) {
+        println!("{}, stop barking!!", self.name);
+    }
+    fn run(&amp;self) {
+        println!("{} is running!", self.name);
+    }
+}
+
+fn main() {
+    let rover = Animal {
+        name: "Rover".to_string(),
+    };
+
+    rover.bark();
+    rover.run();
+}</code></pre>
+<p>بنابراین وقتی یک trait را ایجاد می‌کنید، باید به این فکر کنید که: «کدام توابع را باید از همان ابتدا بنویسم؟ و کدام توابع هنگام پیاده‌سازی مجدد باید نوشته شوند؟» اگر فکر می‌کنید باید هر بار از تابع به‌صورت یکسانی استفاده شود، تابع را از همان ابتدا بنویسید. اما اگر فکر می‌کنید هر بار به‌طور متفاوتی از آن استفاده خواهد شد، فقط امضای تابع را بنویسید.</p>
+<h2 id="پیادهسازی-display"><a class="header" href="#پیادهسازی-display">پیاده‌سازی Display</a></h2>
+<p>بیایید ویژگی Display را برای struct خود پیاده سازی کنیم. ابتدا یک struct ساده می‌سازیم:</p>
+<pre class="playground"><code class="language-rust">struct Cat {
+    name: String,
+    age: u8,
+}
+
+fn main() {
+    let mr_mantle = Cat {
+        name: "Reggie Mantle".to_string(),
+        age: 4,
+    };
+}</code></pre>
+<p>حالا می خواهیم <code>mr_mantle</code> را چاپ کنیم. تخصیص دادن Debug آسان است:</p>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct Cat {
+    name: String,
+    age: u8,
+}
+
+fn main() {
+    let mr_mantle = Cat {
+        name: "Reggie Mantle".to_string(),
+        age: 4,
+    };
+
+    println!("Mr. Mantle is a {:?}", mr_mantle);
+}</code></pre>
+<p>اما چاپ Debug زیباترین راه برای نمایش خروجی نیست:</p>
+<pre><code class="language-text">Mr. Mantle is a Cat { name: "Reggie Mantle", age: 4 }
+</code></pre>
+<p>بنابراین اگر می‌خواهیم خروجی بهتری داشته باشیم، باید <code>Display</code> را برای <code>Cat</code> پیاده‌سازی کنیم. در <a href="https://doc.rust-lang.org/std/fmt/trait.Display.html">https://doc.rust-lang.org/std/fmt/trait.Display.html</a> می توانیم اطلاعات مربوط به Display و یک مثال را ببینیم. می‌گوید:</p>
+<pre class="playground"><code class="language-rust">use std::fmt;
+
+struct Position {
+    longitude: f32,
+    latitude: f32,
+}
+
+impl fmt::Display for Position {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
+        write!(f, "({}, {})", self.longitude, self.latitude)
+    }
+}
+
+fn main() {}</code></pre>
+<p>در مورد برخی از بخش‌های این کد هنوز حرفی نزده‌ایم و آن‌ها را هنوز نمی‌فهمیم، مانند <code>&lt;'_&gt;</code> و آنچه <code>f</code> انجام می‌دهد(نگران نباشید، در بخش‌های بعدی در مورد آن‌ها هم یاد خواهیم گرفت). اما ما sturct را می‌شناسیم و  <code>Position</code> را متوجه می‌شویم: این فقط دو <code>f32</code> است. همچنین می‌دانیم که <code> self.longitude</code>(طول) و <code>self.latitude</code>(عرض) فیلدهای sturct هستند. بیایید به کد خودمان بازگردیم، بنابر چیزی که از مثال دیدیم شاید بتوانیم از کد این مثال برای struct خود با <code>self.name</code> و <code>self.age</code> استفاده کنیم. همچنین، <code>write!</code> هم بسیار شبیه <code>println!</code> است، بنابراین بسیار آشنا است. پس این را می‌نویسیم:</p>
+<pre class="playground"><code class="language-rust">use std::fmt;
+
+struct Cat {
+    name: String,
+    age: u8,
+}
+
+impl fmt::Display for Cat {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
+        write!(f, "{} is a cat who is {} years old.", self.name, self.age)
+    }
+}
+
+fn main() {}</code></pre>
+<p>عالی شد، بیایید تابع <code>fn main()</code> را هم اضافه کنیم. حالا کد ما به شکل زیر است:</p>
+<pre class="playground"><code class="language-rust">use std::fmt;
+
+struct Cat {
+    name: String,
+    age: u8,
+}
+
+impl fmt::Display for Cat {
+  fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
+      write!(f, "{} is a cat who is {} years old.", self.name, self.age)
+  }
+}
+
+fn main() {
+    let mr_mantle = Cat {
+        name: "Reggie Mantle".to_string(),
+        age: 4,
+    };
+
+    println!("{}", mr_mantle);
+}</code></pre>
+<p>موفق شدیم! اکنون وقتی از <code>{}</code> برای چاپ استفاده می‌کنیم، این خروجی را می‌گیریم که خیلی بهتر از قبلی به نظر می‌رسد:</p>
+<pre><code class="language-text">Reggie Mantle is a cat who is 4 years old.
+</code></pre>
+<p>به هر حال، اگر <code>Display</code> را پیاده سازی کنید، sturct شما متد <code>ToString</code> را هم به صورت رایگان دریافت خواهد کرد. دلیلش این است که شما از ماکرو <code>format!</code> برای تابع <code>.fmt()</code> استفاده می‌کنید، که به شما امکان می‌دهد یک <code>String</code> با <code>.to_string()</code> بسازید. بنابراین می‌توانیم کاری شبیه به این انجام دهیم که در آن <code>reggie_mantle</code> را به تابعی که <code>رشته</code> یا هر چیز دیگری می‌خواهد، ارسال کنیم.</p>
+<pre class="playground"><code class="language-rust">use std::fmt;
+struct Cat {
+    name: String,
+    age: u8,
+}
+
+impl fmt::Display for Cat {
+    fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
+        write!(f, "{} is a cat who is {} years old.", self.name, self.age)
+    }
+}
+
+fn print_cats(pet: String) {
+    println!("{}", pet);
+}
+
+fn main() {
+    let mr_mantle = Cat {
+        name: "Reggie Mantle".to_string(),
+        age: 4,
+    };
+
+    print_cats(mr_mantle.to_string()); // Turn him into a String here
+    println!("Mr. Mantle's String is {} letters long.", mr_mantle.to_string().chars().count()); // Turn him into chars and count them
+}</code></pre>
+<p>این خروجی چاپ را چاپ می‌کند:</p>
+<pre><code class="language-text">Reggie Mantle is a cat who is 4 years old.
+Mr. Mantle's String is 42 letters long.
+</code></pre>
+<h2 id="تعیین-رفتار-تایپ-با-کمک-traitها"><a class="header" href="#تعیین-رفتار-تایپ-با-کمک-traitها">تعیین رفتار تایپ با کمک traitها</a></h2>
+<p>چیزی که در مورد traitها باید به خاطر داشت این است که آنها در مورد رفتار چیزی هستند. <code>struct</code> شما چگونه عمل می‌کند؟ چه کاری می‌تواند انجام دهد؟ trait پاسخی برای همین سوال‌هاست. اگر به برخی از traitهایی که تاکنون دیده‌ایم فکر کنید، می‌بینید همه آن‌ها در مورد رفتار هستند: <code>Copy</code> کاری است که یک تایپ می‌تواند انجام دهد. <code>Display</code> نیز کار دیگری است که یک تایپ می‌تواند انجام دهد. <code>ToString</code> یک ویژگی دیگر است، و همچنین کاری است که یک تایپ می تواند انجام دهد: می تواند به یک <code>String</code> تبدیل شود. در ویژگی <code>Dog</code> که قبلا با هم ساختیم، کلمه <em>Dog</em> به معنای کاری نیست که می‌تواند انجام دهید، به این معنی است که متدهایی را ارایه می‌دهد که به Dog توانایی انجام کارهایی را می‌دهد. می‌توانید آن را برای <code>struct Poodle</code> یا <code>struct Beagle</code> پیاده‌سازی کنید و همه آنها متدهای <code>Dog</code> را دریافت می‌کنند.</p>
+<p>بیایید به مثال دیگری نگاه کنیم که حتی بیشتر به رفتار فقط مرتبط است. ما یک بازی فانتزی با چند شخصیت ساده را تصور خواهیم کرد. یکی <code>Monster</code>(هیولا)، دو تای دیگر <code>Wizard</code>(جادوگر) و <code>Ranger</code>(تکاور). <code>Monster</code> فقط <code>health</code>(سلامت) دارد، و ما می توانیم به آن حمله کنیم، دو نفر دیگر هنوز چیزی ندارند. اما ما دو <code>trait</code>(توانایی) برای آن‌ها در نظر میگیریم، یکی <code>FightClose</code> نام دارد و به شما امکان می‌دهد از نزدیک مبارزه کنید. دیگری <code>FightFromDistance</code> است و به شما امکان می‌دهد از راه دور بجنگید. فقط <code>Ranger</code> می تواند از <code>FightFromDistance</code> استفاده کند. کد ما تا اینجا این شکلی به نظر می‌رسد:</p>
+<pre class="playground"><code class="language-rust">struct Monster {
+    health: i32,
+}
+
+struct Wizard {}
+struct Ranger {}
+
+trait FightClose {
+    fn attack_with_sword(&amp;self, opponent: &amp;mut Monster) {
+        opponent.health -= 10;
+        println!(
+            "You attack with your sword. Your opponent now has {} health left.",
+            opponent.health
+        );
+    }
+    fn attack_with_hand(&amp;self, opponent: &amp;mut Monster) {
+        opponent.health -= 2;
+        println!(
+            "You attack with your hand. Your opponent now has {} health left.",
+            opponent.health
+        );
+    }
+}
+impl FightClose for Wizard {}
+impl FightClose for Ranger {}
+
+trait FightFromDistance {
+    fn attack_with_bow(&amp;self, opponent: &amp;mut Monster, distance: u32) {
+        if distance &lt; 10 {
+            opponent.health -= 10;
+            println!(
+                "You attack with your bow. Your opponent now has {} health left.",
+                opponent.health
+            );
+        }
+    }
+    fn attack_with_rock(&amp;self, opponent: &amp;mut Monster, distance: u32) {
+        if distance &lt; 3 {
+            opponent.health -= 4;
+        }
+        println!(
+            "You attack with your rock. Your opponent now has {} health left.",
+            opponent.health
+        );
+    }
+}
+impl FightFromDistance for Ranger {}
+
+fn main() {
+    let radagast = Wizard {};
+    let aragorn = Ranger {};
+
+    let mut uruk_hai = Monster { health: 40 };
+
+    radagast.attack_with_sword(&amp;mut uruk_hai);
+    aragorn.attack_with_bow(&amp;mut uruk_hai, 8);
+}</code></pre>
+<p>خروجی:</p>
+<pre><code class="language-text">You attack with your sword. Your opponent now has 30 health left.
+You attack with your bow. Your opponent now has 20 health left.
+</code></pre>
+<p>در واقع Rust همیشه <code>self</code> را به شکل اتوماتیک به عنوان اولین ورودی به متدهای یک trait ارسال می‌کند، اما در حال حاضر نمی‌توانیم کار زیادی با آن انجام دهیم. دلیلش این است که Rust نمی‌داند trait در آینده برای چه تایپ‌هایی پیاده سازی خواهد شد و آن تایپ چطور از آن استفاده خواهد کرد. این می تواند یک <code>Wizard</code> باشد، می تواند یک <code>Ranger</code> باشد، می‌تواند یک struct جدید به نام <code>Toefocfgetobjtnode</code> یا هر چیز دیگری باشد. برای اینکه به <code>self</code> کمی عملکرد بدهیم، می‌توانیم ویژگی‌های لازم را به <code>trait</code> اضافه کنیم. برای مثال اگر بخواهیم با <code>{:?}</code> آن‌را چاپ کنیم، به <code>Debug</code> نیاز داریم. فقط با نوشتن آن بعد از <code>:</code> (یک دونقطه) می توانید آن را به trait اضافه کنید. بیایید به جادوگر و تکاور خود هم <code>health</code>(سلامتی) بدهیم و به آن‌ها اجازه دهیم با ویژگی <code>Debug</code> هم چاپ شوند. حالا کد ما به شکل زیر است:</p>
+<pre class="playground"><code class="language-rust">struct Monster {
+    health: i32,
+}
+
+#[derive(Debug)] // Now Wizard has Debug
+struct Wizard {
+    health: i32, // Now Wizard has health
+}
+#[derive(Debug)] // So does Ranger
+struct Ranger {
+    health: i32, // So does Ranger
+}
+
+trait FightClose: std::fmt::Debug { // Now a type needs Debug to use FightClose
+    fn attack_with_sword(&amp;self, opponent: &amp;mut Monster) {
+        opponent.health -= 10;
+        println!(
+            "You attack with your sword. Your opponent now has {} health left. You are now at: {:?}", // We can now print self with {:?} because we have Debug
+            opponent.health, &amp;self
+        );
+    }
+    fn attack_with_hand(&amp;self, opponent: &amp;mut Monster) {
+        opponent.health -= 2;
+        println!(
+            "You attack with your hand. Your opponent now has {} health left.  You are now at: {:?}",
+            opponent.health, &amp;self
+        );
+    }
+}
+impl FightClose for Wizard {}
+impl FightClose for Ranger {}
+
+trait FightFromDistance: std::fmt::Debug { // We could also do trait FightFromDistance: FightClose because FightClose needs Debug
+    fn attack_with_bow(&amp;self, opponent: &amp;mut Monster, distance: u32) {
+        if distance &lt; 10 {
+            opponent.health -= 10;
+            println!(
+                "You attack with your bow. Your opponent now has {} health left.  You are now at: {:?}",
+                opponent.health, self
+            );
+        }
+    }
+    fn attack_with_rock(&amp;self, opponent: &amp;mut Monster, distance: u32) {
+        if distance &lt; 3 {
+            opponent.health -= 4;
+        }
+        println!(
+            "You attack with your rock. Your opponent now has {} health left.  You are now at: {:?}",
+            opponent.health, self
+        );
+    }
+}
+impl FightFromDistance for Ranger {}
+
+fn main() {
+    let radagast = Wizard { health: 60 };
+    let aragorn = Ranger { health: 80 };
+
+    let mut uruk_hai = Monster { health: 40 };
+
+    radagast.attack_with_sword(&amp;mut uruk_hai);
+    aragorn.attack_with_bow(&amp;mut uruk_hai, 8);
+}</code></pre>
+<p>خروجی حالا این شکلی خواهد بود:</p>
+<pre><code class="language-text">You attack with your sword. Your opponent now has 30 health left. You are now at: Wizard { health: 60 }
+You attack with your bow. Your opponent now has 20 health left.  You are now at: Ranger { health: 80 }
+</code></pre>
+<p>در یک بازی واقعی شاید بهتر باشد این کد برای عملکرد بهتر، بخش‌های بیشتری داشته باشد و قسمت‌هایی از آن بسته به نوع تایپ بازنویسی شود، این پیام <code>You are now at: Wizard { health: 60 }</code> خیلی جالب به نظر نمی‌رسد و شاید حتی کمی خنده‌دار باشد. به همین دلیل است که متدهای درون traitها معمولا ساده هستند، زیرا شما نمی‌دانید که برای چه تایپی قرار است از آن استفاده کنید. برای مثال نمی‌توانید چیزهایی مانند <code>self.0 += 10</code> را بنویسید. اما این مثال نشان می‌دهد که می‌توانیم از trait های دیگری در درون trait که در حال نوشتن آن هستیم استفاده کنیم. و وقتی این کار را انجام می‌دهیم، متدهایی را به دست می‌آوریم که می‌توانیم از آن‌ها استفاده کنیم.</p>
+<h2 id="اعمال-محدودیت-با-کمک-trait"><a class="header" href="#اعمال-محدودیت-با-کمک-trait">اعمال محدودیت با کمک trait</a></h2>
+<p>یکی دیگر از راه‌های استفاده از یک trait، استفاده از <code>trait bounds</code>(محدودیت‌های ویژگی) است. به معنای «محدودیت‌های اعمال شده توسط یک ویژگی». نوشتن trait محدود کننده آسان است زیرا این trait در واقع به هیچ متد یا هیچ چیز دیگری نیاز ندارد. بیایید کد خود را با چیزی مشابه اما متفاوت بازنویسی کنیم. این بار trait ما هیچ متدی ندارد، اما توابع دیگری داریم که استفاده از آنها نیاز به پیاده شدن یک trait برای تایپ ورودی دارد.</p>
+<pre class="playground"><code class="language-rust">use std::fmt::Debug;  // So we don't have to write std::fmt::Debug every time now
+
+struct Monster {
+    health: i32,
+}
+
+#[derive(Debug)]
+struct Wizard {
+    health: i32,
+}
+#[derive(Debug)]
+struct Ranger {
+    health: i32,
+}
+
+trait Magic{} // No methods for any of these traits. They are just trait bounds
+trait FightClose {}
+trait FightFromDistance {}
+
+impl FightClose for Ranger{} // Each type gets FightClose,
+impl FightClose for Wizard {}
+impl FightFromDistance for Ranger{} // but only Ranger gets FightFromDistance
+impl Magic for Wizard{}  // and only Wizard gets Magic
+
+fn attack_with_bow&lt;T: FightFromDistance + Debug&gt;(character: &amp;T, opponent: &amp;mut Monster, distance: u32) {
+    if distance &lt; 10 {
+        opponent.health -= 10;
+        println!(
+            "You attack with your bow. Your opponent now has {} health left.  You are now at: {:?}",
+            opponent.health, character
+        );
+    }
+}
+
+fn attack_with_sword&lt;T: FightClose + Debug&gt;(character: &amp;T, opponent: &amp;mut Monster) {
+    opponent.health -= 10;
+    println!(
+        "You attack with your sword. Your opponent now has {} health left. You are now at: {:?}",
+        opponent.health, character
+    );
+}
+
+fn fireball&lt;T: Magic + Debug&gt;(character: &amp;T, opponent: &amp;mut Monster, distance: u32) {
+    if distance &lt; 15 {
+        opponent.health -= 20;
+        println!("You raise your hands and cast a fireball! Your opponent now has {} health left. You are now at: {:?}",
+    opponent.health, character);
+    }
+}
+
+fn main() {
+    let radagast = Wizard { health: 60 };
+    let aragorn = Ranger { health: 80 };
+
+    let mut uruk_hai = Monster { health: 40 };
+
+    attack_with_sword(&amp;radagast, &amp;mut uruk_hai);
+    attack_with_bow(&amp;aragorn, &amp;mut uruk_hai, 8);
+    fireball(&amp;radagast, &amp;mut uruk_hai, 8);
+}</code></pre>
+<p>باید چیزی تقریبا شبیه به این چاپ بشود:</p>
+<pre><code class="language-text">You attack with your sword. Your opponent now has 30 health left. You are now at: Wizard { health: 60 }
+You attack with your bow. Your opponent now has 20 health left.  You are now at: Ranger { health: 80 }
+You raise your hands and cast a fireball! Your opponent now has 0 health left. You are now at: Wizard { health: 60 }
+</code></pre>
+<p>بنابراین می‌توانید ببینید که هنگام استفاده از traitها، راه‌های زیادی برای انجام یک کار وجود دارد. همه چیز به این بستگی دارد که چه چیزی برای برنامه‌ای که می‌نویسید بهتر است.</p>
+<p>حال بیایید به نحوه پیاده‌سازی برخی از traitهای اصلی که در Rust استفاده می‌کنید نگاهی بیاندازیم.</p>
+<h2 id="ویژگی-from"><a class="header" href="#ویژگی-from">ویژگی From</a></h2>
+<p>‫<em>From</em> یک ویژگی بسیار راحت برای استفاده است، و شما این را می‌دانید زیرا قبلا آن را بسیار دیده‌اید. با <em>From</em> می‌توانید یک <code>String</code> از یک <code>&amp;str</code> بسازید، یا تایپ‌های مختلف دیگری از بسیاری از تایپ‌های دیگر. به عنوان مثال، <code>Vec</code> از <em>From</em> برای ساخته شدن از موارد زیر استفاده می‌کند:</p>
+<pre><code class="language-text">From&lt;&amp;'_ [T]&gt;
+From&lt;&amp;'_ mut [T]&gt;
+From&lt;&amp;'_ str&gt;
+From&lt;&amp;'a Vec&lt;T&gt;&gt;
+From&lt;[T; N]&gt;
+From&lt;BinaryHeap&lt;T&gt;&gt;
+From&lt;Box&lt;[T]&gt;&gt;
+From&lt;CString&gt;
+From&lt;Cow&lt;'a, [T]&gt;&gt;
+From&lt;String&gt;
+From&lt;Vec&lt;NonZeroU8&gt;&gt;
+From&lt;Vec&lt;T&gt;&gt;
+From&lt;VecDeque&lt;T&gt;&gt;
+</code></pre>
+<p>این‌جا تعداد زیادی <code>Vec::from()</code> داریم که هنوز آن‌ها را امتحان نکرده‌ایم. بیایید چند تا وکتور با آن‌ها بسازیم و ببینیم چه می‌شود.</p>
+<pre class="playground"><code class="language-rust">use std::fmt::Display; // We will make a generic function to print them so we want Display
+
+fn print_vec&lt;T: Display&gt;(input: &amp;Vec&lt;T&gt;) { // Take any Vec&lt;T&gt; if type T has Display
+    for item in input {
+        print!("{} ", item);
+    }
+    println!();
+}
+
+fn main() {
+
+    let array_vec = Vec::from([8, 9, 10]); // Try from an array
+    print_vec(&amp;array_vec);
+
+    let str_vec = Vec::from("What kind of vec will I be?"); // An array from a &amp;str? This will be interesting
+    print_vec(&amp;str_vec);
+
+    let string_vec = Vec::from("What kind of vec will a String be?".to_string()); // Also from a String
+    print_vec(&amp;string_vec);
+}</code></pre>
+<p>اعداد زیر را چاپ می‌کند:</p>
+<pre><code class="language-text">8 9 10
+87 104 97 116 32 107 105 110 100 32 111 102 32 118 101 99 32 119 105 108 108 32 73 32 98 101 63
+87 104 97 116 32 107 105 110 100 32 111 102 32 118 101 99 32 119 105 108 108 32 97 32 83 116 114 105 110 103 32 98 101 63
+</code></pre>
+<p>اگر به تایپ نگاه کنید، وکتور دوم و سوم <code>Vec&lt;u8&gt;</code> است که به معنی بایت‌های <code>&amp;str</code> و <code>String</code> است. همانطور که می‌ببینید <code>From</code> بسیار انعطاف پذیر است و موارد استفاده زیادی دارد. بیایید آن را با تایپ‌های خودمان امتحان کنیم.</p>
+<p>ما دو struct می‌سازیم و سپس <code>From</code> را برای یکی از آنها پیاده‌سازی می‌کنیم. یک struct با نام <code>City</code> و دیگری <code>Country</code> خواهد بود. این کاری است که می‌خواهیم بتوانیم در نهایت انجام دهیم:</p>
+<p><code>let country_name = Country::from(vector_of_cities)</code></p>
+<p>کدی شبیه به این خواهیم داشت:</p>
+<pre class="playground"><code class="language-rust">#[derive(Debug)] // So we can print City
+struct City {
+    name: String,
+    population: u32,
+}
+
+impl City {
+    fn new(name: &amp;str, population: u32) -&gt; Self { // just a new function
+        Self {
+            name: name.to_string(),
+            population,
+        }
+    }
+}
+#[derive(Debug)] // Country also needs to be printed
+struct Country {
+    cities: Vec&lt;City&gt;, // Our cities go in here
+}
+
+impl From&lt;Vec&lt;City&gt;&gt; for Country { // Note: we don't have to write From&lt;City&gt;, we can also do
+                                   // From&lt;Vec&lt;City&gt;&gt;. So we can also implement on a type that
+                                   // we didn't create
+    fn from(cities: Vec&lt;City&gt;) -&gt; Self {
+        Self { cities }
+    }
+}
+
+impl Country {
+    fn print_cities(&amp;self) { // function to print the cities in Country
+        for city in &amp;self.cities {
+            // &amp; because Vec&lt;City&gt; isn't Copy
+            println!("{:?} has a population of {:?}.", city.name, city.population);
+        }
+    }
+}
+
+fn main() {
+    let helsinki = City::new("Helsinki", 631_695);
+    let turku = City::new("Turku", 186_756);
+
+    let finland_cities = vec![helsinki, turku]; // This is the Vec&lt;City&gt;
+    let finland = Country::from(finland_cities); // So now we can use From
+
+    finland.print_cities();
+}</code></pre>
+<p>این را چاپ می‌کند:</p>
+<pre><code class="language-text">"Helsinki" has a population of 631695.
+"Turku" has a population of 186756.
+</code></pre>
+<p>می‌توانید ببینید که <code>From</code> از تایپ‌هایی که شما ایجاد نکرده‌اید مانند <code>Vec</code>یا <code>i32</code> و غیره به راحتی قابل پیاده‌سازی است. در اینجا یک مثال دیگر را می‌بینیم که در آن یک وکتور ایجاد می‌کنیم که دارای دو وکتور است. وکتور اول دارای اعداد زوج و وکتور دوم دارای اعداد فرد است. با <code>From</code> می‌توانید یک وکتور <code>i32</code> به آن بدهید و آن را به یک <code>Vec&lt;Vec&lt;i32&gt;&gt;</code> تبدیل می‌کند: وکتوری که وکتورهایی از <code>i32</code> را در خود جای می‌دهد.</p>
+<pre class="playground"><code class="language-rust">use std::convert::From;
+
+struct EvenOddVec(Vec&lt;Vec&lt;i32&gt;&gt;);
+
+impl From&lt;Vec&lt;i32&gt;&gt; for EvenOddVec {
+    fn from(input: Vec&lt;i32&gt;) -&gt; Self {
+        let mut even_odd_vec: Vec&lt;Vec&lt;i32&gt;&gt; = vec![vec![], vec![]]; // A vec with two empty vecs inside
+                                                                    // This is the return value but first we must fill it
+        for item in input {
+            if item % 2 == 0 {
+                even_odd_vec[0].push(item);
+            } else {
+                even_odd_vec[1].push(item);
+            }
+        }
+        Self(even_odd_vec) // Now it is done so we return it as Self (Self = EvenOddVec)
+    }
+}
+
+fn main() {
+    let bunch_of_numbers = vec![8, 7, -1, 3, 222, 9787, -47, 77, 0, 55, 7, 8];
+    let new_vec = EvenOddVec::from(bunch_of_numbers);
+
+    println!("Even numbers: {:?}\nOdd numbers: {:?}", new_vec.0[0], new_vec.0[1]);
+}</code></pre>
+<p>این را چاپ می‌کند:</p>
+<pre><code class="language-text">Even numbers: [8, 222, 0, 8]
+Odd numbers: [7, -1, 3, 9787, -47, 77, 55, 7]
+</code></pre>
+<p>تایپی مانند <code>EvenOddVec</code> احتمالا به‌عنوان یک تایپ عمومی(جنریک) <code>T</code> بهتر باشد و کارایی بیشتری داشته باشد، چون می‌توانیم از تایپ‌های عددی متفاوتی در آن استفاده کنیم. اگر دوست داشتید برای تمرین، سعی کنید مثال را عمومی کنید.</p>
+<h2 id="گرفتن-یک-string-و-یک-str-در-یک-تابع"><a class="header" href="#گرفتن-یک-string-و-یک-str-در-یک-تابع">گرفتن یک String و یک <code>&amp;str</code> در یک تابع</a></h2>
+<p>گاهی اوقات شما تابعی را می‌خواهید که بتواند هم <code>String</code> و هم <code>&amp;str</code> را بگیرد. شما می‌توانید این کار را با جنریک و ویژگی <code>AsRef</code> انجام دهید. <code>AsRef</code> برای refrence دادن از یک تایپ به تایپ دیگر استفاده می شود. اگر به مستندات <code>String</code> نگاه کنید، می‌بینید که <code>AsRef</code> برای بسیاری از تایپ‌ها دارد:</p>
+<p><a href="https://doc.rust-lang.org/std/string/struct.String.html">https://doc.rust-lang.org/std/string/struct.String.html</a></p>
+<p>بیایید به چندتا از آن‌ها نگاه کنیم.</p>
+<p><code>AsRef&lt;str&gt;</code>:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+impl AsRef&lt;str&gt; for String
+
+fn as_ref(&amp;self) -&gt; &amp;str
+<span class="boring">}</span></code></pre>
+<p><code>AsRef&lt;[u8]&gt;</code>:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+impl AsRef&lt;[u8]&gt; for String
+
+fn as_ref(&amp;self) -&gt; &amp;[u8]
+<span class="boring">}</span></code></pre>
+<p><code>AsRef&lt;OsStr&gt;</code>:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+impl AsRef&lt;OsStr&gt; for String
+
+fn as_ref(&amp;self) -&gt; &amp;OsStr
+<span class="boring">}</span></code></pre>
+<p>می‌ببینید که <code>&amp;self</code> را می‌گیرد و به تایپ دیگری refrence می‌دهد. به این معنی است که اگر نوع T عمومی دارید، می توانید بگویید که این جنریک از نوعی باید باشد که به ویژگی <code>AsRef&lt;str&gt;</code> نیاز دارد. اگر این کار را انجام دهید، می‌تواند یک <code>&amp;str</code> و یا یک <code>String</code> را همزمان به عنوان ورودی قبول کند.</p>
+<p>بیایید با تابع جنریک(عمومی) شروع کنیم. البته این کد هنوز کار نمی‌کند:</p>
+<pre class="playground"><code class="language-rust">fn print_it&lt;T&gt;(input: T) {
+    println!("{}", input) // ⚠️
+}
+
+fn main() {
+    print_it("Please print me");
+}</code></pre>
+<p>کامپایلر Rust می‌گوید: <code>error[E0277]: T doesn't implement std::fmt::Display</code>. که به ما می‌گوید Display توسط T پیاده‌سازی نشده. بیایید کد را اصلاح کنیم:</p>
+<pre class="playground"><code class="language-rust">use std::fmt::Display;
+
+fn print_it&lt;T: Display&gt;(input: T) {
+    println!("{}", input)
+}
+
+fn main() {
+    print_it("Please print me");
+}</code></pre>
+<p>اکنون کار می‌کند و <code>Please print me</code> را چاپ می‌کند. این خوب است، اما T هنوز می‌تواند چیزهای زیادی باشد. با مشخص کردن فقط <code>Display</code> به عنوان ویژگی مورد نیاز T می‌تواند <code>i8</code> یا <code>f32</code> یا هر چیز دیگری با ویژگی Display باشد. بنابراین <code>AsRef&lt;str&gt;</code> را هم اضافه می‌کنیم و اکنون T باید تایپی باشد که هر دو ویژگی <code>AsRef&lt;str&gt;</code> و <code>Display</code> برای آن پیاده‌سازی شده است.</p>
+<pre class="playground"><code class="language-rust">use std::fmt::Display;
+
+fn print_it&lt;T: AsRef&lt;str&gt; + Display&gt;(input: T) {
+    println!("{}", input)
+}
+
+fn main() {
+    print_it("Please print me");
+    print_it("Also, please print me".to_string());
+    // print_it(7); &lt;- This will not print
+}</code></pre>
+<p>اکنون تایپ‌هایی مانند <code>i8</code> را به عنوان ورودی نمی‌پذیرد.</p>
+<p>فراموش نکنید که وقتی معرفی ویژگی‌های پیاده‌سازی شده طولانی شد می‌توانید از <code>where</code> برای نوشتن تابع استفاده کنید. اگر <code>Debug</code> را اضافه کنیم، تعریف تابع به این شکل می‌شود:
+<code>fn print_it&lt;T: AsRef&lt;str&gt; + Display + Debug&gt;(input: T)</code>
+که طولانی و احتمالا زشت است. بنابراین می‌توانیم آن را به این صورت بنویسیم:</p>
+<pre class="playground"><code class="language-rust">use std::fmt::{Debug, Display}; // add Debug
+
+fn print_it&lt;T&gt;(input: T) // Now this line is easy to read
+where
+    T: AsRef&lt;str&gt; + Debug + Display, // and these traits are easy to read
+{
+    println!("{}", input)
+}
+
+fn main() {
+    print_it("Please print me");
+    print_it("Also, please print me".to_string());
+}</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="Chapter_34.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="Chapter_36.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="Chapter_34.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="Chapter_36.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="ace-2a3cd908.js"></script>
+        <script src="mode-rust-2c9d5c9a.js"></script>
+        <script src="editor-16ca416c.js"></script>
+        <script src="theme-dawn-4493f9c8.js"></script>
+        <script src="theme-tomorrow_night-9dbe62a9.js"></script>
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

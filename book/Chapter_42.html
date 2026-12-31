@@ -1,0 +1,543 @@
+<!DOCTYPE HTML>
+<html lang="fa" class="light sidebar-visible" dir="rtl">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>تغییرپذیری داخلی - Easy Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="custom-72cbebc2.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-6319c31a.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-343e02ae.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Easy Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="تغییرپذیری-داخلی"><a class="header" href="#تغییرپذیری-داخلی">تغییرپذیری داخلی</a></h1>
+<h2 id="سلول-cell"><a class="header" href="#سلول-cell">سلول (Cell)</a></h2>
+<p><strong>تغییرپذیری داخلی</strong> یعنی داشتن کمی تغییرپذیری در داخل. به یاد دارید که چگونه در Rust باید برای تغییر یک متغیر از <code>mut</code> استفاده می‌کردیم؟ اما راه‌هایی برای تغییر آنها بدون <code>mut</code> هم وجود دارد. این به لطف راه‌هایی است که Rust دارد تا به شما اجازه دهد با خیال راحت مقادیر داخل یک struct تغییر ناپذیر را تغییر دهید. هر یک از این راه‌ها از قوانینی پیروی می‌کند که اطمینان حاصل می‌کند که تغییر مقادیر همچنان ایمن است.</p>
+<p>ابتدا، اجازه دهید به یک مثال ساده نگاه کنیم که در آن ما می‌خواهیم یک <code>struct</code> به نام <code>PhoneModel</code> را با چندین فیلد بسازیم:</p>
+<pre class="playground"><code class="language-rust">struct PhoneModel {
+    company_name: String,
+    model_name: String,
+    screen_size: f32,
+    memory: usize,
+    date_issued: u32,
+    on_sale: bool,
+}
+
+fn main() {
+    let super_phone_3000 = PhoneModel {
+        company_name: "YY Electronics".to_string(),
+        model_name: "Super Phone 3000".to_string(),
+        screen_size: 7.5,
+        memory: 4_000_000,
+        date_issued: 2020,
+        on_sale: true,
+    };
+
+}</code></pre>
+<p>بهتر است فیلدهای <code>PhoneModel</code> تغییرناپذیر باشند، زیرا نمی‌خواهیم داده‌ها تغییر کنند. برای مثال <code>date_issued</code>(تاریخ ساخت) و <code>screen_size</code>(اندازه صفحه) هرگز تغییر نمی‌کنند.</p>
+<p>اما اینجا یک فیلد به نام <code>on_sale</code>(موجود برای فروش) هم وجود دارد. یک مدل تلفن در ابتدای تولید برای فروش موجود است؟ پاسخ: <code>true</code>، اما بعد از مدتی شرکت فروش آن را متوقف می‌کند. آیا می‌توانیم فقط این یک فیلد را قابل تغییر کنیم؟ چون نمی‌خواهیم <code>let mut super_phone_3000</code> بنویسیم چرا که اگر این کار را انجام دهیم، آنگاه همه فیلدها تغییرپذیر خواهند شد.</p>
+<p>‫Rust راه‌های زیادی برای ایجاد امکان تغییرپذیری ایمن در داخل چیزی دارد که تغییر ناپذیر است. ساده ترین راه <code>Cell</code>(سلول) نام دارد. ابتدا از <code>use std::cell::Cell</code> استفاده می‌کنیم تا بتوانیم هر بار به جای <code>std::cell::Cell</code> فقط بنویسیم <code>Cell</code>.</p>
+<p>سپس <code>on_sale: bool</code> را به <code>on_sale: Cell&lt;bool&gt;</code> تغییر می‌دهیم. حالا این یک bool نیست: یک <code>Cell</code> است که یک <code>bool</code> را در خود جای می‌دهد.</p>
+<p>‫<code>Cell</code> متدی به نام <code>.set()</code> دارد که می‌توانید با آن مقدار را تغییر دهید. ما از <code>.set()</code> برای تغییر <code>on_sale</code> از <code>true</code> به <code>false</code> استفاده می‌کنیم.</p>
+<pre class="playground"><code class="language-rust">use std::cell::Cell;
+
+struct PhoneModel {
+    company_name: String,
+    model_name: String,
+    screen_size: f32,
+    memory: usize,
+    date_issued: u32,
+    on_sale: Cell&lt;bool&gt;,
+}
+
+fn main() {
+    let super_phone_3000 = PhoneModel {
+        company_name: "YY Electronics".to_string(),
+        model_name: "Super Phone 3000".to_string(),
+        screen_size: 7.5,
+        memory: 4_000_000,
+        date_issued: 2020,
+        on_sale: Cell::new(true),
+    };
+
+    // 10 years later, super_phone_3000 is not on sale anymore
+    super_phone_3000.on_sale.set(false);
+}</code></pre>
+<p>‫«Cell» برای همه تایپ‌ها کار می‌کند، اما برای کپی تایپ‌های ساده(copy Types) بهترین کارکرد را دارد زیرا مقادیر را بر می‌گرداند و نه referenceها را. برای مثال، <code>Cell</code> متدی به نام <code>get()</code> برای گرفتن مقدار ذخیره شده دارد که فقط روی تایپ‌های کپی کار می‌کند.</p>
+<p>راه دیگری که می‌توانید استفاده کنید، RefCell است.</p>
+<h2 id="refcell"><a class="header" href="#refcell">RefCell</a></h2>
+<p>‫<code>RefCell</code> روش دیگری برای تغییر مقادیر بدون نیاز به اعلام <code>mut</code> است. این در واقع مخفف «reference cell» است و مانند <code>Cell</code> عمل می‌کند اما به جای کپی از referenceها استفاده می‌کند.</p>
+<p>بیایید یک مثال را ببینیم، ما یک struct به نام <code>User</code> ایجاد خواهیم کرد. تا اینجا می توانید ببینید که شبیه به <code>Cell</code> است:</p>
+<pre class="playground"><code class="language-rust">use std::cell::RefCell;
+
+#[derive(Debug)]
+struct User {
+    id: u32,
+    year_registered: u32,
+    username: String,
+    active: RefCell&lt;bool&gt;,
+    // Many other fields
+}
+
+fn main() {
+    let user_1 = User {
+        id: 1,
+        year_registered: 2020,
+        username: "User 1".to_string(),
+        active: RefCell::new(true),
+    };
+
+    println!("{:?}", user_1.active);
+}</code></pre>
+<p>که <code>RefCell { value: true }</code> را چاپ می‌کند.</p>
+<p>متدهای زیادی برای کار با RefCell وجود دارد. دو مورد از آنها <code>.borrow()</code> و <code>.borrow_mut()</code> هستند. با این متدها می‌توانید همان کاری را که با <code>&amp;</code> و <code>&amp;mut</code> انجام می‌دهید را انجام دهید. قوانین یکسان است:</p>
+<ul>
+<li>قرض گرفتن زیاد مشکلی ندارد،</li>
+<li>یک قرض قابل‌تغییر مشکلی ندارد،</li>
+<li>اما قابل‌تغییر و تغییر‌ناپذیر با هم، مشکل دارد و خوب نیست.</li>
+</ul>
+<p>تغییر مقدار در RefCell بسیار آسان است:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+user_1.active.replace(false);
+println!("{:?}", user_1.active);
+<span class="boring">}</span></code></pre>
+<p>و متدهای بسیار دیگری هم وجود دارند، مانند <code>replace_with</code> که از closure استفاده می‌کند:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+let date = 2020;
+
+user_1
+    .active
+    .replace_with(|_| if date &lt; 2000 { true } else { false });
+println!("{:?}", user_1.active);
+<span class="boring">}</span></code></pre>
+<p>اما باید مراقب <code>RefCell</code> باشید، زیرا قرض گرفتن‌ها را در زمان Runtime(اجرا) بررسی می‌کند، نه زمان کامپایل. Runtime یعنی زمانی که برنامه <strong>واقعا</strong> در حال اجراست (پس از کامپایل). به همین خاطر این کد کامپایل می‌شود، حتی اگر اشتباه باشد:</p>
+<pre class="playground"><code class="language-rust">use std::cell::RefCell;
+
+#[derive(Debug)]
+struct User {
+    id: u32,
+    year_registered: u32,
+    username: String,
+    active: RefCell&lt;bool&gt;,
+    // Many other fields
+}
+
+fn main() {
+    let user_1 = User {
+        id: 1,
+        year_registered: 2020,
+        username: "User 1".to_string(),
+        active: RefCell::new(true),
+    };
+
+    let borrow_one = user_1.active.borrow_mut(); // first mutable borrow - okay
+    let borrow_two = user_1.active.borrow_mut(); // second mutable borrow - not okay
+}</code></pre>
+<p>اما اگر آن را اجرا کنید، برنامه بلافاصله وحشت می‌کند.</p>
+<pre><code class="language-text">thread 'main' panicked at 'already borrowed: BorrowMutError', C:\Users\mithr\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib/rustlib/src/rust\src\libcore\cell.rs:877:9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: process didn't exit successfully: `target\debug\rust_book.exe` (exit code: 101)
+</code></pre>
+<p>این قسمت پیام مهم است: <code>already borrowed: BorrowMutError</code>. بنابراین وقتی از یک RefCell استفاده می‌کنید، برای بررسی کد خود، آن را هم کامپایل <strong>و</strong> هم اجرا کنید.</p>
+<h2 id="mutex"><a class="header" href="#mutex">Mutex</a></h2>
+<p>‫<code>Mutex</code> روش دیگری برای تغییر مقادیر بدون اعلام <code>mut</code> است. Mutex مخفف «mutual exclusion» به معنای «محدودیت دوطرفه» است که به معنای «فقط یک بار در یک زمان» است، و همچنین از آنجایی که برای نوشتن یا حتی خواندن مستقیم یک مقدار حتما باید Mutex را قفل کنید، این یک «محدودیت برای هر دو طرف، خواندن و نوشتن» هم می‌تواند معنی بدهد. و به همین دلیل <code>Mutex</code> واقعا ایمن است، زیرا در یک زمان، تنها به یک فرآیند اجازه می‌دهد آن را تغییر دهد. برای این کار از <code>.lock()</code> استفاده می‌کند که مانند قفل کردن یک در از داخل است. شما به اتاقی می‌روید، در را قفل می‌کنید و حالا می‌توانید چیزهای داخل اتاق را عوض کنید. هیچ کس دیگری نمی‌تواند وارد شود و مانع شما شود، زیرا شما در را قفل کرده‌اید.</p>
+<p>شاید درک <code>Mutex</code> از طریق مثال آسان‌تر باشد، پس بیایید شروع کنیم:</p>
+<pre class="playground"><code class="language-rust">use std::sync::Mutex;
+
+fn main() {
+    let my_mutex = Mutex::new(5); // A new Mutex&lt;i32&gt;. We don't need to say mut
+    let mut mutex_changer = my_mutex.lock().unwrap(); // mutex_changer is a MutexGuard
+                                                     // It has to be mut because we will change it
+                                                     // Now it has access to the Mutex
+                                                     // Let's print my_mutex to see:
+
+    println!("{:?}", my_mutex); // This prints "Mutex { data: &lt;locked&gt; }"
+                                // So we can't access the data with my_mutex now,
+                                // only with mutex_changer
+
+    println!("{:?}", mutex_changer); // This prints 5. Let's change it to 6.
+
+    *mutex_changer = 6; // mutex_changer is a MutexGuard&lt;i32&gt; so we use * to change the i32
+
+    println!("{:?}", mutex_changer); // Now it says 6
+}</code></pre>
+<p>اما <code>mutex_changer</code> پس از اتمام کار همچنان یک قفل دارد. چگونه جلوی آن را بگیریم؟ زمانی که <code>MutexGuard</code> از محدوده خارج شود، قفل <code>Mutex</code> باز می‌شود. «خروج از محدوده» به این معنی است که بلوک کد به پایان رسیده است. مثلا:</p>
+<pre class="playground"><code class="language-rust">use std::sync::Mutex;
+
+fn main() {
+    let my_mutex = Mutex::new(5);
+    {
+        let mut mutex_changer = my_mutex.lock().unwrap();
+        *mutex_changer = 6;
+    } // mutex_changer goes out of scope - now it is gone. It is not locked anymore
+
+    println!("{:?}", my_mutex); // Now it says: Mutex { data: 6 }
+}</code></pre>
+<p>اگر نمی‌خواهید از بلوک کد <code>{}</code> دیگری استفاده کنید، می‌توانید از <code>std::mem::drop(mutex_changer)</code> استفاده کنید. <code>std::mem::drop</code> به معنای «این را از محدوده خارج کنید».</p>
+<pre class="playground"><code class="language-rust">use std::sync::Mutex;
+
+fn main() {
+    let my_mutex = Mutex::new(5);
+    let mut mutex_changer = my_mutex.lock().unwrap();
+    *mutex_changer = 6;
+    std::mem::drop(mutex_changer); // drop mutex_changer - it is gone now
+                                   // and my_mutex is unlocked
+
+    println!("{:?}", my_mutex); // Now it says: Mutex { data: 6 }
+}</code></pre>
+<p>الیته باید خیلی مراقب استفاده از یک <code>Mutex</code> باشید، چراکه اگر متغیر دیگری سعی کند آن را «قفل» کند، تا باز شدن قفل منتظر می‌ماند، که این می‌تواند حتی یک انتظار ابدی باشد:</p>
+<pre class="playground"><code class="language-rust">use std::sync::Mutex;
+
+fn main() {
+    let my_mutex = Mutex::new(5);
+    let mut mutex_changer = my_mutex.lock().unwrap(); // mutex_changer has the lock
+    let mut other_mutex_changer = my_mutex.lock().unwrap(); // other_mutex_changer wants the lock
+                                                            // the program is waiting
+                                                            // and waiting
+                                                            // and will wait forever.
+
+    println!("This will never print...");
+}</code></pre>
+<p>یکی از متدهای دیگر <code>try_lock()</code> است. یک بار امتحان می‌کند و اگر قفل را نگرفت تسلیم می‌شود. سعی کنید <code>try_lock().unwrap()</code> را امتحان نکنید، چون اگر مقداری دریافت نکند، وحشت(panic) می‌کند. <code>if let</code> یا <code>match</code> بهتر هستند:</p>
+<pre class="playground"><code class="language-rust">use std::sync::Mutex;
+
+fn main() {
+    let my_mutex = Mutex::new(5);
+    let mut mutex_changer = my_mutex.lock().unwrap();
+    let mut other_mutex_changer = my_mutex.try_lock(); // try to get the lock
+
+    if let Ok(value) = other_mutex_changer {
+        println!("The MutexGuard has: {}", value)
+    } else {
+        println!("Didn't get the lock")
+    }
+}</code></pre>
+<p>همچنین، برای تغییر <code>Mutex</code> نیازی به ایجاد یک متغیر جدید نیست. شما می‌توانید مستقیما این کار را انجام دهید:</p>
+<pre class="playground"><code class="language-rust">use std::sync::Mutex;
+
+fn main() {
+    let my_mutex = Mutex::new(5);
+
+    *my_mutex.lock().unwrap() = 6;
+
+    println!("{:?}", my_mutex);
+}</code></pre>
+<p>‫<code>*my_mutex.lock().unwrap() = 6;</code> به این معنی است: «قفل my_mutex را باز کن و مقدار آن را برابر 6 قرار بده». هیچ متغیری وجود ندارد که آن را نگه دارد، بنابراین نیازی به فراخوانی <code>std::mem::drop</code> هم ندارید. اگر بخواهید می‌توانید آن را صدها بار انجام دهید، مشکلی نیست:</p>
+<pre class="playground"><code class="language-rust">use std::sync::Mutex;
+
+fn main() {
+    let my_mutex = Mutex::new(5);
+
+    for _ in 0..100 {
+        *my_mutex.lock().unwrap() += 1; // locks and unlocks 100 times
+    }
+
+    println!("{:?}", my_mutex);
+}</code></pre>
+<h2 id="rwlock"><a class="header" href="#rwlock">RwLock</a></h2>
+<p>‫<code>RwLock</code> مخفف «read write lock» به معنای «قفل خواندن و نوشتن» است. مانند <code>Mutex</code> است، اما همچنین مانند <code>RefCell</code>. برای تغییر یک مقدار از <code>.write().unwrap()</code> به جای <code>.lock().unwrap()</code> استفاده می‌کند. و همچنین، می‌توانید از <code>.read().unwrap()</code> برای خواندن یک مقدار استفاده کنید. و مانند <code>RefCell</code> است زیرا از این قوانین پیروی می کند:</p>
+<ul>
+<li>تعداد زیاد استفاده از <code>.read()</code> اشکالی ندارد،</li>
+<li>یک <code>.write()</code> مشکلی ندارد،</li>
+<li>اما بیش از یک <code>.write()</code>  - یا - <code>.read()</code> هم‌زمان با <code>.write()</code> مشکل دارد و درست نیست.</li>
+</ul>
+<p>اگر بخواهید از <code>.write()</code> در زمانی که نتوانید به آن دسترسی پیدا کنید استفاده کنید، برنامه برای همیشه در حال اجرا می‌ماند:</p>
+<pre class="playground"><code class="language-rust">use std::sync::RwLock;
+
+fn main() {
+    let my_rwlock = RwLock::new(5);
+
+    let read1 = my_rwlock.read().unwrap(); // one .read() is fine
+    let read2 = my_rwlock.read().unwrap(); // two .read()s is also fine
+
+    println!("{:?}, {:?}", read1, read2);
+
+    let write1 = my_rwlock.write().unwrap(); // uh oh, now the program will wait forever
+}</code></pre>
+<p>برای حل این مشکل، اینجا هم از <code>std::mem::drop</code> استفاده می‌کنیم، درست مانند <code>Mutex</code>.</p>
+<pre class="playground"><code class="language-rust">use std::sync::RwLock;
+use std::mem::drop; // We will use drop() many times
+
+fn main() {
+    let my_rwlock = RwLock::new(5);
+
+    let read1 = my_rwlock.read().unwrap();
+    let read2 = my_rwlock.read().unwrap();
+
+    println!("{:?}, {:?}", read1, read2);
+
+    drop(read1);
+    drop(read2); // we dropped both, so we can use .write() now
+
+    let mut write1 = my_rwlock.write().unwrap();
+    *write1 = 6;
+    drop(write1);
+    println!("{:?}", my_rwlock);
+}</code></pre>
+<p>و می توانید از <code>try_read()</code> و <code>try_write()</code> هم استفاده کنید.</p>
+<pre class="playground"><code class="language-rust">use std::sync::RwLock;
+
+fn main() {
+    let my_rwlock = RwLock::new(5);
+
+    let read1 = my_rwlock.read().unwrap();
+    let read2 = my_rwlock.read().unwrap();
+
+    if let Ok(mut number) = my_rwlock.try_write() {
+        *number += 10;
+        println!("Now the number is {}", number);
+    } else {
+        println!("Couldn't get write access, sorry!")
+    };
+}</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="Chapter_41.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="Chapter_43.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="Chapter_41.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="Chapter_43.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="ace-2a3cd908.js"></script>
+        <script src="mode-rust-2c9d5c9a.js"></script>
+        <script src="editor-16ca416c.js"></script>
+        <script src="theme-dawn-4493f9c8.js"></script>
+        <script src="theme-tomorrow_night-9dbe62a9.js"></script>
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

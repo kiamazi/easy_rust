@@ -1,0 +1,569 @@
+<!DOCTYPE HTML>
+<html lang="fa" class="light sidebar-visible" dir="rtl">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Option و Result - Easy Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="custom-72cbebc2.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-6319c31a.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-343e02ae.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Easy Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="option-و-result"><a class="header" href="#option-و-result">Option و Result</a></h1>
+<p>حالا که enum و generic را می‌شناسیم، می‌توانیم <code>Option</code> و <code>Result</code> را درک کنیم. Rust از این دو enum برای ایمن‌تر کردن کد استفاده می‌کند.</p>
+<p>با <code>Option</code> شروع می‌کنیم.</p>
+<h2 id="option"><a class="header" href="#option">Option</a></h2>
+<p>وقتی مقداری دارید که ممکن است وجود داشته باشد یا وجود نداشته باشد، از <code>Option</code> استفاده می‌کنید. وقتی یک مقدار وجود دارد، برابر با <code>Some(value)</code> خواهد بود و زمانی که وجود ندارد، فقط <code>None</code> است، در اینجا یک مثال از یک کد بد را بررسی می‌کنیم که می‌تواند با <code>Option</code> بهبود یابد.</p>
+<pre class="playground"><code class="language-rust">    // ⚠️
+fn take_fifth(value: Vec&lt;i32&gt;) -&gt; i32 {
+    value[4]
+}
+
+fn main() {
+    let new_vec = vec![1, 2];
+    let index = take_fifth(new_vec);
+}</code></pre>
+<p>وقتی کد را اجرا می‌کنیم، وحشت(panic) می‌کند. این پیامی است که هنگام خروج به ما نشان خواهد داد:</p>
+<pre><code class="language-text">thread 'main' panicked at 'index out of bounds: the len is 2 but the index is 4', src\main.rs:34:5
+</code></pre>
+<p>وحشت یا Panic به این معنی است که برنامه قبل از اینکه مشکل بروز پیدا کند، متوقف می‌شود. Rust می‌بیند که تابع چیزی غیرممکن می‌خواهد و متوقف می‌شود. «پشته را باز می‌کند»(مقادیر را از پشته خارج می‌کند) می‌بیند که شما اندیس 4 وکتور را می‌خواهید برگردانید، اما این وکتور فقط 2 آیتم دارد، پس به شما می‌گوید «متاسفم، نمی توانم این کار را انجام دهم».</p>
+<p>بنابراین اکنون نوع بازگشت را از <code>i32</code> به <code>Option&lt;i32&gt;</code> تغییر می‌دهیم. این به این معنی است که «به جای <code>i32</code> به من یک <code>Some(i32)</code> بده اگر چیزی که می‌خواهم وجود دارد، و برای من <code>None</code> را برگردان اگر چیزی نیست». اصطلاحا می‌گوییم <code>i32</code> در <code>Option</code> پیچیده شده است، به این معنی که در داخل یک <code>Option</code> قرار دارد. البته شما باید کاری انجام دهید تا مقدار را استخراج کنید.</p>
+<pre class="playground"><code class="language-rust">fn take_fifth(value: Vec&lt;i32&gt;) -&gt; Option&lt;i32&gt; {
+    if value.len() &lt; 5 { // .len() gives the length of the vec.
+                         // It must be at least 5.
+        None
+    } else {
+        Some(value[4])
+    }
+}
+
+fn main() {
+    let new_vec = vec![1, 2];
+    let bigger_vec = vec![1, 2, 3, 4, 5];
+    println!("{:?}, {:?}", take_fifth(new_vec), take_fifth(bigger_vec));
+}</code></pre>
+<p>این کد <code>None, Some(5)</code> را چاپ می‌کند. این خوب است، زیرا اکنون دیگر وحشت نداریم. اما چگونه مقدار 5 را بدست آوریم؟</p>
+<p>می‌توانیم مقدار داخل یک گزینه را با <code>.unwrap()</code> دریافت کنیم، اما مراقب <code>.unwrap()</code> باشید. درست مثل باز کردن یک جعبه ناشناس است: «شاید چیزی خوب درونش باشد یا شاید هم یک مار عصبانی». فقط وقتی از <code>.unwrap()</code> استفاده کنید، که از نتیجه کاملا مطمین باشید. اما به یاد داشته باشید، اگر <code>None</code> را unwrap کنید، برنامه دچار وحشت خواهد شد.</p>
+<pre class="playground"><code class="language-rust">// ⚠️
+fn take_fifth(value: Vec&lt;i32&gt;) -&gt; Option&lt;i32&gt; {
+    if value.len() &lt; 5 {
+        None
+    } else {
+        Some(value[4])
+    }
+}
+
+fn main() {
+    let new_vec = vec![1, 2];
+    let bigger_vec = vec![1, 2, 3, 4, 5];
+    println!("{:?}, {:?}",
+        take_fifth(new_vec).unwrap(), // this one is None. .unwrap() will panic!
+        take_fifth(bigger_vec).unwrap()
+    );
+}</code></pre>
+<p>پیام این است:</p>
+<pre><code class="language-text">thread 'main' panicked at 'called `Option::unwrap()` on a `None` value', src\main.rs:14:9
+</code></pre>
+<p>وقتی که از نتیجه مطمین نیستیم، مجبور نیستیم از <code>.unwrap()</code> استفاده کنیم. به جای آن ما می‌توانیم از <code>match</code> استفاده کنیم. اگر مقداری در <code>Some</code> داشتیم، آن را چاپ کنیم، و اگر نتیجه <code>None</code> بود، از خواندن مقدار چشم‌پوشی کنیم. مثلا:</p>
+<pre class="playground"><code class="language-rust">fn take_fifth(value: Vec&lt;i32&gt;) -&gt; Option&lt;i32&gt; {
+    if value.len() &lt; 5 {
+        None
+    } else {
+        Some(value[4])
+    }
+}
+
+fn handle_option(my_option: Vec&lt;Option&lt;i32&gt;&gt;) {
+  for item in my_option {
+    match item {
+      Some(number) =&gt; println!("Found a {}!", number),
+      None =&gt; println!("Found a None!"),
+    }
+  }
+}
+
+fn main() {
+    let new_vec = vec![1, 2];
+    let bigger_vec = vec![1, 2, 3, 4, 5];
+    let mut option_vec = Vec::new(); // Make a new vec to hold our options
+                                     // The vec is type: Vec&lt;Option&lt;i32&gt;&gt;. That means a vec of Option&lt;i32&gt;.
+
+    option_vec.push(take_fifth(new_vec)); // This pushes "None" into the vec
+    option_vec.push(take_fifth(bigger_vec)); // This pushes "Some(5)" into the vec
+
+    handle_option(option_vec); // handle_option looks at every option in the vec.
+                               // It prints the value if it is Some. It doesn't touch it if it is None.
+}</code></pre>
+<p>این چاپ خواهد شد:</p>
+<pre><code class="language-text">Found a None!
+Found a 5!
+</code></pre>
+<p>از آنجایی که ما جنریک‌ها را می‌شناسیم، می‌توانیم کد <code>Option</code> را به راحتی بخوانیم. منطق Optionها چیزی شبیه به این کد است:</p>
+<pre class="playground"><code class="language-rust">enum Option&lt;T&gt; {
+    None,
+    Some(T),
+}
+
+fn main() {}</code></pre>
+<p>نکته مهمی که باید به خاطر بسپارید:</p>
+<ul>
+<li>در <code>Some</code> مقداری از تایپ <code>T</code>(هر تایپی) دارید. همچنین توجه داشته باشید که براکت‌های زاویه بعد از نام <code>enum</code> در اطراف <code>T</code> چیزی است که به کامپایلر می‌گوید که این یک تایپ عمومی(جنریک) است. هیچ ویژگی مانند <code>Display</code> یا هر چیز دیگری برای محدود کردن آن ندارد، بنابراین می‌تواند هر چیزی باشد.</li>
+<li>اما در <code>None</code>، شما چیزی ندارید.</li>
+</ul>
+<p>بنابراین در بازو‌های <code>match</code> برای <code>Option</code> نمی‌توانید بگویید:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+Some(value) =&gt; println!("The value is {}", value),
+None(value) =&gt; println!("The value is {}", value),
+<span class="boring">}</span></code></pre>
+<p>زیرا <code>None</code> فقط <code>None</code> است.</p>
+<p>البته راه‌های ساده‌تری برای استفاده از Option وجود دارد. در این کد، از متدی به نام <code>.is_some()</code> استفاده می‌کنیم تا به ما بگوید که نتیجه یک <code>Some</code> است یا خیر. (روشی به نام <code>.is_none()</code> نیز وجود دارد). در این روش ساده‌تر، برای کد مثال قبل، دیگر به تابع <code>handle_option()</code> نیازی نداریم. همچنین برای Optionها هم به <code>vec</code> نیازی نخواهیم داشت.</p>
+<pre class="playground"><code class="language-rust">fn take_fifth(value: Vec&lt;i32&gt;) -&gt; Option&lt;i32&gt; {
+    if value.len() &lt; 5 {
+        None
+    } else {
+        Some(value[4])
+    }
+}
+
+fn main() {
+    let new_vec = vec![1, 2];
+    let bigger_vec = vec![1, 2, 3, 4, 5];
+    let vec_of_vecs = vec![new_vec, bigger_vec];
+    for vec in vec_of_vecs {
+        let inside_number = take_fifth(vec);
+        if inside_number.is_some() {
+            // .is_some() returns true if we get Some, false if we get None
+            println!("We got: {}", inside_number.unwrap()); // now it is safe to use .unwrap() because we already checked
+        } else {
+            println!("We got nothing.");
+        }
+    }
+}</code></pre>
+<p>این چاپ می‌شود:</p>
+<pre><code class="language-text">We got nothing.
+We got: 5
+</code></pre>
+<h2 id="result"><a class="header" href="#result">Result</a></h2>
+<p>تا حدودی، Result مشابه Option است، اما تفاوت اینجاست:</p>
+<ul>
+<li>در Option ما با <code>Some</code> یا <code>None</code> سر و کار داریم (دارای مقدار یا بدون ارزش)،</li>
+<li>اما در Result با <code>Ok</code> یا <code>Err</code> (نتیجه خوب یا نتیجه خطا) کار خواهیم داشت.</li>
+</ul>
+<p>بنابراین <code>Option</code> برای زمانی است که به این فکر می‌کنید که: «شاید چیزی وجود داشته باشد، و شاید هم نباشد». اما <code>Result</code> برای وقتی است که می‌خواهید بدانید: «اجرای فرآیند آیا شکست خورده یا نه».</p>
+<p>برای مقایسه، در اینجا به منطق کدهای Option و Result نگاه میکنیم.</p>
+<pre class="playground"><code class="language-rust">enum Option&lt;T&gt; {
+    None,
+    Some(T),
+}
+
+enum Result&lt;T, E&gt; {
+    Ok(T),
+    Err(E),
+}
+
+fn main() {}</code></pre>
+<p>می‌بینیم که Result مقداری در داخل <code>Ok</code> و مقداری در داخل <code>Err</code> دارد. به این دلیل که خطاها معمولا حاوی اطلاعاتی هستند که آن‌ها را توصیف می‌کنند.</p>
+<p>‫<code>Result&lt;T, E&gt;</code> به این معنی است که باید به این فکر کنید که چه چیزی را می‌خواهید برای <code>Ok</code> برگردانید، و چه چیزی را برای <code>Err</code>. در واقع، شما می‌توانید هر تصمیمی بگیرید. حتی این هم اشکالی ندارد:</p>
+<pre class="playground"><code class="language-rust">fn check_error() -&gt; Result&lt;(), ()&gt; {
+    Ok(())
+}
+
+fn main() {
+    check_error();
+}</code></pre>
+<ul>
+<li>تابع <code>fn check_error() -&gt; Result&lt;(), ()&gt; {</code> می‌گوید اگر <code>Ok</code> بود یک <code>()</code>(تاپل خالی) را در داخل OK به ما برمی‌گرداند و اگر <code>Err</code> بود هم یک <code>()</code> را درون آن برمی‌گرداند.</li>
+<li>در نهایت <code>Ok</code> را با یک <code>()</code> درون آن برمی‌گرداند.</li>
+</ul>
+<p>در واقع پاسخ را چیزی شبیه به این در نظر بگیرید<code>Result::OK(())</code> و نه یک <code>OK(())</code> تنها.</p>
+<p>کامپایلر به ما هشدار جالبی می‌دهد:</p>
+<pre><code class="language-text">warning: unused `std::result::Result` that must be used
+ --&gt; src\main.rs:6:5
+  |
+6 |     check_error();
+  |     ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_must_use)]` on by default
+  = note: this `Result` may be an `Err` variant, which should be handled
+</code></pre>
+<p>این درست است: ما فقط <code>Result</code> را برگرداندیم، اما ممکن است خطایی(<code>Err</code>) در کار باشد. پس بیایید کمی هم به کنترل خطا بپردازیم، حتی اگر هنوز واقعا کاری انجام نمی‌دهیم که باعث بروز خطا بشود.</p>
+<pre class="playground"><code class="language-rust">fn give_result(input: i32) -&gt; Result&lt;(), ()&gt; {
+    if input % 2 == 0 {
+        return Ok(())
+    } else {
+        return Err(())
+    }
+}
+
+fn main() {
+    if give_result(5).is_ok() {
+        println!("It's okay, guys")
+    } else {
+        println!("It's an error, guys")
+    }
+}</code></pre>
+<p>این چاپ می‌شود: <code>It's an error, guys</code>. تبریک می‌گویم، ما همین حالا اولین خطای خود را در Rust مدیریت کردیم.</p>
+<p>به یاد داشته باشید، چهار روش برای بررسی آسان نتایج Option و Result عبارتند از:</p>
+<pre><code>.is_some()
+.is_none()
+.is_ok()
+.is_err()
+</code></pre>
+<p>گاهی اوقات یک تابع در Result از یک <code>String</code> برای مقدار <code>Err</code> استفاده می‌کند. این بهترین روش نیست، اما کمی بهتر از آن چیزی است  تا کنون انجام داده‌ایم.</p>
+<pre class="playground"><code class="language-rust">fn check_if_five(number: i32) -&gt; Result&lt;i32, String&gt; {
+    match number {
+        5 =&gt; Ok(number),
+        _ =&gt; Err("Sorry, the number wasn't five.".to_string()), // This is our error message
+    }
+}
+
+fn main() {
+    let mut result_vec = Vec::new(); // Create a new vec for the results
+
+    for number in 2..7 {
+        result_vec.push(check_if_five(number)); // push each result into the vec
+    }
+
+    println!("{:?}", result_vec);
+}</code></pre>
+<p>و چیزی که از vec ما چاپ خواهد شد این است:</p>
+<pre><code class="language-text">[Err("Sorry, the number wasn\'t five."), Err("Sorry, the number wasn\'t five."), Err("Sorry, the number wasn\'t five."), Ok(5),
+Err("Sorry, the number wasn\'t five.")]
+</code></pre>
+<p>درست مانند None در Option استفاده از <code>.unwrap()</code> روی <code>Err</code> هم برنامه‌ی ما را دچار وحشت می‌کند.</p>
+<pre class="playground"><code class="language-rust">    // ⚠️
+fn main() {
+    let error_value: Result&lt;i32, &amp;str&gt; = Err("There was an error"); // Create a Result that is already an Err
+    println!("{}", error_value.unwrap()); // Unwrap it
+}</code></pre>
+<p>برنامه وحشت می‌کند و پیام زیر را چاپ می‌کند:</p>
+<pre><code class="language-text">thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: "There was an error"', src\main.rs:30:20
+</code></pre>
+<p>این اطلاعات به شما کمک می‌کند کد خود را اصلاح کنید.<code>src\main.rs:30:20</code> به معنی این است که: «در فایل <code>main.rs</code> در پوشه <code>src</code>، در خط 30 و ستون 20» مشکلی وجود دارد. بنابراین دقیقا می‌دانید برای بررسی کد خود و رفع مشکل آن به کجا باید بروید.</p>
+<p>شما همچنین می‌توانید تایپ‌های خطای خود را ایجاد کنید. توابع Result در کتابخانه استاندارد Rust و البته خیلی از افراد دیگر در کدهایشان معمولا این کار را انجام می‌دهند. به عنوان مثال، این تابع از کتابخانه استاندارد را ببینیم:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// 🚧
+pub fn from_utf8(vec: Vec&lt;u8&gt;) -&gt; Result&lt;String, FromUtf8Error&gt;
+<span class="boring">}</span></code></pre>
+<p>این تابع یک وکتور از بایت‌های (<code>u8</code>) را می‌گیرد و سعی می‌کند یک <code>String</code> بسازد. نتیجه در صورت موفقیت یک <code>String</code> و در صورت خطا <code>FromUtf8Error</code> است. می‌توانید هر نامی که می‌خواهید روی تایپ خطای خود بگذارید.</p>
+<p>استفاده از <code>match</code> برای استخراج مقادیر در <code>Option</code> و <code>Result</code> گاهی به کدهای طولانی نیاز دارد. برای مثال، متد <code>.get()</code> بر روی <code>Vec</code> یک <code>Option</code> را برمی‌گرداند.</p>
+<pre class="playground"><code class="language-rust">fn main() {
+    let my_vec = vec![2, 3, 4];
+    let get_one = my_vec.get(0); // 0 to get the first number
+    let get_two = my_vec.get(10); // Returns None
+    println!("{:?}", get_one);
+    println!("{:?}", get_two);
+}</code></pre>
+<p>این را چاپ می‌کند:</p>
+<pre><code class="language-text">Some(2)
+None
+</code></pre>
+<p>حالا می‌توانیم برای بدست آوردن مقادیر از <code>match</code> استفاده کنیم. بیایید از محدوده 0 تا 10 استفاده کنیم تا ببینیم آیا <code>my_vec</code> در این محدوده مقداری دارد یا خیر.</p>
+<pre class="playground"><code class="language-rust">fn main() {
+    let my_vec = vec![2, 3, 4];
+
+    for index in 0..10 {
+      match my_vec.get(index) {
+        Some(number) =&gt; println!("The number is: {}", number),
+        None =&gt; {}
+      }
+    }
+}</code></pre>
+<p>این کد خوبی است، اما در آن ما هیچ کاری برای <code>None</code> انجام نمی‌دهیم زیرا برایمان اهمیتی ندارد. در اینجا می‌توانیم با استفاده از <code>if let</code> کد را کوچک‌تر کنیم. <code>if let</code> به این معنی است که «اگر مطابقتی وجود دارد کاری را انجام بده و اگر نه کاری نکن». استفاده از <code>if let</code> برای زمانی خوب است که شما نیازی به تطابق برای همه حالت‌های ممکن ندارید.</p>
+<pre class="playground"><code class="language-rust">fn main() {
+    let my_vec = vec![2, 3, 4];
+
+    for index in 0..10 {
+      if let Some(number) = my_vec.get(index) {
+        println!("The number is: {}", number);
+      }
+    }
+}</code></pre>
+<p><strong>مهم است که به خاطر داشته باشید</strong>: <code>if let Some(number) = my_vec.get(index)</code> به معنای این است که: «کاری را انجام بده، اما تنها اگر <code>Some(number)</code> را از <code>my_vec.get(index)</code> دریافت کردی».</p>
+<p>همچنین توجه داشته باشید: از یک <code>=</code> استفاده می‌کند و نه <code>==</code>. پس این یک تطابق بولی(Boolean) درست یا غلط نیست، بلکه یک مقدار دهی موفق یا نا موفق است.</p>
+<p>‫<code>while let</code> مانند یک حلقه while برای <code>if let</code> است. تصور کنید که ما داده‌های یک ایستگاه هواشناسی مانند این را داریم:</p>
+<pre><code class="language-text">["Berlin", "cloudy", "5", "-7", "78"]
+["Athens", "sunny", "not humid", "20", "10", "50"]
+</code></pre>
+<p>می‌خواهیم اعداد درون لیست را بدست آوریم، اما کاری با کلمات نداریم. پس می‌توانیم از متدی به نام <code>parse::&lt;i32&gt;()</code> استفاده کنیم. <code>parse()</code> متد است و <code>::&lt;i32&gt;</code> تایپ آن است. سعی خواهد کرد که در صورت امکان <code>&amp;str</code> را به <code>i32</code> تبدیل کند. از آن‌جا که ممکن است در کاری که می‌کند موفق نشود، پس در پاسخ، این متد یک <code>Result</code> را برمی‌گرداند(مثلا اگر می‌خواهید <code>Billybrobby</code> را به مقدار عددی تبدیل کند، موفق نخواهد نشد زیرا این یک عدد نیست).</p>
+<p>همچنین از <code>.pop()</code> هم استفاده خواهیم کرد. این متد آخرین آیتم را از وکتور حذف می‌کند و به ما بر‌می‌گرداند.</p>
+<pre class="playground"><code class="language-rust">fn main() {
+    let weather_vec = vec![
+        vec!["Berlin", "cloudy", "5", "-7", "78"],
+        vec!["Athens", "sunny", "not humid", "20", "10", "50"],
+    ];
+    for mut city in weather_vec {
+        println!("For the city of {}:", city[0]); // In our data, every first item is the city name
+        while let Some(information) = city.pop() {
+            // This means: keep going until you can't pop anymore
+            // When the vector reaches 0 items, it will return None
+            // and it will stop.
+            if let Ok(number) = information.parse::&lt;i32&gt;() {
+                // Try to parse the variable we called information
+                // This returns a result. If it's Ok(number), it will print it
+                println!("The number is: {}", number);
+            }  // We don't write anything here because we do nothing if we get an error. Throw them all away
+        }
+    }
+}</code></pre>
+<p>این چاپ خواهد شد:</p>
+<pre><code class="language-text">For the city of Berlin:
+The number is: 78
+The number is: -7
+The number is: 5
+For the city of Athens:
+The number is: 50
+The number is: 10
+The number is: 20
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="Chapter_30.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="Chapter_32.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="Chapter_30.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="Chapter_32.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="ace-2a3cd908.js"></script>
+        <script src="mode-rust-2c9d5c9a.js"></script>
+        <script src="editor-16ca416c.js"></script>
+        <script src="theme-dawn-4493f9c8.js"></script>
+        <script src="theme-tomorrow_night-9dbe62a9.js"></script>
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE HTML>
+<html lang="fa" class="light sidebar-visible" dir="rtl">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>طول عمر - Easy Rust</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="custom-72cbebc2.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-6319c31a.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-343e02ae.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Easy Rust</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="طول-عمر"><a class="header" href="#طول-عمر">طول عمر</a></h1>
+<p>طول عمر به این معنی است: «متغیر چه مدتی عمر می‌کند». شما فقط باید نگران طول عمر در مورد referencesها باشید. این به این دلیل است که referencesها نمی‌توانند بیشتر از شیئی که از آن آمده‌اند عمر کنند. به عنوان مثال، این تابع کار نمی‌کند:</p>
+<pre class="playground"><code class="language-rust">fn returns_reference() -&gt; &amp;str {
+    let my_string = String::from("I am a string");
+    &amp;my_string // ⚠️
+}
+
+fn main() {}</code></pre>
+<p>مشکل این است که <code>my_string</code> فقط در <code>returns_reference</code> زندگی می‌کند. ما سعی می‌کنیم <code>&amp;my_string</code> را برگردانیم، اما <code>&amp;my_string</code> نمی تواند بدون <code>my_string</code> وجود داشته باشد. بنابراین کامپایلر می گوید نه.</p>
+<p>این کد نیز کار نمی‌کند:</p>
+<pre class="playground"><code class="language-rust">fn returns_str() -&gt; &amp;str {
+    let my_string = String::from("I am a string");
+    "I am a str" // ⚠️
+}
+
+fn main() {
+    let my_str = returns_str();
+    println!("{}", my_str);
+}</code></pre>
+<p>البته خیلی به کار کردن نزدیک است. کامپایلر می‌گوید:</p>
+<pre><code class="language-text">error[E0106]: missing lifetime specifier
+ --&gt; src\main.rs:6:21
+  |
+6 | fn returns_str() -&gt; &amp;str {
+  |                     ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but there is no value for it to be borrowed from
+help: consider using the `'static` lifetime
+  |
+6 | fn returns_str() -&gt; &amp;'static str {
+  |                     ^^^^^^^^
+</code></pre>
+<p>کامپایلر به ما می‌گوید «مشخص‌کننده‌ی طول عمر را فراموش کردید»(<code>missing lifetime specifier</code>). به این معنی است که باید یک <code>'</code> را به طول عمر اضافه کنیم. سپس می‌گوید که «این تابع یک مقدار قرض گرفته شده را بر می‌گرداند، اما مقداری برای قرض گرفتن از آن وجود ندارد»(<code>this function's return type contains a borrowed value, but there is no value for it to be borrowed from</code>). این یعنی که <code>I am a str</code> از هیچ چیزی قرض گرفته نشده. و در آخر هم می‌گوید «با نوشتن <code>&amp;'static str</code> از <em>طول‌عمر ایستا</em> استفاده کنید»(<code>consider using the 'static lifetime</code>). کامپایلر می‌گوید که فکر می‌کند ما باید خروجی را به یک «رشته‌ی حرفی»(string literal) تبدیل کنیم.</p>
+<p>حالا کار میکند:</p>
+<pre class="playground"><code class="language-rust">fn returns_str() -&gt; &amp;'static str {
+    let my_string = String::from("I am a string");
+    "I am a str"
+}
+
+fn main() {
+    let my_str = returns_str();
+    println!("{}", my_str);
+}</code></pre>
+<p>کار می‌کند چون ما یک <code>&amp;str</code> را با یک طول عمر <code>static</code>(ایستا) برگرداندیم. در حالی که، <code>my_string</code> فقط می‌تواند به‌عنوان <code>String</code> برگردانده شود: نمی‌توانیم reference به آن را برگردانیم زیرا در خط بعدی می‌میرد.</p>
+<p>بنابراین اکنون <code>fn returns_str() -&gt; &amp;'static str</code> به Rust می گوید: «نگران نباش، ما فقط یک string literal را برمی‌گردانیم». string literal در کل برنامه زنده می‌ماند، بنابراین Rust خوشحال است. این تا حدودی شبیه به جنریک است. وقتی به کامپایلر چیزی شبیه <code>&lt;T: Display&gt;</code> می‌گوییم، قول می‌دهیم که فقط از ورودی‌هایی با ویژگی <code>Display</code> استفاده می‌کنیم. طول عمر هم شبیه به این است: ما هیچ تغییری در طول عمر متغیر ندادیم. ما فقط به کامپایلر می‌گوییم که طول عمر ورودی‌ها چقدر خواهد بود.</p>
+<p>اما برای مشخص کردن طول عمر، ما فقط گزینه <code>'static</code> را نداریم، گزینه‌های دیگری هم هستند. در واقع، هر متغیری یک طول عمر دارد، اما معمولا مجبور نیستیم آن را بنویسیم. کامپایلر بسیار هوشمند است و معمولا خودش می‌تواند آن را بفهمد. ما فقط باید طول عمر را زمانی بنویسیم که کامپایلر نمی‌داند.</p>
+<p>در اینجا مثال دیگری از طول عمر را خواهیم دید. تصور کنید می‌خواهیم یک structure به نام <code>City</code> ایجاد کنیم و به آن یک <code>&amp;str</code> برای نام بدهیم. احتمالا به این دلیل این‌کار را می‌کنیم که عملکرد سریع‌تری نسبت به <code>String</code> ارایه می‌دهد. بنابراین ما آن را به این صورت می نویسیم(البته هنوز کار نمی کند):</p>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct City {
+    name: &amp;str, // ⚠️
+    date_founded: u32,
+}
+
+fn main() {
+    let my_city = City {
+        name: "Ichinomiya",
+        date_founded: 1921,
+    };
+}</code></pre>
+<p>کامپایلر می‌گوید:</p>
+<pre><code class="language-text">error[E0106]: missing lifetime specifier
+ --&gt; src\main.rs:3:11
+  |
+3 |     name: &amp;str,
+  |           ^ expected named lifetime parameter
+  |
+help: consider introducing a named lifetime parameter
+  |
+2 | struct City&lt;'a&gt; {
+3 |     name: &amp;'a str,
+  |
+</code></pre>
+<p>‫Rust به یک طول عمر برای <code>&amp;str</code> نیاز دارد زیرا <code>&amp;str</code> یک reference است. وقتی مقداری که <code>name</code> به آن اشاره می‌کند حذف شود چه اتفاقی می افتد؟ این ناامن خواهد بود.</p>
+<p>بیایید قبل از اینکه ببینیم کامپایلر چه چیزی گفته و چه راهنمایی کرده، ابتدا راه حل قبل را برای حل این مشکل بررسی کنیم. اگر از <code>'static</code> استفاده کنیم چه می‌شود، آیا این راه حل کار می‌کند؟ قبلا یک بار استفاده کردیم و کار کرد، پس بیایید امتحان کنیم:</p>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct City {
+    name: &amp;'static str, // change &amp;str to &amp;'static str
+    date_founded: u32,
+}
+
+fn main() {
+    let my_city = City {
+        name: "Ichinomiya",
+        date_founded: 1921,
+    };
+
+    println!("{} was founded in {}", my_city.name, my_city.date_founded);
+}</code></pre>
+<p>خوب، این کار می‌کند. و شاید این همان چیزی باشد که شما برای struct می‌خواستید. با این حال، توجه داشته باشید که ما فقط می‌توانیم «string literals» را بگیریم، نه reference به چیز دیگری. بنابراین این کار نخواهد کرد:</p>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct City {
+    name: &amp;'static str, // must live for the whole program
+    date_founded: u32,
+}
+
+fn main() {
+    let city_names = vec!["Ichinomiya".to_string(), "Kurume".to_string()]; // city_names does not live for the whole program
+
+    let my_city = City {
+        name: &amp;city_names[0], // ⚠️ This is a &amp;str, but not a &amp;'static str. It is a reference to a value inside city_names
+        date_founded: 1921,
+    };
+
+    println!("{} was founded in {}", my_city.name, my_city.date_founded);
+}</code></pre>
+<p>کامپایلر می‌گوید:</p>
+<pre><code class="language-text">error[E0597]: `city_names` does not live long enough
+  --&gt; src\main.rs:12:16
+   |
+12 |         name: &amp;city_names[0],
+   |                ^^^^^^^^^^
+   |                |
+   |                borrowed value does not live long enough
+   |                requires that `city_names` is borrowed for `'static`
+...
+18 | }
+   | - `city_names` dropped here while still borrowed
+</code></pre>
+<p>درک این موضوع مهم است، زیرا referenceی که در <code>City.name</code> ذخیره کردیم در واقع به اندازه کافی عمر می‌کند، اما ما قول دادیم که فقط از یک <code>&amp;'static str</code> برای مقدار <code>name</code> استفاده کنیم و مشکل همین است.</p>
+<p>بنابراین اکنون آنچه را که کامپایلر قبلا پیشنهاد کرده بود امتحان می‌کنیم. گفته بود <code>struct City&lt;'a&gt;</code> و <code>name: &amp;'a str</code> را امتحان کنید. این‌ها به این معنی است که تنها referenceهایی را برای <code>name</code> می‌پذیرد که به اندازه <code>City</code> زنده بمانند.</p>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct City&lt;'a&gt; { // City has lifetime 'a
+    name: &amp;'a str, // and name also has lifetime 'a.
+    date_founded: u32,
+}
+
+fn main() {
+    let city_names = vec!["Ichinomiya".to_string(), "Kurume".to_string()];
+
+    let my_city = City {
+        name: &amp;city_names[0],
+        date_founded: 1921,
+    };
+
+    println!("{} was founded in {}", my_city.name, my_city.date_founded);
+}</code></pre>
+<p>همچنین به یاد داشته باشید که در صورت تمایل می توانید به جای <code>a</code> هر چیز دیگری را بنویسید. این شبیه به جنریک است که در آن <code>T</code> و <code>U</code> را می‌نویسیم اما در واقع می‌توانیم هر چیزی را بنویسیم.</p>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct City&lt;'city&gt; { // The lifetime is now called 'city
+    name: &amp;'city str, // and name has the 'city lifetime
+    date_founded: u32,
+}
+
+fn main() {}</code></pre>
+<p>معمولا <code>'a, 'b, 'c</code> و غیره را می‌نویسیم زیرا این روش سریع و پذیرفته شده برای نوشتن نام طول عمرهاست. اما اگر بخواهید همیشه می توانید آن را تغییر دهید. یک نکته خوب این است که تغییر طول عمر به یک نام «قابل خواندن برای انسان» اگر کد خیلی پیچیده شده باشد، می‌تواند به شما در خواندن آن کمک کند.</p>
+<p>بیایید دوباره به مقایسه traitها برای جنریک‌ها نگاه کنیم. مثلا:</p>
+<pre class="playground"><code class="language-rust">use std::fmt::Display;
+
+fn prints&lt;T: Display&gt;(input: T) {
+    println!("T is {}", input);
+}
+
+fn main() {}</code></pre>
+<p>وقتی می‌نویسید <code>T: Display</code>، به این معنی است که «لطفا T را فقط در صورتی که دارای Display باشد بگیر». اما این به این معنی نیست که: «من Display را به T می‌دهم».</p>
+<p>همین امر برای طول عمر هم صادق است. وقتی <code>a</code> را اینجا می نویسید:</p>
+<pre class="playground"><code class="language-rust">#[derive(Debug)]
+struct City&lt;'a&gt; {
+    name: &amp;'a str,
+    date_founded: u32,
+}
+
+fn main() {}</code></pre>
+<p>این به معنی است که: «لطفا فقط در صورتی برای <code>name</code> ورودی بگیر که حداقل به اندازه <code>City</code> زنده بماند». اما به این معنا نیست که: «من ورودی <code>name</code> را تا زمانی که <code>City</code> زنده است زنده نگه می‌دارم».</p>
+<p>اکنون می‌توانیم درباره <code>&lt;'_&gt;</code> که قبلا دیدیم بیاموزیم. این «طول عمر ناشناس»(anonymous lifetime) نامیده می‌شود و نشانگر استفاده از referenceهاست. به عنوان مثال، وقتی structها را پیاده‌سازی می‌کنید، Rust آن را به شما پیشنهاد می‌کند. در اینجا یک struct وجود دارد که تقریبا کار می‌کند، اما هنوز نه:</p>
+<pre class="playground"><code class="language-rust">    // ⚠️
+struct Adventurer&lt;'a&gt; {
+    name: &amp;'a str,
+    hit_points: u32,
+}
+
+impl Adventurer {
+    fn take_damage(&amp;mut self) {
+        self.hit_points -= 20;
+        println!("{} has {} hit points left!", self.name, self.hit_points);
+    }
+}
+
+fn main() {}</code></pre>
+<p>ما هر کاری را که باید برای <code>struct</code> انجام می‌دادیم، انجام دادیم: ابتدا گفتیم که <code>name</code> از یک <code>&amp;str</code> می‌آید. که یعنی ما به یک طول عمر هم نیاز داریم، بنابراین به آن <code>&lt;'a&gt;</code> را دادیم. سپس ما مجبور شدیم همین کار را برای <code>struct</code> هم انجام دهیم تا نشان دهیم که آنها حداقل به اندازه این طول عمر زنده می‌مانند. اما Rust به ما می‌گوید که این کار را هم باید انجام دهیم:</p>
+<pre><code class="language-text">error[E0726]: implicit elided lifetime not allowed here
+ --&gt; src\main.rs:6:6
+  |
+6 | impl Adventurer {
+  |      ^^^^^^^^^^- help: indicate the anonymous lifetime: `&lt;'_&gt;`
+</code></pre>
+<p>از ما می‌خواهد که طول عمر ناشناس را اضافه کنیم تا نشان دهیم که اینجا یک reference در حال استفاده است. پس اگر آن را بنویسیم Rust راضی می‌شود:</p>
+<pre class="playground"><code class="language-rust">struct Adventurer&lt;'a&gt; {
+    name: &amp;'a str,
+    hit_points: u32,
+}
+
+impl Adventurer&lt;'_&gt; {
+    fn take_damage(&amp;mut self) {
+        self.hit_points -= 20;
+        println!("{} has {} hit points left!", self.name, self.hit_points);
+    }
+}
+
+fn main() {}</code></pre>
+<p>طول عمر به گونه‌ای ساخته شده است که همیشه مجبور نباشید چیزهایی مانند <code>impl&lt;'a&gt; Adventurer&lt;'a&gt;</code> را بنویسید، زیرا struct از قبل طول عمر را نشان می‌دهد.</p>
+<p>موضوع «طول عمر» در Rust می تواند دشوار باشد، اما در اینجا چند نکته برای جلوگیری از استرس گرفتن بیش از حد در مورد آنها را می‌توانیم مرور کنیم:</p>
+<ul>
+<li>اگر می‌خواهید فعلا از آن‌ها اجتناب کنید، می‌توانید با تایپ‌هایی که مالکیت‌شان متعلق به شماست کار کنید، از کلون‌ها(clone) و غیره استفاده کنید.</li>
+<li>در بیشتر مواقع، زمانی که کامپایلر یک طول عمر می خواهد، در نهایت <code>&lt;'a&gt;</code> را اینجا و آنجا می‌نویسید و در نهایت همه چیز کار می‌کند. این فقط راهی است برای گفتن «نگران نباش، من چیزی به تو نمی‌دهم که به اندازه کافی عمر نکند».</li>
+<li>شما می توانید تمرین کنید تا هر بار که کدی می‌نویسید طول عمر را کمی بیشتر کشف کنید. یک کد با مقادیر دارای مالکیت بنویسید، سپس یکی را به reference تبدیل کنید. کامپایلر شروع به شکایت می‌کند، اما پیشنهاداتی نیز ارایه می دهد، پیشنهادها را اجرا کنید و تفاوت را مقایسه کنید. و اگر خیلی پیچیده شد، می‌توانید همه چیز را به حالت اول برگردانید و دفعه بعد دوباره امتحان کنید.</li>
+</ul>
+<p>بیایید این کار را با کد خود انجام دهیم و ببینیم کامپایلر چه می‌گوید. ابتدا به عقب برمی‌گردیم و طول عمر را حذف می‌کنیم، و همچنین <code>Display</code> را پیاده سازی خواهیم کرد. <code>Display</code> فقط نام <code>Adventurer</code> را چاپ می‌کند.</p>
+<pre class="playground"><code class="language-rust">// ⚠️
+struct Adventurer {
+    name: &amp;str,
+    hit_points: u32,
+}
+
+impl Adventurer {
+    fn take_damage(&amp;mut self) {
+        self.hit_points -= 20;
+        println!("{} has {} hit points left!", self.name, self.hit_points);
+    }
+}
+
+impl std::fmt::Display for Adventurer {
+        fn fmt(&amp;self, f: &amp;mut std::fmt::Formatter&lt;'_&gt;) -&gt; std::fmt::Result {
+            write!(f, "{} has {} hit points.", self.name, self.hit_points)
+        }
+}
+
+fn main() {}</code></pre>
+<p>اولین شکایت کامپایلر این است:</p>
+<pre><code class="language-text">error[E0106]: missing lifetime specifier
+ --&gt; src\main.rs:2:11
+  |
+2 |     name: &amp;str,
+  |           ^ expected named lifetime parameter
+  |
+help: consider introducing a named lifetime parameter
+  |
+1 | struct Adventurer&lt;'a&gt; {
+2 |     name: &amp;'a str,
+  |
+</code></pre>
+<p>کاری که پیشنهاد می‌کند انجام دهید: <code>&lt;'a&gt;</code> بعد از Adventurer، و <code>&amp;'a str</code> برای name. بنابراین ما این کار را انجام می‌دهیم:</p>
+<pre class="playground"><code class="language-rust">// ⚠️
+struct Adventurer&lt;'a&gt; {
+    name: &amp;'a str,
+    hit_points: u32,
+}
+
+impl Adventurer {
+    fn take_damage(&amp;mut self) {
+        self.hit_points -= 20;
+        println!("{} has {} hit points left!", self.name, self.hit_points);
+    }
+}
+
+impl std::fmt::Display for Adventurer {
+        fn fmt(&amp;self, f: &amp;mut std::fmt::Formatter&lt;'_&gt;) -&gt; std::fmt::Result {
+            write!(f, "{} has {} hit points.", self.name, self.hit_points)
+        }
+}
+
+fn main() {}</code></pre>
+<p>اکنون از آن بخش‌ها راضی است، اما در مورد بلوک‌های <code>impl</code> می‌خواهد بیشتر بداند. از ما می‌خواهد اشاره کنیم که از referenceها استفاده می‌کنند:</p>
+<pre><code class="language-text">error[E0726]: implicit elided lifetime not allowed here
+ --&gt; src\main.rs:6:6
+  |
+6 | impl Adventurer {
+  |      ^^^^^^^^^^- help: indicate the anonymous lifetime: `&lt;'_&gt;`
+
+error[E0726]: implicit elided lifetime not allowed here
+  --&gt; src\main.rs:12:28
+   |
+12 | impl std::fmt::Display for Adventurer {
+   |                            ^^^^^^^^^^- help: indicate the anonymous lifetime: `&lt;'_&gt;`
+</code></pre>
+<p>بسیار خوب، پس ما آنها را هم می‌نویسیم(<code>&lt;'_&gt;</code> ها را) و… اکنون کار می‌کند! حالا می‌توانیم یک <code>Adventurer</code> بسازیم و کارهایی را با آن انجام دهیم.</p>
+<pre class="playground"><code class="language-rust">struct Adventurer&lt;'a&gt; {
+    name: &amp;'a str,
+    hit_points: u32,
+}
+
+impl Adventurer&lt;'_&gt; {
+    fn take_damage(&amp;mut self) {
+        self.hit_points -= 20;
+        println!("{} has {} hit points left!", self.name, self.hit_points);
+    }
+}
+
+impl std::fmt::Display for Adventurer&lt;'_&gt; {
+
+        fn fmt(&amp;self, f: &amp;mut std::fmt::Formatter&lt;'_&gt;) -&gt; std::fmt::Result {
+            write!(f, "{} has {} hit points.", self.name, self.hit_points)
+        }
+}
+
+fn main() {
+    let mut billy = Adventurer {
+        name: "Billy",
+        hit_points: 100_000,
+    };
+    println!("{}", billy);
+    billy.take_damage();
+}</code></pre>
+<p>این را چاپ می‌کند:</p>
+<pre><code class="language-text">Billy has 100000 hit points.
+Billy has 99980 hit points left!
+</code></pre>
+<p>همانطور که دیدید طول عمر معمولا چیزی نیست به جز خواسته‌ی کامپایلر که می‌خواهد از همه چیز مطمین باشد. و معمولا خودش آنقدر هوشمند است که تقریبا همیشه حدس بزند که چه طول عمری می‌خواهید، و شما کار خاصی در مورد آن نیاز نیست انجام دهید به جز این‌که هر از گاهی آن را به کامپایلر بگویید تا قوت قلب بگیرد و از همه چیز مطمین باشد.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="Chapter_40.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="Chapter_42.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="Chapter_40.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="Chapter_42.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+        <!-- Livereload script (if served using the cli tool) -->
+        <script>
+            const wsProtocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsAddress = wsProtocol + "//" + location.host + "/" + "__livereload";
+            const socket = new WebSocket(wsAddress);
+            socket.onmessage = function (event) {
+                if (event.data === "reload") {
+                    socket.close();
+                    location.reload();
+                }
+            };
+
+            window.onbeforeunload = function() {
+                socket.close();
+            }
+        </script>
+
+        <script>
+            window.playground_line_numbers = true;
+        </script>
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+        <script src="ace-2a3cd908.js"></script>
+        <script src="mode-rust-2c9d5c9a.js"></script>
+        <script src="editor-16ca416c.js"></script>
+        <script src="theme-dawn-4493f9c8.js"></script>
+        <script src="theme-tomorrow_night-9dbe62a9.js"></script>
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

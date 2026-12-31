@@ -1,0 +1,14 @@
+[book]
+authors = ["David MacLeod"]
+language = "fa"
+# multilingual = false
+src = "src"
+title = "Easy Rust"
+
+[output.html]
+additional-css = ["custom.css"]
+# additional-js = ["src/js/highlight.pack.js", "src/js/highlightjs-line-numbers.min.js", "src/js/hljs_init.js"]
+
+[output.html.playground]
+editable = true
+line-numbers = true
