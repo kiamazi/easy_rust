@@ -1,245 +1,229 @@
-# وقتی که panic و unwrap خوب هستند
+# تکرار کننده (iterator)
 
-‫Rust یک ماکرو `panic!` دارد که می‌توانید از آن برای ایجاد وحشت برای برنامه استفاده کنید. کاربردش ساده است:
+تکرار کننده ساختاری است که می‌تواند آیتم‌های مجموعه را یک به یک به شما بدهد. در واقع، ما قبلا از تکرارکننده‌ها زیاد استفاده کرده‌ایم: حلقه `for` به شما یک تکرارکننده می‌دهد. هنگامی که می‌خواهید از iterator استفاده کنید، باید نوع آن را انتخاب کنید:
+
+## iter / iter_mut / into_iter
+- ‫`.iter()` برای تکرار کننده‫ referenceها
+- ‫`.iter_mut()` برای تکرار کننده‫ referenceهای قابل تغییر
+- ‫`.into_iter()` برای تکرار کننده مقادیر‫ (نه referenceها)
+
+حلقه `for` در واقع فقط یک تکرارکننده است که مالک مقادیر خود است. به همین دلیل است که می‌تواند آن‌ها را قابل تغییر کند و می‌توانید هنگام استفاده از for، آن مقادیر را تغییر دهید.
+
+می‌توانیم از تکرار کننده‌ها مانند این استفاده کنیم:
 
 ```rust
 fn main() {
-    panic!("Time to panic!");
+    let vector1 = vec![1, 2, 3]; // we will use .iter() and .into_iter() on this one
+    let vector1_a = vector1.iter().map(|x| x + 1).collect::<Vec<i32>>();
+    let vector1_b = vector1.into_iter().map(|x| x * 10).collect::<Vec<i32>>();
+
+    let mut vector2 = vec![10, 20, 30]; // we will use .iter_mut() on this one
+    vector2.iter_mut().for_each(|x| *x += 100);
+
+    println!("{:?}", vector1_a);
+    println!("{:?}", vector2);
+    println!("{:?}", vector1_b);
 }
 ```
 
-هنگامی که برنامه را اجرا می‌کنید، پیام`"Time to panic!"` نشان داده می‌شود: `thread 'main' panicked at 'Time to panic!', src\main.rs:2:3`
-
-به یاد دارید که `src\main.rs` دایرکتوری و نام فایل است و `2:3` شماره خط و ستون. با این اطلاعات می‌توانید محل خطای کد را پیدا کنید و آن را اصلاح کنید.
-
-‫`panic!` یک ماکرو خوب، برای اطمینان از این است که متوجه بشوید چه زمانی چیزی خارج از شرایطی که برایش در نظر گرفته بودید کار می‌کند. به عنوان مثال، این تابع به نام `prints_three_things` همیشه اندیس [0]، [1] و [2] را از یک وکتور چاپ می‌کند. از آنجایی که ما قصد داریم که همیشه یک بردار با سه آیتم به آن بدهیم(شرطی که برای خودمان در نظر گرفتیم)، پس هیچ مشکلی وجود ندارد:
-
-```rust
-fn prints_three_things(vector: Vec<i32>) {
-    println!("{}, {}, {}", vector[0], vector[1], vector[2]);
-}
-
-fn main() {
-    let my_vec = vec![8, 9, 10];
-    prints_three_things(my_vec);
-}
-```
-
-`8، 9، 10` را چاپ می‌کند و همه چیز خوب است.
-
-اما تصور کنید که بعدا کدهای بیشتری می‌نویسیم و فراموش می‌کنیم که `my_vec` فقط می‌تواند سه آیتم داشته باشد. اکنون `my_vec` در این قسمت از برنامه دارای شش آیتم است(بی‌توجهی به شرط در نظر گرفته شده برای خودمان):
-
-```rust
-fn prints_three_things(vector: Vec<i32>) {
-  println!("{}, {}, {}", vector[0], vector[1], vector[2]);
-}
-
-fn main() {
-  let my_vec = vec![8, 9, 10, 10, 55, 99]; // Now my_vec has six things
-  prints_three_things(my_vec);
-}
-```
-
-هیچ خطایی رخ نمی‌دهد، زیرا [0] و [1] و [2] همگی در این `Vec` وجود دارند. برنامه هنوز کار می‌کند، ولی ما خارج از شرایطی هستیم که در نظر داشتیم. اگر واقعا داشتن فقط سه آیتم مهم بود چه؟ ما نمی‌دانیم که مشکلی وجود دارد زیرا برنامه وحشت‌زده نمی‌شود. باید کد را به این شکل می‌نوشتیم:
-
-```rust
-fn prints_three_things(vector: Vec<i32>) {
-    if vector.len() != 3 {
-        panic!("my_vec must always have three items") // will panic if the length is not 3
-    }
-    println!("{}, {}, {}", vector[0], vector[1], vector[2]);
-}
-
-fn main() {
-    let my_vec = vec![8, 9, 10];
-    prints_three_things(my_vec);
-}
-```
-
-اکنون می‌دانیم که آیا وکتور سه آیتم دارد یا خیر زیرا همانطور که برایش مشخص کرده‌ایم در غیر از این حالت، برنامه وحشت می‌کند:
-
-```rust
-    // ⚠️
-fn prints_three_things(vector: Vec<i32>) {
-    if vector.len() != 3 {
-        panic!("my_vec must always have three items")
-    }
-    println!("{}, {}, {}", vector[0], vector[1], vector[2]);
-}
-
-fn main() {
-    let my_vec = vec![8, 9, 10, 10, 55, 99];
-    prints_three_things(my_vec);
-}
-```
-
-این خروجی را به ما بر می‌گرداند:
+این را چاپ می‌کند:
 
 ```text
-thread 'main' panicked at 'my_vec must always have three items', src\main.rs:8:9
+[2, 3, 4]
+[110, 120, 130]
+[10, 20, 30]
 ```
- 
- با تشکر از `panic!` حالا ما دیگر فراموش نخواهیم کرد که `my_vec` حتما باید ۳ آیتم داشته باشد. `panic!` یک ماکروی خوب برای ایجاد یادآوری در کد شما است.
 
-سه ماکرو دیگر نیز وجود دارد که شبیه به `panic!` هستند که شما در تست کردن کدهایتان از آنها بسیار استفاده خواهید کرد. آنها عبارتند از: `assert!`, `assert_eq!`, `assert_ne!`.
+## map و foreach
+در دو مورد اول از متدی به نام `.map()` استفاده کردیم. این متد به شما امکان می‌دهد روی هر آیتم کاری انجام دهید، سپس مقدار جدید آن آیتم را باز گردانید. در آخرین مورد از متد `.for_each()` استفاده کردیم. این متد فقط به شما امکان می‌دهد برای هر آیتم کاری انجام دهید، اما مقدار بازگشتی ندارد. `.iter_mut()` به اضافه `for_each()` اساسا فقط یک حلقه `for` است. در داخل هر متد می‌توانیم برای هر آیتم یک نام بگذاریم (که آن را x نامیدیم) و از آن برای تغییر آن استفاده کنیم. به این موارد closure(بستار) می‌گویند و در قسمت بعدی با آن‌ها آشنا خواهیم شد.
 
-بیایید ببینیم هرکدام چه معنایی دارند:
+بیایید یک بار دیگر مثال بالا را مرور کنیم.
 
-- ‫`adsert!()`: اگر قسمت داخل `()` درست نباشد، برنامه دچار وحشت می‌شود.
-- ‫`assert_eq!()`: دو آیتم را داخل `()` می‌گیرد که باید برابر باشند.
-- ‫`assert_ne!()`: دو مورد داخل `()` نباید برابر باشند.
+ابتدا از `.iter()` روی `vector1` برای دریافت referenceها استفاده کردیم. هر آیتم را با 1 جمع کردیم و آن را به یک Vec جدید تبدیل کردیم. `vector1` هنوز زنده است زیرا ما فقط از referenceها استفاده کردیم: ما خود مقادیر را از آن نگرفتیم. اکنون `vector1` و یک Vec جدید به نام `vector1_a` داریم. از آنجایی که `.map()` فقط مقادیر را بر می‌گرداند، باید از `.collect()` برای تبدیل آن به `Vec` استفاده کنیم.
 
-چند مثال را ببینیم:
+سپس از `into_iter` برای به دست آوردن یک تکرار کننده بر اساس مقدار از `vector1` استفاده کردیم. این `vector1` را از بین می‌برد(`into_iter` مالکیت آن را می‌گیرد و برای خود نگه می‌دارد)، این کاری است که `into_iter()` انجام می‌دهد. بنابراین بعد از اینکه `vector1_b` را ساختیم، دیگر نمی توانیم از `vector1` استفاده کنیم.
+
+در نهایت از `.iter_mut()` برای `vector2` استفاده کردیم. قابل تغییر است، بنابراین ما نیازی به استفاده از `.collect()` برای ایجاد یک Vec جدید نداریم. در عوض، مقادیر را در همان Vec با مراجع قابل تغییر تغییر می‌دهیم. بنابراین `vector2` هنوز وجود دارد. از آنجا که ما به یک Vec جدید نیاز نداریم، از `for_each` استفاده می‌کنیم: این دقیقا مانند یک حلقه `for` است.
+
+
+## چگونه یک تکرار کننده کار می‌کند
+
+یک تکرار کننده با استفاده از روشی به نام `.next()` کار می‌کند که یک `Option` را باز می‌گرداند. وقتی از یک تکرار کننده استفاده می‌کنید، Rust بارها و بارها `next()` را فرا می‌خواند. اگر `Some` دریافت کرد، ادامه می‌دهد. اگر `None` دریافت کرد، متوقف می‌شود.
+
+آیا ماکرو `assert_eq!` را به خاطر دارید؟ در مستندات، شما همیشه آن را می‌بینید. در اینجا `assert_eq!` به خوبی به ما نشان می‌دهد که یک تکرار کننده چگونه کار می‌کند.
 
 ```rust
 fn main() {
-    let my_name = "Loki Laufeyson";
+    let my_vec = vec!['a', 'b', '거', '柳']; // Just a regular Vec
 
-    assert!(my_name == "Loki Laufeyson");
-    assert_eq!(my_name, "Loki Laufeyson");
-    assert_ne!(my_name, "Mithridates");
+    let mut my_vec_iter = my_vec.iter(); // This is an Iterator type now, but we haven't called it yet
+
+    assert_eq!(my_vec_iter.next(), Some(&'a'));  // Call the first item with .next()
+    assert_eq!(my_vec_iter.next(), Some(&'b'));  // Call the next
+    assert_eq!(my_vec_iter.next(), Some(&'거')); // Again
+    assert_eq!(my_vec_iter.next(), Some(&'柳')); // Again
+    assert_eq!(my_vec_iter.next(), None);        // Nothing is left: just None
+    assert_eq!(my_vec_iter.next(), None);        // You can keep calling .next() but it will always be None
 }
 ```
 
-این کد هیچ خروجی نخواهد داشت، زیرا هر سه ماکرو بدون هیچ مشکلی کارشان را تمام می‌کنند و این همان چیزی است که می‌خواهیم: اطمینان از اینکه همه چیز درست کار می‌کند.
-
-در صورت تمایل می‌توانید یک پیام را نیز اضافه کنید که ماکرو در صورت برخورد با یک مشکل، آن را نمایش دهد.
+## impl Iterator for <YOUR_TYPE>
+پیاده سازی `Iterator` برای struct یا enum خودتان خیلی سخت نیست. ابتدا بیایید یک کتابخانه برای کتاب‌هایمان بسازیم و بعد در مورد گسترش آن فکر کنیم.
 
 ```rust
-fn main() {
-    let my_name = "Loki Laufeyson";
+#[derive(Debug)] // we want to print it with {:?}
+struct Library {
+    library_type: LibraryType, // this is our enum
+    books: Vec<String>, // list of books
+}
 
-    assert!(
-        my_name == "Loki Laufeyson",
-        "{} should be Loki Laufeyson",
-        my_name
-    );
-    assert_eq!(
-        my_name, "Loki Laufeyson",
-        "{} and Loki Laufeyson should be equal",
-        my_name
-    );
-    assert_ne!(
-        my_name, "Mithridates",
-        "You entered {}. Input must not equal Mithridates",
-        my_name
-    );
+#[derive(Debug)]
+enum LibraryType { // libraries can be city libraries or country libraries
+    City,
+    Country,
+}
+
+impl Library {
+    fn add_book(&mut self, book: &str) { // we use add_book to add new books
+        self.books.push(book.to_string()); // we take a &str and turn it into a String, then add it to the Vec
+    }
+
+    fn new() -> Self { // this creates a new Library
+        Self {
+            library_type: LibraryType::City, // most are in the city so we'll choose City
+                                             // most of the time
+            books: Vec::new(),
+        }
+    }
+}
+
+fn main() {
+    let mut my_library = Library::new(); // make a new library
+    my_library.add_book("The Doom of the Darksword"); // add some books
+    my_library.add_book("Demian - die Geschichte einer Jugend");
+    my_library.add_book("구운몽");
+    my_library.add_book("吾輩は猫である");
+
+    println!("{:?}", my_library.books); // we can print our list of books
 }
 ```
 
-از آنجایی که این پیام‌ها فقط در صورتی نمایش داده می‌شوند که برنامه دچار وحشت شود. بنابراین برای دیدن یکی از این پیام‌ها بیایید این کد را اجرا کنیم:
+کد به خوبی کار می‌کند. اکنون می‌خواهیم `Iterator` را برای کتابخانه پیاده‌سازی کنیم تا بتوانیم از آن در حلقه `for` استفاده کنیم. در حال حاضر اگر یک حلقه `for` را امتحان کنیم، کار نمی‌کند:
 
 ```rust
-fn main() {
-    let my_name = "Mithridates";
-
-    assert_ne!(
-        my_name, "Mithridates",
-        "You enter {}. Input must not equal Mithridates",
-        my_name
-    );
+for item in my_library {
+    println!("{}", item); // ⚠️
 }
 ```
 
-نمایش خواهد داد:
+می‌گوید:
 
 ```text
-thread 'main' panicked at 'assertion failed: `(left != right)`
-  left: `"Mithridates"`,
- right: `"Mithridates"`: You entered Mithridates. Input must not equal Mithridates', src\main.rs:4:5
+error[E0277]: `Library` is not an iterator
+  --> src\main.rs:47:16
+   |
+47 |    for item in my_library {
+   |                ^^^^^^^^^^ `Library` is not an iterator
+   |
+   = help: the trait `std::iter::Iterator` is not implemented for `Library`
+   = note: required by `std::iter::IntoIterator::into_iter`
 ```
 
-به ما می‌گوید: «تو گفتی که `left != right` (عبارت سمت چپ نباید برابر سمت راست باشد)، اما `left == right`». و بعد از آن پیام ما را نشان می‌دهد که می‌گوید `You entered Mithridates. Input must not equal Mithridates`
+اما می‌توانیم Library را با `impl Iterator for Library` به یک تکرارکننده تبدیل کنیم. اطلاعات مربوط به ویژگی `Iterator` در اینجا در کتابخانه استاندارد موجود است: [https://doc.rust-lang.org/std/iter/trait.Iterator.html](https://doc.rust-lang.org/std/iter/trait.Iterator.html)
 
-استفاده از `unwrap` وقتی که برنامه‌تان را می‌نویسید و می‌خواهید هر زمان مشکلی بروز کرد از کار بیفتد خوب است. بعدا، وقتی که نوشتن کد تمام شد و از درست بودن همه شرایط اطمینان پیدا کردید، بهتر است `unwrap` را به چیز دیگری تغییر دهید که برنامه را از کار نمی‌اندازد.
+در سمت چپ بالای صفحه می‌گوید: `Associated Types: Item`(تایپ‌های مرتبط: Item) و `Required Methods: next`(متدهای مورد نیاز: next). تایپ مرتبط ما `String` خواهد بود، زیرا می‌خواهیم تکرارکننده Stringها را به ما بدهد.
 
-همچنین می‌توانید از `expect` استفاده کنید، که مانند `unwrap` است، اما کمی بهتر عمل می‌کند، زیرا شما پیام خود را به آن می‌دهید. کتاب‌های آموزشی معمولا این توصیه را می‌کنند: «اگر از `.unwrap()` زیاد استفاده می‌کنید، حداقل از `.expect()` برای ارسال پیام‌های خطای بهتر استفاده کنید».
-
-این کد از کار خواهد افتاد:
+در همان صفحه مستندات یک مثال هست:
 
 ```rust
-   // ⚠️
-fn get_fourth(input: &Vec<i32>) -> i32 {
-    let fourth = input.get(3).unwrap();
-    *fourth
+// an iterator which alternates between Some and None
+struct Alternate {
+    state: i32,
+}
+
+impl Iterator for Alternate {
+    type Item = i32;
+
+    fn next(&mut self) -> Option<i32> {
+        let val = self.state;
+        self.state = self.state + 1;
+
+        // if it's even, Some(i32), else None
+        if val % 2 == 0 {
+            Some(val)
+        } else {
+            None
+        }
+    }
+}
+
+fn main() {}
+```
+
+می‌توانید ببینید که در زیر `impl Iterator for Alternate` نوشته شده است `type Item = i32`. این همان تایپ مرتبط است.
+
+به کتابخانه‌ی خودمان برگردیم. تکرارکننده ما برای فهرست کتاب‌های ما خواهد بود که یک `Vec<String>` است. وقتی next را فراخوانی می‌کنیم، یک `String` به ما می‌دهد. بنابراین ما `type Item = String;` را خواهیم نوشت. این تایپ مرتبط ماست.
+
+برای پیاده سازی `Iterator`، باید تابع `fn next()` را بنویسید. اینجاست که شما تصمیم می‌گیرید که تکرار کننده چه کاری انجام دهد. برای `Library` ما، می‌خواهیم ابتدا آخرین کتاب‌ها را به ما بدهد. بنابراین ما از `match` با `.pop()` استفاده می‌کنیم که اگر `Some` باشد آخرین مورد را حذف می‌کند. ما همچنین می‌خواهیم کنار هر آیتم " is found!"(پیدا شد!) هم چاپ بشود. حالا کد ما به این شکل در خواهد آمد:
+
+```rust
+#[derive(Debug, Clone)]
+struct Library {
+    library_type: LibraryType,
+    books: Vec<String>,
+}
+
+#[derive(Debug, Clone)]
+enum LibraryType {
+    City,
+    Country,
+}
+
+impl Library {
+    fn add_book(&mut self, book: &str) {
+        self.books.push(book.to_string());
+    }
+
+    fn new() -> Self {
+        Self {
+            library_type: LibraryType::City,
+            // most of the time
+            books: Vec::new(),
+        }
+    }
+}
+
+impl Iterator for Library {
+    type Item = String;
+
+    fn next(&mut self) -> Option<String> {
+        match self.books.pop() {
+            Some(book) => Some(book + " is found!"), // Rust allows String + &str
+            None => None,
+        }
+    }
 }
 
 fn main() {
-    let my_vec = vec![9, 0, 10];
-    let fourth = get_fourth(&my_vec);
+    let mut my_library = Library::new();
+    my_library.add_book("The Doom of the Darksword");
+    my_library.add_book("Demian - die Geschichte einer Jugend");
+    my_library.add_book("구운몽");
+    my_library.add_book("吾輩は猫である");
+
+    for item in my_library.clone() { // we can use a for loop now. Give it a clone so Library won't be destroyed
+        println!("{}", item);
+    }
 }
 ```
 
-پیام خطا این خواهد بود:  `thread 'main' panicked at 'called Option::unwrap() on a None value', src\main.rs:7:18`.
+این را چاپ می‌کند:
 
-اکنون ما پیام خطای خودمان را با `expect` می‌نویسیم:
-
-```rust
-   // ⚠️
-fn get_fourth(input: &Vec<i32>) -> i32 {
-    let fourth = input.get(3).expect("Input vector needs at least 4 items");
-    *fourth
-}
-
-fn main() {
-    let my_vec = vec![9, 0, 10];
-    let fourth = get_fourth(&my_vec);
-}
+```text
+吾輩は猫である is found!
+구운몽 is found!
+Demian - die Geschichte einer Jugend is found!
+The Doom of the Darksword is found!
 ```
-
-دوباره از کار می‌افتد، اما پیام خطای بهتری نشان خواهد داد. `thread 'main' panicked at 'Input vector needs at least 4 items', src\main.rs:7:18`. `.expect()`. این کمی بهتر از پیامی است که `.unwrap()` نشان می‌داد، هرچند که همچنان به خاطر `None` دچار وحشت می‌شود.
-
-اکنون بیایید مثال دیگری از یک عملکرد بد را بررسی کنیم، در اینجا تابعی داریم که سعی می‌کند دو بار `unwrap` را انجام دهد. این تابع به عنوان ورودی یک `Vec<Option<i32>>` را می‌گیرد، بنابراین ممکن است هر آیتم یک `Some<i32>` یا شاید یک `None` باشد.
-
-```rust
-fn try_two_unwraps(input: Vec<Option<i32>>) {
-    println!("Index 0 is: {}", input[0].unwrap());
-    println!("Index 1 is: {}", input[1].unwrap());
-}
-
-fn main() {
-    let vector = vec![None, Some(1000)]; // This vector has a None, so it will panic
-    try_two_unwraps(vector);
-}
-```
-
-پیام این است: ``thread 'main' panicked at 'called `Option::unwrap()` on a `None` value', src\main.rs:2:32``. این پیام به ما نمی‌گوید که `.unwrap()` اول بود یا `.unwrap()` دوم که باعث بروز خطا شود، تا زمانی که خط مشخص شده در پیام خطا را بررسی کنیم. هرچند که در این کد اصولا بهتر است که ابتدا طول وکتور را بررسی کنیم و از `unwrap` هم استفاده نکنیم. اما ما که قصد انجام این تغییرات را نداریم پس حداقل با استفاده از `.expect()` شرایط را می‌توانیم **کمی** بهتر کنیم:
-
-```rust
-fn try_two_unwraps(input: Vec<Option<i32>>) {
-    println!("Index 0 is: {}", input[0].expect("The first unwrap had a None!"));
-    println!("Index 1 is: {}", input[1].expect("The second unwrap had a None!"));
-}
-
-fn main() {
-    let vector = vec![None, Some(1000)];
-    try_two_unwraps(vector);
-}
-```
-
-این پیام کمی بهتر است: `thread 'main' panicked at 'The first unwrap had a None!', src\main.rs:2:32`. علاوه بر شماره خط حالا می‌دانیم کدام آیتم هم باعث بروز خطا شده، پس بهتر می‌توانیم مشکل را بررسی کنیم.
-
-
-اگر می‌خواهید به جای برخورد با خطا، یک مقدار پیش‌فرض را دریافت کنید، می‌توانید از `unwrap_or` استفاده کنید. اگر این کار را انجام دهید برنامه هرگز وحشت نمی‌کند. یعنی:
-
-- ۱) این خوب است زیرا برنامه شما هیچ‌وقت وحشت نمی‌کند، اما
-- ۲) اگر می‌خواهید در صورت بروز مشکل برنامه دچار وحشت شود و از کار بیفتد، شاید خوب نباشد.
-
-اما از آنجایی که معمولا نمی‌خواهیم برنامه‌مان دچار وحشت شود، پس `unwrap_or` معمولا متد خوبی است.
-
-```rust
-fn main() {
-    let my_vec = vec![8, 9, 10];
-
-    let fourth = my_vec.get(3).unwrap_or(&0); // If .get doesn't work, we will make the value &0.
-                                              // .get returns a reference, so we need &0 and not 0
-                                              // You can write "let *fourth" with a * if you want fourth to be
-                                              // a 0 and not a &0, but here we just print so it doesn't matter
-
-    println!("{}", fourth);
-}
-```
-
-این `0` را چاپ می‌کند زیرا `.unwrap_or(&0)` حتی اگر `None` باشد، به جای وحشت کردن، باز هم یک پاسخ به ما بر می‌گرداند(مقدار پیش‌فرض که در اینجا 0 بود را برمی‌گرداند).
 
 

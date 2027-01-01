@@ -1,111 +1,125 @@
-# رشته‌ها (String)
-**[این فصل را در YouTube ببینید](https://youtu.be/pSyaGzGg26o)**
+# تایپ‌های کپی (copy type)
 
-‫Rust دو نوع رشته اصلی دارد: `String` و `&str`. تفاوت آن‌ها در چیست؟
+برخی از تایپ‌ها در Rust بسیار ساده هستند. به آنها **تایپ‌های کپی** یا **copy types** می‌گویند. این تایپ‌های ساده همه در پشته ذخیره می‌شوند و کامپایلر اندازه آنها را می‌داند. این بدان معناست که کپی کردن آنها بسیار آسان است، بنابراین کامپایلر همیشه زمانی که برای یک تابع ارسالشان می‌کنید، آن‌ها را کپی می‌کند. همیشه کپی می‌شوند زیرا آنقدر کوچک و ساده هستند که دلیلی برای کپی نکردن وجود ندارد. بنابراین لازم نیست نگران مالکیت این نوع باشید، چرا که مالکیت آن‌ها منتقل نمی‌شود، بلکه یک کپی از آن‌ها به تابع فرستاده می‌شوند و نه خود متغیر و مالکیت آن.
 
-- ‫`&str` یک رشته ساده است. وقتی `let my_variable = "Hello, world!"` را می‌نویسید، یک `&str` ایجاد می‌کنید. `&str` بسیار سریع است.
-- ‫`String` یک رشته پیچیده‌تر است. کمی کندتر است، اما عملکردهای بیشتری دارد. `String` یک اشاره‌گر است با داده‌هایی روی heap.
+این انواع ساده عبارتند از: اعداد صحیح، اعداد اعشاری، بولی (`true` و `false`)، و `char`.
 
-همچنین توجه داشته باشید که `&str` دارای `&` در جلوی آن است زیرا برای استفاده از `str` به یک مرجع نیاز دارید. این به دلیلی است که در بالا دیدیم: stack باید اندازه را بداند. بنابراین به آن یک `&` می‌دهیم که اندازه‌اش را می‌داند و آن را خوشحال می‌کنیم. همچنین، چون از `&` برای تعامل با `str` استفاده می‌کنید، مالک آن نیستید. اما `String` یک نوع **مالکیت** است. به زودی خواهیم فهمید که چرا دانستن آن مهم است.
+چگونه متوجه می‌شوید که یک تایپ، کپی را **پیاده سازی می کند**؟  می‌توانید مستندات را بررسی کنید. به عنوان مثال، در اینجا مستندات برای char را نگاه می‌کنیم:
 
-‫`&str` و `String` هر دو `UTF-8` هستند. برای مثال می توانید بنویسید:
+[https://doc.rust-lang.org/std/primitive.char.html](https://doc.rust-lang.org/std/primitive.char.html)
 
-``` rust
+سمت چپ در بخش **Trait Implementations** می‌توانید **Copy**, **Debug** و **Display** را ببینید. بنابراین می‌دانید که یک `char`:
+
+- هنگام ارسال آن به یک تابع کپی می شود (**Copy**)
+- می تواند از `{}` برای چاپ استفاده کند (**Display**)
+- می تواند از `{:?}` برای چاپ استفاده کند (**Debug**)
+
+```rust
+fn prints_number(number: i32) { // There is no -> so it's not returning anything
+                             // If number was not copy type, it would take it
+                             // and we couldn't use it again
+    println!("{}", number);
+}
+
 fn main() {
-    let name = "서태지"; // This is a Korean name. No problem, because a &str is UTF-8.
-    let other_name = String::from("Adrian Fahrenheit Țepeș"); // Ț and ș are no problem in UTF-8.
+    let my_number = 8;
+    prints_number(my_number); // Prints 8. prints_number gets a copy of my_number
+    prints_number(my_number); // Prints 8 again.
+                              // No problem, because my_number is copy type!
 }
 ```
 
-می‌توانید در `String::from("Adrian Fahrenheit Țepeș")` ببینید که ساختن `String` از یک `&str` آسان است. با وجود تمام تفاوت‌هایشان، این دو نوع به شکل نزدیکی با یکدیگر مرتبط هستند.
+اما اگر به مستندات String نگاه کنید، خواهید دید که یکی از تایپ‌های کپی نیست.
 
-به لطف UTF-8 حتی می‌توانید از ایموجی‌ها هم به راحتی در متن رشته‌ی خود استفاده کنید.
+[https://doc.rust-lang.org/std/string/struct.String.html](https://doc.rust-lang.org/std/string/struct.String.html)
+
+در سمت چپ **Trait Implementations** می توانید به ترتیب حروف الفبا نگاه کنید. A، B، C... می‌بینید که **Copy** در C وجود ندارد. اما **Clone** وجود دارد. **Clone** شبیه **Copy** است، اما معمولا به حافظه بیشتری نیاز دارد. همچنین، باید آن را با `.clone()` فراخوانی کنید. کلون مانند کپی خودبه‌خود انجام نمی‌شود.
+
+در این مثال، `prints_country()` نام کشور را چاپ می‌کند، یک `String`. ما می‌خواهیم آن را دو بار چاپ کنیم، اما نمی‌توانیم:
 
 ```rust
+fn prints_country(country_name: String) {
+    println!("{}", country_name);
+}
+
 fn main() {
-    let name = "😂";
-    println!("My name is actually {}", name);
+    let country = String::from("Kiribati");
+    prints_country(country);
+    prints_country(country); // ⚠️
 }
 ```
 
-در کامپیوتر شما باید این متن چاپ شود: `My name is actually 😂`، مگر اینکه خط فرمان شما توانایی استفاده و چاپ `utf8` را نداشته باشد که در این‌صورت `My name is actually ` را چاپ خواهد کرد. اما Rust با ایموجی‌ها یا هر یونیکد دیگری مشکلی ندارد.
+ولی حالا دیگر پیام خطا را به خوبی درک می‌کنیم:
 
-بیایید دوباره به دلیل استفاده از `&` برای `str` نگاه کنیم تا مطمین شویم که دلیلش را متوجه شده‌ایم.
+```text
+error[E0382]: use of moved value: `country`
+ --> src\main.rs:4:20
+  |
+2 |     let country = String::from("Kiribati");
+  |         ------- move occurs because `country` has type `std::string::String`, which does not implement the `Copy` trait
+3 |     prints_country(country);
+  |                    ------- value moved here
+4 |     prints_country(country);
+  |                    ^^^^^^^ value used here after move
+```
 
-- ‫`str` یک تایپ با اندازه پویا است (اندازه پویا = اندازه می‌تواند متفاوت باشد). برای مثال، نام‌های "서태지" و "Adrian Fahrenheit Țepeș" اندازه یکسانی ندارند:
+بخش مهم این است: `which does not implement the Copy trait` «ویژگی کپی را پیاده‌سازی نکرده». اما در مستندات دیدیم که String ویژگی `Clone` را پیاده سازی می‌کند. بنابراین می توانیم `.clone()` را به کد خود اضافه کنیم. این یک Clone ایجاد می‌کند و ما آن را به تابع ارسال می‌کنیم. اکنون `country` هنوز زنده است، بنابراین می‌توانیم از آن استفاده کنیم.
 
 ```rust
-fn main() {
+fn prints_country(country_name: String) {
+    println!("{}", country_name);
+}
 
-    println!("A String is always {:?} bytes. It is Sized.", std::mem::size_of::<String>()); // std::mem::size_of::<Type>() به شما سایز یک نوع را به بایت می‌دهد
-    println!("And an i8 is always {:?} bytes. It is Sized.", std::mem::size_of::<i8>());
-    println!("And an f64 is always {:?} bytes. It is Sized.", std::mem::size_of::<f64>());
-    println!("But a &str? It can be anything. '서태지' is {:?} bytes. It is not Sized.", std::mem::size_of_val("서태지")); // std::mem::size_of_val() به شما سایز یک متغیر را به بایت می‌دهد
-    println!("And 'Adrian Fahrenheit Țepeș' is {:?} bytes. It is not Sized.", std::mem::size_of_val("Adrian Fahrenheit Țepeș"));
+fn main() {
+    let country = String::from("Kiribati");
+    prints_country(country.clone()); // make a clone and give it to the function. Only the clone goes in, and country is still alive
+    prints_country(country);
+}
+```
+
+البته، اگر `String` خیلی بزرگ باشد، `.clone()` می‌تواند باعث اشغال حافظه زیادی بشود. یک `String` می‌تواند یک کتاب کامل باشد، و هر بار که `.clone()` را فرا می‌خوانیم، کتاب را کپی می‌کند. بنابراین استفاده از `&` برای ارسال یک reference، راه سریعتری است. به عنوان مثال، این کد یک `&str` را به انتهای یک `String` اضافه می‌کند و سپس هر بار که از آن در یک تابع استفاده می‌شود، یک کلون از آن ایجاد می‌کند:
+
+```rust
+fn get_length(input: String) { // Takes ownership of a String
+    println!("It's {} words long.", input.split_whitespace().count()); // splits to count the number of words
+}
+
+fn main() {
+    let mut my_string = String::new();
+    for _ in 0..50 {
+        my_string.push_str("Here are some more words "); // push the words on
+        get_length(my_string.clone()); // gives it a clone every time
+    }
 }
 ```
 
 این را چاپ می‌کند:
 
 ```text
-A String is always 24 bytes. It is Sized.
-And an i8 is always 1 bytes. It is Sized.
-And an f64 is always 8 bytes. It is Sized.
-But a &str? It can be anything. '서태지' is 9 bytes. It is not Sized.
-And 'Adrian Fahrenheit Țepeș' is 25 bytes. It is not Sized.
+It's 5 words long.
+It's 10 words long.
+...
+It's 250 words long.
 ```
 
-به همین دلیل است که ما به یک `&` نیاز داریم، زیرا `&` یک اشاره‌گر می‌سازد و Rust اندازه اشاره‌گر را می‌داند. بنابراین اشاره‌گر روی stack می‌رود. اگر آن را `str` می‌نوشتیم، Rust نمی‌دانست چه کاری انجام دهد زیرا اندازه را نمی‌دانست.
+این کد ۵۰ کلون(شبیه‌سازی) می‌سازد.
 
-
-
-راه‌های زیادی برای ساخت `String` وجود دارد. در اینجا برخی از آن‌ها را مرور می‌کنیم:
-
-- ‫`String::from("This is the string text");` این متدی برای `String` است که متنی را می‌گیرد و یک String از آن ایجاد می‌کند.
-- ‫`"This is the string text".to_string()`. این روشی برای `&str` است که آن را به یک String تبدیل می‌کند.
-- ماکرو `format!`. مانند `println!` است با این تفاوت که به جای چاپ، یک String ایجاد می‌کند. بنابراین می‌توانید این کار را انجام دهید:
+در اینجا همان کد را دوباره می‌نویسیم که به جای clone از یک reference استفاده می‌کند که روش بهتری است:
 
 ```rust
-fn main() {
-    let my_name = "Billybrobby";
-    let my_country = "USA";
-    let my_home = "Korea";
+fn get_length(input: &String) {
+    println!("It's {} words long.", input.split_whitespace().count());
+}
 
-    let together = format!(
-        "I am {} and I come from {} but I live in {}.",
-        my_name, my_country, my_home
-    );
+fn main() {
+    let mut my_string = String::new();
+    for _ in 0..50 {
+        my_string.push_str("Here are some more words ");
+        get_length(&my_string);
+    }
 }
 ```
 
-اکنون یک String به نام `together` داریم، اما هنوز آن را چاپ نکرده‌ایم.
-
-- یکی دیگر از راه‌های ساخت یک String متد `.into()` است، اما کمی با روش‌هایی که قبلا گفتیم متفاوت است زیرا `.into()` فقط برای ساخت `String` نیست. برخی از تایپ‌ها به راحتی می‌توانند با استفاده از `From` و `.into()` به تایپ دیگری تبدیل شوند. و اگر `From` دارید، `.into()` را نیز دارید. `From` واضح‌تر است زیرا از قبل تایپ را مشخص کرده‌اید: شما و کامپایلر می‌دانید که `String::from(«Some str»)` یک `String` از یک `&str` است. اما با `.into()`، گاهی اوقات کامپایلر نمی‌داند شما چه چیزی می‌خواهید:
-
-```rust
-fn main() {
-    let my_string = "Try to make this a String".into(); // ⚠️
-}
-```
-
-‫Rust نمی‌داند چه تایپی را می‌خواهید، زیرا بسیاری از تایپ‌ها را می توان از `&str` ساخت. پیغام خطا به ما می‌گوید: «من می توانم یک `&str` را به چیزهای زیادی تبدیل کنم. کدام یک را می‌خواهید؟»
-
-```text
-error[E0282]: type annotations needed
- --> src\main.rs:2:9
-  |
-2 |     let my_string = "Try to make this a String".into();
-  |         ^^^^^^^^^ consider giving `my_string` a type
-```
-
-بنابراین می‌توانید این کار را انجام دهید:
-
-```rust
-fn main() {
-    let my_string: String = "Try to make this a String".into();
-}
-```
-
-و اکنون یک رشته دریافت می‌کنید.
+صفر به جای 50 کلون.
 
 

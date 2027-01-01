@@ -1,107 +1,100 @@
-# ارسال ارجاع(reference) به توابع
-**این فصل را در YouTube ببینید: [مرجع غیرقابل تغییر](https://youtu.be/mKWXt9YTavc) و [مرجعات قابل تغییر](https://youtu.be/kJV1wIvAbyk)**
+# تایپ‌های مجموعه‌ای (Collection types)
+# آرایه‌ (Array)
 
- ‫referenceها برای توابع بسیار مفید هستند. قانون مقادیر در Rust این است: «یک مقدار فقط می‌تواند یک مالک داشته باشد».
+‫Rust تایپ‌های زیادی برای ساخت مجموعه دارد. مجموعه‌ها برای زمانی هستند که به بیش از یک مقدار در یک متغیر نیاز دارید. به عنوان مثال، می‌توانید اطلاعاتی در مورد تمام شهرهای کشور خود در یک متغیر داشته باشید. ما با آرایه‌ها شروع می‌کنیم که سریع‌ترین هستند اما کمترین عملکرد را نیز دارند. آنها به نوعی شبیه `&str` هستند.
 
-این کد کار نخواهد کرد:
+یک آرایه، داده‌هایی است در داخل براکت‌های مربعی: `[ ]`.
+
+آرایه‌ها:
+
+- نباید اندازه آنها تغییر کند،
+- فقط باید دارای یک تایپ باشند.
+
+با این حال آن‌ها بسیار سریع هستند.
+
+تایپ آرایه این است: `[type; number]`. به عنوان مثال، نوع آرایه‌ی `["One", "Two"]` برابر `[&str; 2]` است. این بدان معنی است که حتی این دو آرایه تایپ‌های مختلفی دارند:
 
 ```rust
-fn print_country(country_name: String) {
-    println!("{}", country_name);
-}
-
 fn main() {
-    let country = String::from("Austria");
-    print_country(country); // We print "Austria"
-    print_country(country); // ⚠️
+    let array1 = ["One", "Two"]; // تایپ: [&str; 2]
+    let array2 = ["One", "Two", "Five"]; // تایپ: [&str; 3].
 }
 ```
 
-این کار نمی کند زیرا `country` از بین رفته است. بیایید کد را بررسی کنیم:
-
-- گام ۱: یک `String` به نام `country` ایجاد می‌کنیم. `country` مالک `String` و تابع `main` مالک `country` است.
-- گام ۲: `country` را به `print_country` می‌دهیم. تابع `print_country` یک `->` ندارد، بنابراین چیزی به تابع `main` بر نمی‌گرداند. پس از اتمام کار تابع `print_country` و برگشتن به تابع `main`، دیگر `String` ما مرده است و `country` دیگر در `main` وجود ندارد.(آن را در `print_country` رها کردیم تا بمیرد)
-- گام ۳: ما مجددا سعی می‌کنیم`country` را به `print_country` بدهیم، اما قبلا این کار را انجام داده‌ایم و `country` دیگر در تابع `main` وجود ندارد که بخواهد آن را به کسی بدهد.
-
-البته می‌توانیم کاری کنیم که `String`مان را از `print_country` پس بگیریم، اما کمی ناخوشایند است.
+در اینجا یک نکته خوب وجود دارد: برای دانستن تایپ یک متغیر، می‌توانید با دادن دستورالعمل‌های بد از کامپایلر «بپرسید». مثلا:
 
 ```rust
-fn print_country(country_name: String) -> String {
-    println!("{}", country_name);
-    country_name // return it here
-}
-
 fn main() {
-    let country = String::from("Austria");
-    let country = print_country(country); // we have to use let here now to get the String back
-    print_country(country);
+    let seasons = ["Spring", "Summer", "Autumn", "Winter"];
+    let seasons2 = ["Spring", "Summer", "Fall", "Autumn", "Winter"];
+    seasons.ddd(); // ⚠️
+    seasons2.thd(); // ⚠️ as well
 }
 ```
-
-حالا این چاپ خواهد شد:
+کامپایلر می‌گوید، "چی؟ هیچ متد `.ddd()` برای seasons و هیچ متد `.thd()` برای seasons2 وجود ندارد! همانطور که می‌بینید:
 
 ```text
-Austria
-Austria
+error[E0599]: no method named `ddd` found for array `[&str; 4]` in the current scope
+ --> src\main.rs:4:13
+  |
+4 |     seasons.ddd(); // 
+  |             ^^^ method not found in `[&str; 4]`
+
+error[E0599]: no method named `thd` found for array `[&str; 5]` in the current scope
+ --> src\main.rs:5:14
+  |
+5 |     seasons2.thd(); // 
+  |              ^^^ method not found in `[&str; 5]`
 ```
 
-هرچند راه بسیار بهتری برای رفع این مشکل وجود دارد، افزودن `&`
+که می‌گوید: `` method not found in `[&str; 4]` ``. که همان تایپ seasons است.
 
-```rust
-fn print_country(country_name: &String) {
-    println!("{}", country_name);
-}
-
-fn main() {
-    let country = String::from("Austria");
-    print_country(&country); // We print "Austria"
-    print_country(&country); // That was fun, let's do it again!
-}
-```
-
-اکنون `print_country()` تابعی است که یک reference به یک `String` را میگیرد: یک `&String` را. و ما با نوشتن `&country` برای آن یک reference را ارسال می‌کنیم. با این کار به تابع `print_country` می‌گوییم **"تو می توانی به چیزی که برایت فرستادم نگاه کنی، اما من مالکیت آن را حفظ خواهم کرد"**.
-
-
-
-
-حالا بیایید کاری مشابه با یک reference قابل تغییر انجام دهیم. در اینجا نمونه‌ای از تابعی را داریم که از یک متغیر قابل تغییر استفاده می‌کند.
-
-```rust
-fn add_hungary(country_name: &mut String) { // first we say that the function takes a mutable reference
-    country_name.push_str("-Hungary"); // push_str() adds a &str to a String
-    println!("Now it says: {}", country_name);
-}
-
-fn main() {
-    let mut country = String::from("Austria");
-    add_hungary(&mut country); // we also need to give it a mutable reference.
-}
-```
-
-این کد `Now it says: Austria-Hungary` را چاپ می کند.
-
-بنابراین برای نتیجه گیری:
-
-- `‫fn function_name(variable: String)` یک `String` را می گیرد و مالک آن است. اگر چیزی برنگرداند، متغیر در داخل تابع می‌میرد.
-- ‫`fn function_name(variable: &String)` یک `String` را قرض می‌گیرد و می‌تواند به آن نگاه کند.
-- ‫`fn function_name(variable: &mut String)` یک `String` را قرض می‌گیرد و می‌تواند آن را تغییر دهد.
-
-بیایید یک مثال را بررسی کنیم که شبیه به یک refrence قابل تغییر عمل می‌کند، اما اینطور نیست.
+اگر یک آرایه با تمام مقادیر یکسان می‌خواهید، می‌توانید آن را به صورت زیر تعریف کنید:
 
 ```rust
 fn main() {
-    let country = String::from("Austria"); // country is not mutable, but we are going to print Austria-Hungary. How?
-    adds_hungary(country);
-}
-
-fn adds_hungary(mut country: String) { // Here's how: adds_hungary takes the String and declares it mutable!
-    country.push_str("-Hungary");
-    println!("{}", country);
+    let my_array = ["a"; 10];
+    println!("{:?}", my_array);
 }
 ```
 
-چه طور ممکنه؟ به این دلیل است که `mut country` یک refrence نیست: پس از دریافت، `adds_hungary` مالک `country` است. (به یاد داشته باشید، `String` را می گیرد نه `&String`). لحظه‌ای که `adds_hungary` را فرا می‌خوانید، مالک آن می‌شود. `country` دیگر ربطی به `String::from("Austria")` ندارد. بنابراین `adds_hungary` می‌تواند `country` را به‌عنوان قابل تغییر در نظر بگیرد، و انجام این کار کاملا ایمن است.
+این کد عبارت `["a", "a", "a", "a", "a", "a", "a", "a", "a", "a"]` را چاپ می‌کند.
 
-گزارش کارمندمان و وضعیت مدیر را به خاطر دارید؟ در این شرایط مثل این است که کارمند مالکیت کامپیوتر خود را به مدیر می‌دهد. کارمند دیگر هرگز آن را لمس نمی‌کند، بنابراین مدیر می‌تواند هر کاری که می‌خواهد با آن انجام دهد.
+از این روش خیلی وقت‌ها برای ایجاد بافر استفاده می‌شود. به عنوان مثال، `let mut buffer = [0; 640]` آرایه‌ای از 640 صفر ایجاد می‌کند. سپس می‌توانیم صفر را به اعداد دیگر تغییر دهیم تا داده‌ها را اضافه کنیم.
+
+شما می‌توانید ورودی‌های یک آرایه را با [] فهرست کنید(دریافت کنید). ورودی اول [0]، دومی [1] و غیره است.
+
+```rust
+fn main() {
+    let my_numbers = [0, 10, -20];
+    println!("{}", my_numbers[1]); // prints 10
+}
+```
+
+شما می‌توانید یک برش(یک قطعه) از یک آرایه را دریافت کنید. ابتدا به یک & نیاز دارید، زیرا کامپایلر اندازه را نمی‌داند. سپس می‌توانید از `..` برای نشان دادن محدوده استفاده کنید.
+
+برای مثال، بیایید از این آرایه استفاده کنیم: `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`.
+
+```rust
+fn main() {
+    let array_of_ten = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+    let three_to_five = &array_of_ten[2..5];
+    let start_at_two = &array_of_ten[1..];
+    let end_at_five = &array_of_ten[..5];
+    let everything = &array_of_ten[..];
+
+    println!("Three to five: {:?}, start at two: {:?}, end at five: {:?}, everything: {:?}", three_to_five, start_at_two, end_at_five, everything);
+}
+```
+
+فراموش نکنید:
+
+- اعداد اندیس از 0 شروع می شوند (نه 1)
+- محدوده‌های اندیس **انحصاری** هستند (آخرین عدد را شامل نمی‌شوند)
+
+بنابراین `[0..2]` به معنای اندیس اول و اندیس دوم (0 و 1) است. یا می‌توانید آن را اندیس «صفرم و یکم» بنامید. مورد سوم که اندیس 2 است را شامل نمی‌شود.
+
+شما همچنین می توانید یک محدوده **شامل** داشته باشید، به این معنی که شامل آخرین عدد نیز می‌شود. برای این کار، به `..`، یک `=` را اضافه می‌کنیم `..=`. بنابراین اگر مورد اول، دوم و سوم را می‌خواهید، به جای `[0..2]` می‌توانید بنویسید `[0..=2]`.
 
 

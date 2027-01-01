@@ -1,242 +1,148 @@
-# Arc
+# Attributes
 
-یادتان هست که برای دادن یک متغیر به بیش از یک مالک از `Rc` استفاده کردیم. حالا اگر همین کار را بخواهیم برای thread(رشته‌ها) انجام دهیم، به یک `Arc` نیاز داریم. `Arc` مخفف «atomic reference counter» به معنای «شمارگر ارجاع اتمی» است. اتمی به این معنی که از پردازنده کامپیوتر استفاده می‌کند. و کارکرد آن به این شکل است که باعث می‌شود نوشتن روی متغیرها در هرزمان فقط یک‌بار مجاز باشد، و فقط توسط یک thread در یک‌زمان اجازه ثبت یا تغییر متغیر داده می‌شود و threadهای دیگر باید صبر کنند تا متغیر آزاد شود. این مهم است زیرا اگر دو رشته‌پردازش‌گر به طور همزمان داده‌ها را بنویسند، نتیجه اشتباهی خواهید گرفت. برای مثال، تصور کنید اگر بتوانید این کار را در Rust انجام دهید:
+قبلا کدی مانند `#[derive(Debug)]` را دیده‌اید: این نوع کد، **attribute** یا **خاصیت** نامیده می‌شود. قطعات کوچکی از کد هستند که اطلاعاتی را به کامپایلر می‌دهند. ایجاد آنها آسان نیست، اما استفاده از آنها بسیار آسان است. اگر یک Attribute را فقط با `#` بنویسید، روی کد خط بعدی تأثیر می‌گذارد. اما اگر آن را با `#!` بنویسید، همه چیز را در فضای خودش تحت تأثیر قرار می‌دهد.
 
-```rust
-// 🚧
-let mut x = 10;
+در اینجا به برخی از Attributeهایی که بسیار خواهید دید نگاه می‌اندازیم:
 
-for i in 0..10 { // Thread 1
-    x += 1
-}
-for i in 0..10 { // Thread 2
-    x += 1
-}
-```
-
-اگر Thread 1 و Thread 2 با هم شروع شوند، شاید این اتفاق بیفتد:
-
-- ‫Thread 1 می‌بیند متغیر برابر 10 است، با 1 جمع می‌کند و 11 را روی متغیر می‌نویسد. سپس Thread 2 می‌بیند مقدار برابر 11 است، می‌نویسد 12. تا اینجا مشکلی وجود ندارد.
-- ‫Thread 1 مقدار 12 را می‌بیند. در همان زمان، Thread 2 هم متغیر را می‌خواند و 12 را می‌بیند. Thread 1 مقدار 13 را می‌نویسد. و از آنجایی که ارتباطی با Thread 2 ندارد و از هم بی‌خبر هستند، پس Thread 2 هم همان 13 را می‌نویسد. اکنون ما 13 را داریم، اما باید 14 باشد. این یک مشکل بزرگ است.
-
-یک `Arc` از پردازنده استفاده می‌کند تا مطمئن شود که این اتفاق نمی‌افتد، بنابراین این روشی است که باید زمانی که با بیش از یک رشته‌ی پردازشی(thread) سر و کار دارید استفاده کنید. هرچند اگر تنها یک رشته داشته باشید، از آنجایی که با مشکل تداخل بین رشته‌ها روبرو نیستید، شاید `Arc` بهترین گزینه نباشد، زیرا `Rc` کمی سریع‌تر است.
-
-با این حال، نمی‌توانید داده‌ها را فقط با `Arc` تغییر دهید. بنابراین داده‌ها را در یک `Mutex` قرار می‌دهید، و سپس `Mutex` را در یک `Arc` می‌پیچید.
-
-حالا بیایید از `Mutex` در داخل `Arc` برای تغییر مقدار یک عدد استفاده کنیم. ابتدا یک thread راه‌اندازی می‌کنیم:
+## ‫[allow(dead_code)] و [allow(unused_variables)]
+‫`#[allow(dead_code)]` و `#[allow(unused_variables)]`. اگر کدی بنویسید که از آن استفاده نمی‌کنید، Rust آن را کامپایل می‌کند اما به شما در مورد آن اطلاع می‌دهد. برای مثال، در اینجا یک struct وجود دارد که هیچ چیزی در آن وجود ندارد، و همچنین یک متغیر هم داریم، که بعد از تعریف اولیه، از آن‌ها هیچ استفاده‌ای نمی‌کنیم.
 
 ```rust
+struct JustAStruct {}
+
 fn main() {
-
-    let handle = std::thread::spawn(|| {
-        println!("The thread is working!") // Just testing the thread
-    });
-
-    handle.join().unwrap(); // Make the thread wait here until it is done
-    println!("Exiting the program");
+    let some_char = 'ん';
 }
 ```
 
-تا اینجا فقط چاپ شده است:
+اگر این را کامپایل کنید، Rust به شما یادآوری می‌کند که از آنها استفاده نکرده‌اید:
 
 ```text
-The thread is working!
-Exiting the program
+warning: unused variable: `some_char`
+ --> src\main.rs:4:9
+  |
+4 |     let some_char = 'ん';
+  |         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_some_char`
+  |
+  = note: `#[warn(unused_variables)]` on by default
+
+warning: struct is never constructed: `JustAStruct`
+ --> src\main.rs:1:8
+  |
+1 | struct JustAStruct {}
+  |        ^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` on by default
 ```
 
-خوب حالا بیایید آن را در یک حلقه `for` در بازه‌ی `0..5` قرار دهیم:
+ما می‌دانیم که می‌توانید قبل از نام متغیر یک `_` بنویسید تا کامپایلر ساکت شود:
 
 ```rust
+struct _JustAStruct {}
+
 fn main() {
-
-    let handle = std::thread::spawn(|| {
-        for _ in 0..5 {
-            println!("The thread is working!")
-        }
-    });
-
-    handle.join().unwrap();
-    println!("Exiting the program");
+    let _some_char = 'ん';
 }
 ```
 
-این هم کار می‌کند. موارد زیر را دریافت می‌کنیم:
+اما همچنین شما می‌توانید از attributeها نیز استفاده کنید. در پیام دیدیم که کامپایلر از این دو عبارت استفاده کرده بود:`#[warn(unused_variables)]` و `#[warn(dead_code)]`. در کد ما، `JustAStruct` کد مرده(`dead_code`)، و `some_char` یک متغیر استفاده نشده(`unused_variables`) است. متضاد `warn`(اخطار) `allow`(اجازه) است، بنابراین می توانیم این را بنویسیم و کامپایلر دیگر شکایتی نمی‌کند:
+
+```rust
+#![allow(dead_code)]
+#![allow(unused_variables)]
+
+struct Struct1 {} // Create five structs
+struct Struct2 {}
+struct Struct3 {}
+struct Struct4 {}
+struct Struct5 {}
+
+fn main() {
+    let char1 = 'ん'; // and four variables. We don't use any of them but the compiler is quiet
+    let char2 = ';';
+    let some_str = "I'm just a regular &str";
+    let some_vec = vec!["I", "am", "just", "a", "vec"];
+}
+```
+
+البته برخورد با کدهای مرده و متغیرهای استفاده نشده مهم است. اما گاهی اوقات می‌خواهید کامپایلر برای مدتی ساکت باشد. یا ممکن است لازم باشد کدی را نشان دهید یا Rust را به افراد آموزش دهید و نمی‌خواهید آنها را با پیام‌های کامپایلر گیج کنید.
+
+## ‫[derive(TraitName)]
+‫`#[derive(TraitName)]` به شما امکان می‌دهد برخی از traitها را برای structها و enumهایی که ایجاد می‌کنید استخراج(derive) کنید. با بسیاری از traitهای مشترک که می‌توانند به طور خودکار استخراج شوند کار می‌کند. برخی مانند `Display` نمی‌توانند به طور خودکار derive شوند، زیرا برای `Display` باید نحوه نمایش را انتخاب کنید:
+
+```rust
+// ⚠️
+#[derive(Display)]
+struct HoldsAString {
+    the_string: String,
+}
+
+fn main() {
+    let my_string = HoldsAString {
+        the_string: "Here I am!".to_string(),
+    };
+}
+```
+
+پیام خطا این را به شما خواهد گفت:
 
 ```text
-The thread is working!
-The thread is working!
-The thread is working!
-The thread is working!
-The thread is working!
-Exiting the program
+error: cannot find derive macro `Display` in this scope
+ --> src\main.rs:2:10
+  |
+2 | #[derive(Display)]
+  |
 ```
 
-حالا بیایید یک thread دیگر بسازیم. هر دو رشته کاری مشابه را انجام می‌دهند. می‌بینید که threadها هم‌زمان کار می‌کنند. اگر کد زیر را چندین بار اجرا کنید، خواهید دید که گاهی اوقات ابتدا می‌گوید `Thread 1 is working!`، اما گاهی اوقات `Thread 2 is working!` اول است. به این می گویند **concurrency** یا **هم‌زمانی** که به معنای «اجرا شدن هم‌زمان، کنار هم‌دیگر» است.
+## محدودیت در derive 
+اما برای ویژگی‌هایی که می‌توانند به‌طور خودکار استخراج شوند، می‌توانید هر تعداد از آن‌ها را که دوست دارید وارد کنید. بیایید به `HoldsAString` هفت ویژگی در یک خط بدهیم، فقط برای سرگرمی، حتی اگر تنها به یکی از آن‌ها بیشتر نیاز ندارد.
 
 ```rust
-fn main() {
-
-    let thread1 = std::thread::spawn(|| {
-        for _ in 0..5 {
-            println!("Thread 1 is working!")
-        }
-    });
-
-    let thread2 = std::thread::spawn(|| {
-        for _ in 0..5 {
-            println!("Thread 2 is working!")
-        }
-    });
-
-    thread1.join().unwrap();
-    thread2.join().unwrap();
-    println!("Exiting the program");
+#[derive(Debug, PartialEq, Eq, Ord, PartialOrd, Hash, Clone)]
+struct HoldsAString {
+    the_string: String,
 }
-```
-
-یکی از این‌ها چاپ خواهد شد:
-
-```text
-Thread 1 is working!
-Thread 1 is working!
-Thread 1 is working!
-Thread 1 is working!
-Thread 1 is working!
-Thread 2 is working!
-Thread 2 is working!
-Thread 2 is working!
-Thread 2 is working!
-Thread 2 is working!
-Exiting the program
-
-// --- یا ---
-
-Thread 2 is working!
-// ...
-Thread 1 is working!
-// ...
-Exiting the program
-```
-
-اکنون می‌خواهیم مقدار `my_number` را تغییر دهیم. در حال حاضر `i32` است. ما آن را به `Arc<Mutex<i32>>` تغییر می‌دهیم: یک `i32` که می‌توان آن را تغییر داد و توسط `Arc` محافظت می‌شود.
-
-```rust
-// 🚧
-let my_number = Arc::new(Mutex::new(0));
-```
-
-اکنون که این را داریم، می‌توانیم آن را clone کنیم. هر clone(شبیه‌سازی) می‌تواند به یک رشته مختلف برود. ما دو رشته داریم، بنابراین دو کلون می‌سازیم:
-
-```rust
-// 🚧
-let my_number = Arc::new(Mutex::new(0));
-
-let my_number1 = Arc::clone(&my_number); // This clone goes into Thread 1
-let my_number2 = Arc::clone(&my_number); // This clone goes into Thread 2
-```
-
-اکنون که cloneهای امنی را به `my_number` متصل کرده‌ایم، می‌توانیم آن‌ها را بدون مشکل به threadهای دیگر انتقال دهیم(`move`).
-
-```rust
-use std::sync::{Arc, Mutex};
 
 fn main() {
-    let my_number = Arc::new(Mutex::new(0));
-
-    let my_number1 = Arc::clone(&my_number);
-    let my_number2 = Arc::clone(&my_number);
-
-    let thread1 = std::thread::spawn(move || { // Only the clone goes into Thread 1
-        for _ in 0..10 {
-            *my_number1.lock().unwrap() +=1; // Lock the Mutex, change the value
-        }
-    });
-
-    let thread2 = std::thread::spawn(move || { // Only the clone goes into Thread 2
-        for _ in 0..10 {
-            *my_number2.lock().unwrap() += 1;
-        }
-    });
-
-    thread1.join().unwrap();
-    thread2.join().unwrap();
-    println!("Value is: {:?}", my_number);
-    println!("Exiting the program");
+    let my_string = HoldsAString {
+        the_string: "Here I am!".to_string(),
+    };
+    println!("{:?}", my_string);
 }
 ```
 
-برنامه چاپ می‌کند:
-
-```text
-Value is: Mutex { data: 20 }
-Exiting the program
-```
-
-کار ما موفقیت آمیز بود.
-
-حالا می‌توانیم دو رشته را در یک حلقه `for` به هم متصل کنیم و کد را کوچک‌تر کنیم.
-
-ما باید handleها را  در یک متغیر ذخیره کنیم تا بتوانیم `.join()` را در خارج از حلقه فراخوانی کنیم. اگر این کار را در داخل حلقه انجام دهیم، قبل از شروع thread جدید، منتظر می‌ماند تا اولین thread تمام شود.
+همچنین، می‌توانید یک struct قابل `Copy` بسازید. البته اگر و فقط اگر تمام فیلدهای آن ویژگی `Copy` را داشته باشند. `HoldsAString` دارای یک فیلد با تایپ `String` است که می‌دانیم کپی‌تایپ نیست، بنابراین نمی‌توانید از `#[derive(Copy)]` برای این struct استفاده کنید. اما برای struct در مثال زیر می‌توانید:
 
 ```rust
-use std::sync::{Arc, Mutex};
+#[derive(Clone, Copy)] // You also need Clone to use Copy
+struct NumberAndBool {
+    number: i32, // i32 is Copy
+    true_or_false: bool // bool is also Copy. So no problem
+}
+
+fn does_nothing(input: NumberAndBool) {
+
+}
 
 fn main() {
-    let my_number = Arc::new(Mutex::new(0));
-    let mut handle_vec = vec![]; // JoinHandles will go in here
+    let number_and_bool = NumberAndBool {
+        number: 8,
+        true_or_false: true
+    };
 
-    for _ in 0..2 { // do this twice
-        let my_number_clone = Arc::clone(&my_number); // Make the clone before starting the thread
-        let handle = std::thread::spawn(move || { // Put the clone in
-            for _ in 0..10 {
-                *my_number_clone.lock().unwrap() += 1;
-            }
-        });
-        handle_vec.push(handle); // save the handle so we can call join on it outside of the loop
-                                 // If we don't push it in the vec, it will just die here
-    }
-
-    handle_vec.into_iter().for_each(|handle| handle.join().unwrap()); // call join on all handles
-    println!("{:?}", my_number);
+    does_nothing(number_and_bool);
+    does_nothing(number_and_bool); // If it didn't have copy, this would make an error
 }
 ```
 
-در نهایت `Mutex { data: 20 }` را چاپ می‌کند.
+## [cfg()]
+‫`#[cfg()]` مخفف «configuration» به معنای «پیکربندی» است و به کامپایلر می‌گوید که آیا کد را اجرا کند یا نه. معمولا آن را به این صورت می بینید: `#[cfg(test)]`. از آن هنگام نوشتن توابع تست استفاده می‌کنیم تا کامپایلر بداند که نباید آنها را اجرا کند مگر اینکه در حال تست باشید. به این شکل می‌توانید تست‌هایی را برای اطمینان از اینکه کد طبق انتظار کار می‌کند در کنار کد اصلی داشته باشید، اما کامپایلر آنها را اجرا نمی‌کند مگر اینکه شما به آن بگویید.
 
-این پیچیده به نظر می رسد اما `Arc<Mutex<SomeType>>>` خیلی در Rust استفاده می‌شود، پس نگران نباشید، آن‌قدر آن‌را خواهید دید که برایتان طبیعی می‌شود. همچنین، همیشه می‌توانید کد خود را تمیزتر کنید. در ادامه همین کد را با یک عبارت `use` و دو تابع دیگر داریم. توابع کار جدیدی انجام نمی‌دهند، اما برای تمیز شدن و راحت‌تر خواندن کد، خط‌هایی از کد را از `main()` خارج می‌کنند. اگر خواندن مثال قبلی سخت است، می‌توانیم کد آن را شبیه به این بازنویسی کنیم:
+یک مثال دیگر با استفاده از `cfg` که شاید زیاد ببینید `target_os` است: `#[cfg(target_os = "windows")]`. با استفاده از آن می‌توانید به کامپایلر بگویید که کد را فقط روی یک سیستم‌عامل مشخص، مثلا ویندوز یا لینوکس یا هر چیز دیگری اجرا کند.
 
-```rust
-use std::sync::{Arc, Mutex};
-use std::thread::spawn; // Now we just write spawn
+## [no_std]
+‫`#![no_std]` یک attribute جالب است که به Rust می‌گوید کتابخانه استاندارد را وارد نکند. این بدان معناست که شما `Vec` یا `String` و هر چیز دیگری از کتابخانه استاندارد را ندارید. این را معمولا در کدی که برای دستگاه‌های کوچک، که حافظه یا فضای ذخیره‌سازی زیادی ندارند مشاهده خواهید کرد.
 
-fn make_arc(number: i32) -> Arc<Mutex<i32>> { // Just a function to make a Mutex in an Arc
-    Arc::new(Mutex::new(number))
-}
-
-fn new_clone(input: &Arc<Mutex<i32>>) -> Arc<Mutex<i32>> { // Just a function so we can write new_clone
-    Arc::clone(&input)
-}
-
-// Now main() is easier to read
-fn main() {
-    let mut handle_vec = vec![]; // each handle will go in here
-    let my_number = make_arc(0);
-
-    for _ in 0..2 {
-        let my_number_clone = new_clone(&my_number);
-        let handle = spawn(move || {
-            for _ in 0..10 {
-                let mut value_inside = my_number_clone.lock().unwrap();
-                *value_inside += 1;
-            }
-        });
-        handle_vec.push(handle);    // the handle is done, so put it in the vector
-    }
-
-    handle_vec.into_iter().for_each(|handle| handle.join().unwrap()); // Make each one wait
-
-    println!("{:?}", my_number);
-}
-```
+شما می توانید مستندات تعداد زیادی attribute دیگر را که در موردشان در این فصل حرفی نزدیم در مستندات Rust در [این لینک](https://doc.rust-lang.org/reference/attributes.html) ببینید.
 
 

@@ -1,231 +1,221 @@
-# کنترل روند (Control flow)
-**این فصل را در YouTube ببینید: [قسمت 1](https://youtu.be/UAymDOpv_us) و [بخش 2](https://youtu.be/eqysTfiiQZs)**
+# حلقه‌ها
 
+با کمک حلقه‌ها می‌توانید به Rust بگویید که کاری را تا زمانی که بخواهید متوقف شود ادامه دهد.
 
-## if / else / else if
-کنترل روند(یا جریان) به این معنی است که به کد خود بگویید در شرایط مختلف چه کاری انجام دهد. ساده‌ترین کنترل روند `if` است.
+## loop
+
+شما می‌توانید از `loop` برای شروع حلقه‌ای استفاده کنید که هرگز متوقف نمی‌شود، مگر اینکه به آن بگویید چه زمانی باید «شکسته» (`break`) شود.
 
 ```rust
-fn main() {
-    let my_number = 5;
-    if my_number == 7 {
-        println!("It's seven");
+fn main() { // This program will never stop
+    loop {
+
     }
 }
 ```
 
-توجه داشته باشید که از `==` استفاده کردیم و نه `=`. تفاوت چیست؟ `==` برای مقایسه است، اما `=` برای **تخصیص** دادن مقدار. همچنین توجه داشته باشید که شرط را به این شکل نوشتیم:
-
-```
-if my_number == 7
-```
-
-و نه:
-
-```
-if (my_number == 7)
-```
-
-در Rust برای نوشتن شرط‌های `if` به پرانتز نیازی ندارید.
-
-برای کنترل بیشتر شرط‌ها، دو گزینه دیگر هم داریم: `else if` و `else`
+حالا بیایید به کامپایلر بگوییم چه زمانی حلقه باید شکسته شود
 
 ```rust
 fn main() {
-    let my_number = 5;
-    if my_number == 7 {
-        println!("It's seven");
-    } else if my_number == 6 {
-        println!("It's six")
-    } else {
-        println!("It's a different number")
+    let mut counter = 0; // set a counter to 0
+    loop {
+        counter +=1; // increase the counter by 1
+        println!("The counter is now: {}", counter);
+        if counter == 5 { // stop when counter == 5
+            break;
+        }
     }
 }
 ```
 
-این کد `It's a different number` را چاپ می کند زیرا `my_number` با 7 یا 6 برابر نیست.
-
-می‌توانید با `&&` (و - and) و `||` (یا  - or) شرایط بیشتری اضافه کنید.
-
-```rust
-fn main() {
-    let my_number = 5;
-    if my_number % 2 == 1 && my_number > 0 { // (% 2) : باقی‌مانده بعد از تقسیم بر 2
-        println!("It's a positive odd number");
-    } else if my_number == 6 {
-        println!("It's six")
-    } else {
-        println!("It's a different number")
-    }
-}
-```
-
-این کد `It's a positive odd number` را چاپ می‌کند زیرا وقتی 5 را بر 2 تقسیم می‌کنید، باقیمانده 1 خواهید داشت و همچنین 5 بزرگتر از 0 است.
-
-
-## match
-می‌توانید ببینید که خواندن تعداد زیادی `if`, `else` و `else if` کار دشواری خواهد شد. در این مورد می توانید به جای آن‌ها از `Match` استفاده کنید، که بسیار تمیزتر به نظر خواهد رسید. اما شما باید برای هر نتیجه ممکن یک مطابقت تعریف کنید. به عنوان مثال، این کد کار نخواهد کرد:
-
-```rust
-fn main() {
-    let my_number: u8 = 5;
-    match my_number {
-        0 => println!("it's zero"),
-        1 => println!("it's one"),
-        2 => println!("it's two"),
-        // ⚠️
-    }
-}
-```
-
-کامپایلر می‌گوید:
+این چاپ خواهد شد:
 
 ```text
-error[E0004]: non-exhaustive patterns: `3u8..=std::u8::MAX` not covered
- --> src\main.rs:3:11
+The counter is now: 1
+The counter is now: 2
+The counter is now: 3
+The counter is now: 4
+The counter is now: 5
+```
+
+### برچسب نام
+اگر یک حلقه در داخل یک حلقه دیگر دارید(حلقه‌های تو در تو)، می‌توانید برای هر یک از آن‌ها یک نام انتخاب کنید. با نام‌ها، می‌توانید به Rust بگویید که کدام یک از حلقه‌ها باید شکسته(`break`) شوند. برای نامگذاری حلقه‌ها از `'` (که «تیک» نامیده می‌شود) و یک `:` استفاده کنید:
+
+```rust
+fn main() {
+    let mut counter = 0;
+    let mut counter2 = 0;
+    println!("Now entering the first loop.");
+
+    'first_loop: loop {
+        // Give the first loop a name
+        counter += 1;
+        println!("The counter is now: {}", counter);
+        if counter > 9 {
+            // Starts a second loop inside this loop
+            println!("Now entering the second loop.");
+
+            'second_loop: loop {
+                // now we are inside 'second_loop
+                println!("The second counter is now: {}", counter2);
+                counter2 += 1;
+                if counter2 == 3 {
+                    break 'first_loop; // Break out of 'first_loop so we can exit the program
+                }
+            }
+        }
+    }
+}
+```
+
+نتیجه:
+
+```text
+Now entering the first loop.
+The counter is now: 1
+The counter is now: 2
+The counter is now: 3
+The counter is now: 4
+The counter is now: 5
+The counter is now: 6
+The counter is now: 7
+The counter is now: 8
+The counter is now: 9
+The counter is now: 10
+Now entering the second loop.
+The second counter is now: 0
+The second counter is now: 1
+The second counter is now: 2
+```
+
+### بازگرداندن مقدار
+در زمان شکستن یک حلقه، شما می‌توانید از `break` برای برگرداندن یک مقدار هم استفاده کنید. باید مقدار را درست بعد از `break` بنویسید و یادتان نرود، در پایان بلوک از یک `;` استفاده کنید. در اینجا یک مثال با یک `loop` و یک `break` که به متغیر `my_number` مقدار دهی می‌کند را با هم می‌بینیم.
+
+```rust
+fn main() {
+    let mut counter = 5;
+    let my_number = loop {
+        counter +=1;
+        if counter % 53 == 3 {
+            break counter;
+        }
+    }; // <- یک نقطه‌ویرگول در پایان بلوک
+    println!("{}", my_number);
+}
+```
+
+
+## while
+
+حلقه «while» حلقه‌ای است که تا زمانی که چیزی هنوز `true` باشد ادامه می‌یابد. در هر تکرار حلقه، Rust بررسی می‌کند که آیا هنوز آن چیز `true` است یا خیر. اگر آن چیز `false` شود، Rust حلقه را متوقف می‌کند.
+
+```rust
+fn main() {
+    let mut counter = 0;
+
+    while counter < 5 {
+        counter +=1;
+        println!("The counter is now: {}", counter);
+    }
+}
+```
+
+## for
+
+یک حلقه `for` به شما امکان می‌دهد به Rust بگویید در هر تکرار حلقه چه کاری انجام دهد، و حلقه پس از چند بار مشخص تکرار باید متوقف شود. حلقه‌های `for` اغلب از **محدوده** استفاده می‌کنند. برای ایجاد محدوده از `..` و `..=` استفاده می‌کنیم.
+
+- `..` یک محدوده **انحصاری** ایجاد می کند: `0..3` محدوده‌ای از `0، 1، 2` را ایجاد می کند.
+- `..=` یک محدوده **شامل** ایجاد می کند: `0..=3` = `0، 1، 2، 3`.
+
+```rust
+fn main() {
+    for number in 0..3 {
+        println!("The number is: {}", number);
+    }
+
+    for number in 0..=3 {
+        println!("The next number is: {}", number);
+    }
+}
+```
+
+این را چاپ خواهد کرد:
+
+```text
+The number is: 0
+The number is: 1
+The number is: 2
+The next number is: 0
+The next number is: 1
+The next number is: 2
+The next number is: 3
+```
+
+همچنین توجه داشته باشید که `number` نام متغیری است که 0..3 در هربار تکرار برمی‌گرداند. می‌توانستیم آن را `n` یا `ntod_het___hno_f` یا هر چیز دیگری بنامیم. می‌توانیم از این نام در `println!` یا هر قسمت دیگر از کد استفاده کنیم.
+
+اگر هم به نام متغیر نیاز ندارید، از `_` استفاده کنید.
+
+```rust
+fn main() {
+    for _ in 0..3 {
+        println!("Printing the same thing three times");
+    }
+}
+```
+
+نتیجه:
+
+```text
+Printing the same thing three times
+Printing the same thing three times
+Printing the same thing three times
+```
+
+هر بار همان متن تکراری چاپ شد، چون هیچ عددی را برای چاپ شدن به خروجی ندادیم.
+
+و به یاد داشته باشید، اگر نام متغیری را انتخاب کنید اما از آن استفاده نکنید، Rust آن را به شما گوشزد خواهد کرد:
+
+```rust
+fn main() {
+    for number in 0..3 {
+        println!("Printing the same thing three times");
+    }
+}
+```
+
+خروجی این کد شبیه همان خروجی است که کد قبلی چاپ می‌کرد. برنامه به خوبی کامپایل می شود، اما Rust به شما یادآوری می‌کند که از `number` استفاده نکرده‌اید:
+
+```text
+warning: unused variable: `number`
+ --> src\main.rs:2:9
   |
-3 |     match my_number {
-  |           ^^^^^^^^^ pattern `3u8..=std::u8::MAX` not covered
+2 |     for number in 0..3 {
+  |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_number`
 ```
 
-کامپایلر می‌گوید که «شما در مورد عداد 0 تا 2 به من گفتید که چه کار کنم، اما تایپ `u8` می‌تواند تا 255 برود. در مورد 3 چطور؟ 4 چطور؟ در مورد 5 چطور؟» و غیره. برای رفع این خطا، می توانید `_` را اضافه کنید که به معنای «هرچیز دیگری» است.
+در این‌جا Rust پیشنهاد می‌کند نام متغیر را به `_number` تغییر بدهیم(به جای `_`). قرار دادن `_` در مقابل نام متغیر به این معنی است: «**شاید** بعدا از آن استفاده کنم شاید هم نه». اما استفاده از `_` یعنی «**اصلا** به این متغیر اهمیت نمی‌دهم». بنابراین اگر هنوز نمی‌دانید که بعدا از یک متغیر استفاده می‌کنید یا نه، و نمی‌خواهید کامپایلر در مورد آن به شما چیزی بگوید، می‌توانید `_` را جلوی نام متغیر قرار دهید.
 
-```rust
-fn main() {
-    let my_number: u8 = 5;
-    match my_number {
-        0 => println!("it's zero"),
-        1 => println!("it's one"),
-        2 => println!("it's two"),
-        _ => println!("It's some other number"),
-    }
-}
-```
-
-حالا این کد به جای خطا این متن: `It's some other number` را چاپ می‌کند.
-
-در مورد Match این موارد را به خاطر بسپارید:
-
-- شما `match` را می‌نویسید و سپس یک بلوک کد `{}` ایجاد می‌کنید.
-- **الگو**یی که میخواهید تطابق در مقایسه با آن انجام شود را در سمت چپ بنویسید و از یک `=>` ( پیکان چاق-fat arrow) استفاده کنید تا بگویید وقتی الگو مطابقت دارد چه کاری باید انجام شود.
-- هر خط یک"**بازو**" نامیده می شود.
-- بین بازوها کاما(`,`) قرار دهید، نه نقطه‌ویرگول (`;`).
-
-### let match
-شما می‌توانید یک متغیر را با یک Match مقدار دهی کنید:
-
-```rust
-fn main() {
-    let my_number = 5;
-    let second_number = match my_number {
-        0 => 0,
-        5 => 10,
-        _ => 2,
-    };
-}
-```
-
-‫`second_number` برابر 10 خواهد بود. آیا به نقطه‌ویرگول در پایان بلوک توجه کردید؟ درواقع با استفاده از  match، ما به کامپایلر این را گفته‌ایم: `let second_number = 10;`.
+این کد "56" را چاپ می کند. `break counter;` به معنای «شکستن حلقه و برگرداندن مقدار counter» است. و از آنجایی که کل بلوک با `let` شروع می‌شود، `my_number` مقدار را بازگشتی را دریافت می‌کند.
 
 
-یک match باید تنها یک تایپ را برگرداند. بنابراین شما نمی‌توانید کاری مشابه این مثال را انجام دهید:
-
-```rust
-fn main() {
-    let my_number = 10;
-    let some_variable = match my_number {
-        10 => 8,
-        _ => "Not ten", // ⚠️
-    };
-}
-```
-
-کامپایلر به شما خواهد گفت:
-
-```text
-error[E0308]: `match` arms have incompatible types
-  --> src\main.rs:17:14
-   |
-15 |       let some_variable = match my_number {
-   |  _________________________-
-16 | |         10 => 8,
-   | |               - this is found to be of type `{integer}`
-17 | |         _ => "Not ten",
-   | |              ^^^^^^^^^ expected integer, found `&str`
-18 | |     };
-   | |_____- `match` arms have incompatible types
-```
-
-این کد نیز به همین دلیل کار نخواهد کرد:
-
-```rust
-fn main() {
-    let some_variable = if my_number == 10 { 8 } else { "something else "}; // ⚠️
-}
-```
-
-اما این یکی کار می‌کند، زیرا match نیست، بنابراین هر بار یک عبارت `let` متفاوت دارید:
-
-```rust
-fn main() {
-    let my_number = 10;
-
-    if my_number == 10 {
-        let some_variable = 8;
-    } else {
-        let some_variable = "Something else";
-    }
-}
-```
-
-### استفاده از تاپل‌ها در match
-شما می‌توانید مطابقت‌ها را با چیزهای پیچیده‌تری نیز انجام دهید. مثلا می‌توانیم از تاپل استفاده کنیم.
-
-```rust
-fn main() {
-    let sky = "cloudy";
-    let temperature = "warm";
-
-    match (sky, temperature) {
-        ("cloudy", "cold") => println!("It's dark and unpleasant today"),
-        ("clear", "warm") => println!("It's a nice day"),
-        ("cloudy", "warm") => println!("It's dark but not bad"),
-        _ => println!("Not sure what the weather is."),
-    }
-}
-```
-
-این کد `It's dark but not bad` را چاپ می‌کند، زیرا `sky` و `temperature` به ترتیب با "cloudy" و "warm" مطابقت دارند.
-
-### گارد تطبیق (match guard)
-حتی می‌توانید `if` را در `match` قرار دهید. به این روش «گارد تطبیق» (match guard) می‌گویند:
-
-```rust
-fn main() {
-    let children = 5;
-    let married = true;
-
-    match (children, married) {
-        (children, married) if married == false => println!("Not married with {} children", children),
-        (children, married) if children == 0 && married == true => println!("Married but no children"),
-        _ => println!("Married? {}. Number of children: {}.", married, children),
-    }
-}
-```
-
-این متن چاپ خواهد شد: `Married? true. Number of children: 5.`
-
-### نادیده گرفتن مقادیر
-می‌توانید هر چند بار که می خواهید در match از _ استفاده کنید. در این مثال ما سه رنگ داریم اما هر بار فقط یکی را بررسی می‌کنیم:
+اکنون که می‌دانیم چگونه از حلقه‌ها استفاده کنیم، یک راه حل بهتر برای رفع مشکلی که با `match` در مثالی که قبلا در مورد رنگ‌ها داشتیم را می‌توانیم بررسی کنیم. این راه حل بهتری است زیرا ما می‌خواهیم همه چیز را با هم مقایسه کنیم و با یک حلقه `for` می‌توانیم همه گزینه‌ها را بررسی کنیم.
 
 ```rust
 fn match_colours(rbg: (i32, i32, i32)) {
-    match rbg {
-        (r, _, _) if r < 10 => println!("Not much red"),
-        (_, b, _) if b < 10 => println!("Not much blue"),
-        (_, _, g) if g < 10 => println!("Not much green"),
-        _ => println!("Each colour has at least 10"),
+    println!("Comparing a colour with {} red, {} blue, and {} green:", rbg.0, rbg.1, rbg.2);
+    let new_vec = vec![(rbg.0, "red"), (rbg.1, "blue"), (rbg.2, "green")]; // Put the colours in a vec. Inside are tuples with the colour names
+    let mut all_have_at_least_10 = true; // Start with true. We will set it to false if one colour is less than 10
+    for item in new_vec {
+        if item.0 < 10 {
+            all_have_at_least_10 = false; // Now it's false
+            println!("Not much {}.", item.1) // And we print the colour name.
+        }
     }
+    if all_have_at_least_10 { // Check if it's still true, and print if true
+        println!("Each colour has at least 10.")
+    }
+    println!(); // Add one more line
 }
 
 fn main() {
@@ -236,47 +226,21 @@ fn main() {
     match_colours(first);
     match_colours(second);
     match_colours(third);
-
 }
 ```
 
-این چاپ می‌شود:
+این خروجی چاپ خواهد شد:
 
 ```text
-Not much blue
-Each colour has at least 10
-Not much green
-```
+Comparing a colour with 200 red, 0 blue, and 0 green:
+Not much blue.
+Not much green.
 
-این همچنین به ما نشان می‌دهد که تطبیق در `match` چگونه کار می‌کنند، در مثال اول فقط `Not much blue` چاپ شد. اما مقدار سبز در تاپل `first` نیز برابر 0 است. `match` همیشه زمانی که یک مطابقت را پیدا می‌کند متوقف می‌شود و بقیه موارد را بررسی نمی‌کند. مثال بالا نمونه خوبی از کدی است که به خوبی کامپایل می شود اما کد مورد نظر شما نیست.
+Comparing a colour with 50 red, 50 blue, and 50 green:
+Each colour has at least 10.
 
-می‌توانید یک تطبیق `match` واقعا بزرگ برای رفع آن ایجاد کنید، اما احتمالا بهتر است از حلقه `for` استفاده کنید. به زودی در مورد حلقه‌ها صحبت خواهیم کرد.
-
-## نام‌گذاری مقادیر در match
-همچنین می‌توانید از `@` برای دادن نام به مقدارهای مورد تطابق در الگوی `match` استفاده کنید و سپس می‌توانید از آن‌ها در کدی که می‌خواهید در صورت تطبیق اجرا شوند، استفاده کنید. در این مثال ما یک ورودی `i32` را در یک تابع، مورد مطابقت قرار می‌دهیم. اگر ورودی عددی برابر 4 یا 13 باشد، می‌خواهیم از آن عدد در عبارت `println!` استفاده کنیم. در غیر این صورت، ما نیازی به استفاده از آن نداریم.
-
-```rust
-fn match_number(input: i32) {
-    match input {
-    number @ 4 => println!("{} is an unlucky number in China (sounds close to 死)!", number),
-    number @ 13 => println!("{} is unlucky in North America, lucky in Italy! In bocca al lupo!", number),
-    _ => println!("Looks like a normal number"),
-    }
-}
-
-fn main() {
-    match_number(50);
-    match_number(13);
-    match_number(4);
-}
-```
-
-که این را چاپ می‌کند:
-
-```text
-Looks like a normal number
-13 is unlucky in North America, lucky in Italy! In bocca al lupo!
-4 is an unlucky number in China (sounds close to 死)!
+Comparing a colour with 200 red, 50 blue, and 0 green:
+Not much green.
 ```
 
 

@@ -1,195 +1,219 @@
-# ‫Box اطراف traitها
+# ‫Crate و module
 
-‫`Box` برای بازگرداندن traitها بسیار کاربردی است. دیدیم که می‌توانید traitها را در توابع عمومی مانند این مثال بنویسید:
+هر بار که کدی را در Rust می‌نویسید، آن را در یک `crate` می‌نویسید. `crate` فایل یا فایل‌هایی است که برای کار کردن کد شما در کنار هم قرار می‌گیرند. در داخل فایلی که می‌نویسید، می‌توانید یک `mod` نیز بسازید. `mod` فضایی برای توابع، structها و غیره است و به چند دلیل استفاده می‌شود:
+
+- ساختن کد: به شما کمک می‌کند در مورد ساختار کلی کد خود فکر کنید. این می‌تواند مهم باشد زیرا کد شما بزرگتر و بزرگتر می‌شود.
+- خواندن کد: مردم می‌توانند کد شما را راحت تر درک کنند. برای مثال، نام `std::collections::HashMap` به شما می‌گوید که در `std` داخل ماژول `collections` قرار دارد. این به شما اشاره می‌کند که شاید تایپ‌های مجموعه‌ای بیشتری در `collections` وجود داشته باشد که می‌توانید امتحان کنید.
+- حریم خصوصی: همه چیز به صورت خصوصی شروع می‌شود. این به شما امکان می‌دهد تا از استفاده مستقیم کاربران از توابع جلوگیری کنید.
+
+برای ایجاد یک `mod`، فقط `mod` را بنویسید و یک بلوک کد را با `{}` شروع کنید. ما یک ماژول به نام `print_things` خواهیم ساخت که دارای عملکردهای مرتبط با چاپ است.
 
 ```rust
-use std::fmt::Display;
+mod print_things {
+    use std::fmt::Display;
 
-struct DoesntImplementDisplay {}
-
-fn displays_it<T: Display>(input: T) {
-    println!("{}", input);
+    fn prints_one_thing<T: Display>(input: T) { // Print anything that implements Display
+        println!("{}", input)
+    }
 }
 
 fn main() {}
 ```
 
-این تابع فقط ورودی‌هایی با ویژگی `Display` را می‌گیرد، بنابراین نمی تواند ساختار `DoesntImplementDisplay` ما را بپذیرد. اما می‌تواند بسیاری از تایپ‌های دیگر مانند `String` را دریافت کند.
-
-شما همچنین دیدید که ما می‌توانیم از `impl Trait` برای بازگرداندن traitها یا closureهای دیگر استفاده کنیم. `Box` را می توان به روشی مشابه استفاده کرد. شما می‌توانید از یک `Box` استفاده کنید زیرا در غیر این صورت کامپایلر اندازه مقدار را نمی‌داند. این مثال نشان می دهد که یک trait را می‌توان روی چیزی با هر اندازه‌ای استفاده کرد:
-
-```rust
-#![allow(dead_code)] // Tell the compiler to be quiet
-use std::mem::size_of; // This gives the size of a type
-
-trait JustATrait {} // We will implement this on everything
-
-enum EnumOfNumbers {
-    I8(i8),
-    AnotherI8(i8),
-    OneMoreI8(i8),
-}
-impl JustATrait for EnumOfNumbers {}
-
-struct StructOfNumbers {
-    an_i8: i8,
-    another_i8: i8,
-    one_more_i8: i8,
-}
-impl JustATrait for StructOfNumbers {}
-
-enum EnumOfOtherTypes {
-    I8(i8),
-    AnotherI8(i8),
-    Collection(Vec<String>),
-}
-impl JustATrait for EnumOfOtherTypes {}
-
-struct StructOfOtherTypes {
-    an_i8: i8,
-    another_i8: i8,
-    a_collection: Vec<String>,
-}
-impl JustATrait for StructOfOtherTypes {}
-
-struct ArrayAndI8 {
-    array: [i8; 1000], // This one will be very large
-    an_i8: i8,
-    in_u8: u8,
-}
-impl JustATrait for ArrayAndI8 {}
-
-fn main() {
-    println!(
-        "{}, {}, {}, {}, {}",
-        size_of::<EnumOfNumbers>(),
-        size_of::<StructOfNumbers>(),
-        size_of::<EnumOfOtherTypes>(),
-        size_of::<StructOfOtherTypes>(),
-        size_of::<ArrayAndI8>(),
-    );
-}
-```
-
-وقتی اندازه اینها را چاپ می کنیم، `2, 3, 32, 32, 1002` نمایش داده می‌شود. اما اگر این کار را انجام دهید، کامپایلر یک پیام خطا نشان می‌دهد:
-
-```rust
-// ⚠️
-fn returns_just_a_trait() -> JustATrait {
-    let some_enum = EnumOfNumbers::I8(8);
-    some_enum
-}
-```
-
-می‌گوید:
-
-```text
-error[E0746]: return type cannot have an unboxed trait object
-  --> src\main.rs:53:30
-   |
-53 | fn returns_just_a_trait() -> JustATrait {
-   |                              ^^^^^^^^^^ doesn't have a size known at compile-time
-```
-
-و این درست است، زیرا اندازه می تواند 2، 3، 32، 1002 یا هر چیز دیگری باشد. بنابراین آن را در `Box` قرار می‌دهیم. در اینجا کلمه کلیدی `dyn` را نیز اضافه می کنیم. `dyn` کلمه‌ای است که به ما نشان می‌دهد در مورد یک trait صحبت می‌کنیم، نه یک struct یا چیز دیگری.
-
-بنابراین می‌توانید تابع را به این شکل تغییر دهید:
+می بینید که ما `use std::fmt::Display;` را داخل `print_things` نوشتیم، چراکه این یک فضای جداگانه است. اگر `use std::fmt::Display;` را در `main()` می‌نوشتیم، کمکی نمی‌کرد. همچنین، در حال حاضر هنوز نمی‌توانیم تابع `prints_one_thing` را از `main()` فراخوانی کنیم. بدون کلمه کلیدی `pub` در مقابل `fn` یک تابع خصوصی باقی می‌ماند. بیایید سعی کنیم آن را بدون `pub` فراخوانی کنیم:
 
 ```rust
 // 🚧
-fn returns_just_a_trait() -> Box<dyn JustATrait> {
-    let some_enum = EnumOfNumbers::I8(8);
-    Box::new(some_enum)
+fn main() {
+    crate::print_things::prints_one_thing(6);
 }
 ```
 
-و اکنون کار می‌کند، زیرا روی stack فقط یک `Box` است و ما اندازه `Box` را می‌دانیم.
-
-شما این را به شکل `Box<dyn Error>` زیاد می‌بینید، زیرا گاهی اوقات ممکن است بیش از یک خطای احتمالی وجود داشته باشد.
-
-ما می‌توانیم به سرعت دو نوع خطا ایجاد کنیم تا این را نشان دهیم. برای ایجاد یک نوع خطای رسمی، باید `std::error::Error` را برای آن پیاده‌سازی کنیم. این بخش آسان است: فقط `impl std::error::Error {}` را می‌نویسیم. اما خطاها همچنین به `Debug` و `Display` نیاز دارند تا بتوانند اطلاعاتی درباره مشکل ارایه دهند. `Debug` راحت است، به راحتی می‌نویسیم `#[derive(Debug)]`، اما `Display` به متد `.fmt()` نیاز دارد. قبلا یک بار این کار را انجام دادیم.
-
-کد به شکل زیر است:
+‫`crate` به معنای «داخل همین پروژه» است، اما برای مثال ساده‌ی ما که همین یک فایل را دارد، «داخل همین فایل» معنی می‌دهد. در داخل آن مود `print_things` و سپس تابع `prints_one_thing()` قرار دارد. می‌توانید هر بار آن را بنویسید، یا می‌توانید `use` را برای `import`(وارد) کردن آن بنویسید. حالا می‌توانیم خطایی را ببینیم که می‌گوید این یک تابع خصوصی است:
 
 ```rust
-use std::error::Error;
-use std::fmt;
+// ⚠️
+mod print_things {
+    use std::fmt::Display;
 
-#[derive(Debug)]
-struct ErrorOne;
-
-impl Error for ErrorOne {} // Now it is an error type with Debug. Time for Display:
-
-impl fmt::Display for ErrorOne {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "You got the first error!") // All it does is write this message
+    fn prints_one_thing<T: Display>(input: T) {
+        println!("{}", input)
     }
-}
-
-
-#[derive(Debug)] // Do the same thing with ErrorTwo
-struct ErrorTwo;
-
-impl Error for ErrorTwo {}
-
-impl fmt::Display for ErrorTwo {
-    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(f, "You got the second error!")
-    }
-}
-
-// Make a function that just returns a String or an error
-fn returns_errors(input: u8) -> Result<String, Box<dyn Error>> { // With Box<dyn Error> you can return anything that has the Error trait
-
-    match input {
-        0 => Err(Box::new(ErrorOne)), // Don't forget to put it in a box
-        1 => Err(Box::new(ErrorTwo)),
-        _ => Ok("Looks fine to me".to_string()), // This is the success type
-    }
-
 }
 
 fn main() {
+    use crate::print_things::prints_one_thing;
 
-    let vec_of_u8s = vec![0_u8, 1, 80]; // Three numbers to try out
+    prints_one_thing(6);
+    prints_one_thing("Trying to print a string...".to_string());
+}
+```
 
-    for number in vec_of_u8s {
-        match returns_errors(number) {
-            Ok(input) => println!("{}", input),
-            Err(message) => println!("{}", message),
+پیام خطایی که نمایش داده می‌شود:
+
+```text
+error[E0603]: function `prints_one_thing` is private
+  --> src\main.rs:10:30
+   |
+10 |     use crate::print_things::prints_one_thing;
+   |                              ^^^^^^^^^^^^^^^^ private function
+   |
+note: the function `prints_one_thing` is defined here
+  --> src\main.rs:4:5
+   |
+4  |     fn prints_one_thing<T: Display>(input: T) {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+```
+درک اینکه تابع `prints_one_thing` خصوصی است آسان است. همچنین با `src\main.rs:4:5` به ما نشان می‌دهد که کجا تابع را پیدا کنیم. این مفید است زیرا شما می توانید `mod` را نه فقط در یک فایل، بلکه در تعداد زیادی فایل دیگر نیز بنویسید.
+
+حالا فقط به جای `fn` می‌نویسیم `pub fn` و همه چیز کار می‌کند.
+
+```rust
+mod print_things {
+    use std::fmt::Display;
+
+    pub fn prints_one_thing<T: Display>(input: T) {
+        println!("{}", input)
+    }
+}
+
+fn main() {
+    use crate::print_things::prints_one_thing;
+
+    prints_one_thing(6);
+    prints_one_thing("Trying to print a string...".to_string());
+}
+```
+
+این را چاپ می‌کند:
+
+```text
+6
+Trying to print a string...
+```
+
+در مورد `pub` برای struct، enum، trait یا ماژول چطور؟ `pub` برای آن‌ها اینگونه عمل می کند:
+
+- ‫`pub` برای یک struct: آن را عمومی می‌کند، اما آیتم‌ها عمومی نیستند. برای عمومی کردن هر آیتم، باید `pub` را برای آن هم بنویسید.
+- ‫`pub` برای یک enum یا trait: همه چیز عمومی می‌شود. این منطقی است زیرا trait مربوط به دادن رفتار یکسان به چیزی است. و enumها در مورد انتخاب بین آیتم‌ها هستند و برای انتخاب آنها باید همه آنها را ببینید.
+- ‫`pub` برای یک ماژول: یک ماژول سطح بالا `pub` خواهد بود زیرا اگر `pub` نباشد، هیچ‌کس نمی‌تواند به چیزی در آن دسترسی پیدا کند. اما ماژول‌های داخل ماژول‌ها برای عمومی بودن نیاز به `pub` دارند.
+
+بنابراین بیایید یک struct به نام `Billy` در داخل `print_things` قرار دهیم. این struct تقریبا عمومی خواهد بود، اما نه کاملا. struct عمومی است، بنابراین می‌نویسیم `pub struct Billy`. داخل آن یک `name` و `times_to_print` خواهیم داشت. `name` عمومی نخواهد بود، زیرا در حال حاضر ما کاربر را در مورد نام به "Billy" محدود کرده‌ایم و قرار نیست نام دیگری انتخاب شود `"Billy".to_string()`. اما کاربر می‌تواند تعداد دفعات چاپ را انتخاب کند پس `times_to_print` یک فیلد عمومی خواهد بود. به نظر می‌رسد این کد خوب باشد:
+
+```rust
+mod print_things {
+    use std::fmt::{Display, Debug};
+
+    #[derive(Debug)]
+    pub struct Billy { // Billy is public
+        name: String, // but name is private.
+        pub times_to_print: u32,
+    }
+
+    impl Billy {
+        pub fn new(times_to_print: u32) -> Self { // That means the user needs to use new to create a Billy. The user can only change the number of times_to_print
+            Self {
+                name: "Billy".to_string(), // We choose the name - the user can't
+                times_to_print,
+            }
+        }
+
+        pub fn print_billy(&self) { // This function prints a Billy
+            for _ in 0..self.times_to_print {
+                println!("{:?}", self.name);
+            }
         }
     }
+
+    pub fn prints_one_thing<T: Display>(input: T) {
+        println!("{}", input)
+    }
+}
+
+fn main() {
+    use crate::print_things::*; // Now we use *. This imports everything from print_things
+
+    let my_billy = Billy::new(3);
+    my_billy.print_billy();
 }
 ```
 
 این چاپ خواهد شد:
 
 ```text
-You got the first error!
-You got the second error!
-Looks fine to me
+"Billy"
+"Billy"
+"Billy"
 ```
 
-اگر `Box<dyn Error>` را نداشتیم و این را می‌نوشتیم، مشکل داشتیم:
+به `*` وقتی که از آن برای وارد کردن همه چیز استفاده می‌کنید، «اپراتور glob» گفته می‌شود. glob مخفف «global» و در این‌جا به معنای «سراسری» یا «همه چیزها» است.
+
+در داخل یک `mod` می‌توانید `mod`های دیگری ایجاد کنید. یک mod فرزند (یک mod در داخل یک mod) همیشه می‌تواند از هر چیزی در mod والد استفاده کند. شما می‌توانید این را در مثال بعدی ببینید که در آن ما یک `mod city` در داخل `mod province` در داخل `mod country` داریم(شهر/استان/کشور).
+
+شما می‌توانید ساختار را اینگونه در نظر بگیرید: شما و دوستتان حتی اگر در یک کشور باشید، ممکن است با هم در یک استان نباشید. و حتی اگر در یک استان باشید، ممکن است در یک شهر نباشید. اما اگر با هم در یک شهر هستید، در یک استان و در یک کشور هستید.
+
 
 ```rust
-// ⚠️
-fn returns_errors(input: u8) -> Result<String, Error> {
-    match input {
-        0 => Err(ErrorOne),
-        1 => Err(ErrorTwo),
-        _ => Ok("Looks fine to me".to_string()),
+mod country { // ماژول اصلی همیشه عمومی است
+    fn print_country(country: &str) { // این یک تابع عمومی نیست
+        println!("We are in the country of {}", country);
     }
+    pub mod province { // مود را عمومی می‌کنیم
+
+        fn print_province(province: &str) { // این هم یک تابع خصوصی است
+            println!("in the province of {}", province);
+        }
+
+        pub mod city { // مود عمومی
+            pub fn print_city(country: &str, province: &str, city: &str) {  // ولی این تابع عمومی است
+                crate::country::print_country(country);
+                crate::country::province::print_province(province);
+                println!("in the city of {}", city);
+            }
+        }
+    }
+}
+
+fn main() {
+    crate::country::province::city::print_city("Canada", "New Brunswick", "Moncton");
 }
 ```
 
-به شما خواهد گفت:
+بخش جالب این است که `print_city` می‌تواند به `print_province` و `print_country` دسترسی داشته باشد. دلیلش این است که `mod city` داخل دو mod دیگر قرار دارد، به همین خاطر برای استفاده از `print_province` به `pub` در مقابل آن نیازی ندارد. و این منطقی است: یک شهر برای حضور در یک استان و داخل یک کشور نیازی به انجام کاری ندارد.
 
-```text
-21  | fn returns_errors(input: u8) -> Result<String, Error> {
-    |                                 ^^^^^^^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+احتمالا متوجه شده‌اید که `crate::country::province::print_province(province);` بسیار طولانی است. وقتی داخل یک ماژول هستیم، می‌توانیم از `super` برای آوردن آیتم‌ها از بالا استفاده کنیم. در واقع خود کلمه super در اینجا به معنای «بالاتر» است، مترادف «ارشد یا مافوق»، یا همان «والد» برای «فرزند». در مثال ما فقط یک بار از تابع استفاده کردیم، اما اگر بیشتر از آن استفاده می‌کردیم، ایده‌ی خوبی است که آن را ipmort کنید. همچنین اگر خواندن کد شما را آسان‌تر کند، حتی اگر فقط یک بار از تابع استفاده کنید، می‌تواند ایده خوبی باشد.
+
+بعد از این تغییرات، کد تقریبا همان است که بود، اما خواندن آن کمی ساده‌تر شده:
+
+```rust
+mod country {
+    fn print_country(country: &str) {
+        println!("We are in the country of {}", country);
+    }
+    pub mod province {
+        fn print_province(province: &str) {
+            println!("in the province of {}", province);
+        }
+
+        pub mod city {
+            use super::super::*; // use everything in "above above": that means mod country
+            use super::*;        // use everything in "above": that means mod province
+
+            pub fn print_city(country: &str, province: &str, city: &str) {
+                print_country(country);
+                print_province(province);
+                println!("in the city of {}", city);
+            }
+        }
+    }
+}
+
+fn main() {
+    use crate::country::province::city::print_city; // bring in the function
+
+    print_city("Canada", "New Brunswick", "Moncton");
+    print_city("Korea", "Gyeonggi-do", "Gwangju"); // Now it's less work to use it again
+}
 ```
-
-این تعجب آور نیست، زیرا می‌دانیم که یک trait می‌تواند روی بسیاری از چیزها کار کند و هر کدام اندازه‌های متفاوتی دارند.
 
 

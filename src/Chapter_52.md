@@ -1,103 +1,195 @@
-# خواندن مستندات Rust
+# ‫Box اطراف traitها
 
-مهم است که بدانید چگونه اسناد را در Rust بخوانید تا بتوانید بفهمید دیگران چه نوشته‌اند. در اینجا تعدادی از مواردی که باید در خواندن مستندات Rust مورد توجه قرار دهید را ذکر می‌کنیم:
-
-## assert_eq!
-
-دیدید که از `assert_eq!` برای انجام تست استفاده می‌شود. شما دو مورد را داخل تابع قرار می‌دهید و اگر برابر نباشند برنامه دچار وحشت می‌شود. در اینجا یک مثال ساده داریم که در آن تست ما برای درست بودن، به یک عدد زوج نیاز دارد:
+‫`Box` برای بازگرداندن traitها بسیار کاربردی است. دیدیم که می‌توانید traitها را در توابع عمومی مانند این مثال بنویسید:
 
 ```rust
-fn main() {
-    prints_number(56);
+use std::fmt::Display;
+
+struct DoesntImplementDisplay {}
+
+fn displays_it<T: Display>(input: T) {
+    println!("{}", input);
 }
 
-fn prints_number(input: i32) {
-    assert_eq!(input % 2, 0); // number must be equal.
-                              // If number % 2 is not 0, it panics
-    println!("The number is not odd. It is {}", input);
+fn main() {}
+```
+
+این تابع فقط ورودی‌هایی با ویژگی `Display` را می‌گیرد، بنابراین نمی تواند ساختار `DoesntImplementDisplay` ما را بپذیرد. اما می‌تواند بسیاری از تایپ‌های دیگر مانند `String` را دریافت کند.
+
+شما همچنین دیدید که ما می‌توانیم از `impl Trait` برای بازگرداندن traitها یا closureهای دیگر استفاده کنیم. `Box` را می توان به روشی مشابه استفاده کرد. شما می‌توانید از یک `Box` استفاده کنید زیرا در غیر این صورت کامپایلر اندازه مقدار را نمی‌داند. این مثال نشان می دهد که یک trait را می‌توان روی چیزی با هر اندازه‌ای استفاده کرد:
+
+```rust
+#![allow(dead_code)] // Tell the compiler to be quiet
+use std::mem::size_of; // This gives the size of a type
+
+trait JustATrait {} // We will implement this on everything
+
+enum EnumOfNumbers {
+    I8(i8),
+    AnotherI8(i8),
+    OneMoreI8(i8),
+}
+impl JustATrait for EnumOfNumbers {}
+
+struct StructOfNumbers {
+    an_i8: i8,
+    another_i8: i8,
+    one_more_i8: i8,
+}
+impl JustATrait for StructOfNumbers {}
+
+enum EnumOfOtherTypes {
+    I8(i8),
+    AnotherI8(i8),
+    Collection(Vec<String>),
+}
+impl JustATrait for EnumOfOtherTypes {}
+
+struct StructOfOtherTypes {
+    an_i8: i8,
+    another_i8: i8,
+    a_collection: Vec<String>,
+}
+impl JustATrait for StructOfOtherTypes {}
+
+struct ArrayAndI8 {
+    array: [i8; 1000], // This one will be very large
+    an_i8: i8,
+    in_u8: u8,
+}
+impl JustATrait for ArrayAndI8 {}
+
+fn main() {
+    println!(
+        "{}, {}, {}, {}, {}",
+        size_of::<EnumOfNumbers>(),
+        size_of::<StructOfNumbers>(),
+        size_of::<EnumOfOtherTypes>(),
+        size_of::<StructOfOtherTypes>(),
+        size_of::<ArrayAndI8>(),
+    );
 }
 ```
 
-شاید تصمیم به استفاده از `assert_eq!` در کد خود نداشته باشید، اما در مستندات Rust، همه‌جا حضور دارد. و دلیل آن این است که در یک سند شما به فضای زیادی برای `println!` همه چیز نیاز دارید. همچنین، برای چیزهایی که می‌خواهید چاپ کنید، به `Display` یا `Debug` هم نیاز دارید. به همین دلیل است که اسناد در همه جا دارای `adsert_eq!` هستند. بیایید یک مثال از اینجا [https://doc.rust-lang.org/std/vec/struct.Vec.html](https://doc.rust-lang.org/std/vec/struct.Vec.html) را ببینیم که نحوه استفاده از Vec را نشان می‌دهد:
+وقتی اندازه اینها را چاپ می کنیم، `2, 3, 32, 32, 1002` نمایش داده می‌شود. اما اگر این کار را انجام دهید، کامپایلر یک پیام خطا نشان می‌دهد:
 
 ```rust
-fn main() {
-    let mut vec = Vec::new();
-    vec.push(1);
-    vec.push(2);
-
-    assert_eq!(vec.len(), 2);
-    assert_eq!(vec[0], 1);
-
-    assert_eq!(vec.pop(), Some(2));
-    assert_eq!(vec.len(), 1);
-
-    vec[0] = 7;
-    assert_eq!(vec[0], 7);
-
-    vec.extend([1, 2, 3].iter().copied());
-
-    for x in &vec {
-        println!("{}", x);
-    }
-    assert_eq!(vec, [7, 1, 2, 3]);
+// ⚠️
+fn returns_just_a_trait() -> JustATrait {
+    let some_enum = EnumOfNumbers::I8(8);
+    some_enum
 }
 ```
 
-در این مثال‌ها، می‌توانید `assert_eq!(a, b)` را به عنوان «a برابر b است» در نظر بگیرید. اکنون به همان مثال با comment(کامنت/توضیحات) سمت راست خطوط کد نگاه کنید. کامنت‌ها نشان می‌دهند که کد در واقع چه معنایی دارد.
+می‌گوید:
 
-```rust
-fn main() {
-    let mut vec = Vec::new();
-    vec.push(1);
-    vec.push(2);
-
-    assert_eq!(vec.len(), 2); // "The vec length is 2"
-    assert_eq!(vec[0], 1); // "vec[0] is 1"
-
-    assert_eq!(vec.pop(), Some(2)); // "When you use .pop(), you get Some()"
-    assert_eq!(vec.len(), 1); // "The vec length is now 1"
-
-    vec[0] = 7;
-    assert_eq!(vec[0], 7); // "Vec[0] is 7"
-
-    vec.extend([1, 2, 3].iter().copied());
-
-    for x in &vec {
-        println!("{}", x);
-    }
-    assert_eq!(vec, [7, 1, 2, 3]); // "The vec now has [7, 1, 2, 3]"
-}
+```text
+error[E0746]: return type cannot have an unboxed trait object
+  --> src\main.rs:53:30
+   |
+53 | fn returns_just_a_trait() -> JustATrait {
+   |                              ^^^^^^^^^^ doesn't have a size known at compile-time
 ```
 
-## جستجوکردن
+و این درست است، زیرا اندازه می تواند 2، 3، 32، 1002 یا هر چیز دیگری باشد. بنابراین آن را در `Box` قرار می‌دهیم. در اینجا کلمه کلیدی `dyn` را نیز اضافه می کنیم. `dyn` کلمه‌ای است که به ما نشان می‌دهد در مورد یک trait صحبت می‌کنیم، نه یک struct یا چیز دیگری.
 
-نوار بالای صفحه‌ی اسناد Rust نوار جستجو است. در حین تایپ نتایج را به شما نشان می‌دهد. وقتی در صفحه‌ای پایین می‌روید، دیگر نمی‌توانید نوار جستجو را ببینید، اما اگر کلید **s** را روی صفحه‌کلید فشار دهید، می‌توانید به نوار جستجو دسترسی داشته باشید. پس به یاد داشته باشید، فشار دادن **s** در هر نقطه به شما امکان می‌دهد بلافاصله جستجو کنید.
-
-## Source
-
-معمولا کدی که برای یک متد، struct و غیره در صفحه می‌بینید کامل نخواهد بود. به این دلیل که معمولا برای دانستن نحوه کارکرد آن نیازی به دیدن منبع کامل ندارید و کد کامل ممکن است گیج کننده باشد. اما اگر می‌خواهید بیشتر بدانید، می توانید روی **Source** کلیک کنید و همه چیز را ببینید. برای مثال، در صفحه `String` می‌توانید این اعلان را برای `.with_capacity()` ببینید:
+بنابراین می‌توانید تابع را به این شکل تغییر دهید:
 
 ```rust
 // 🚧
-pub fn with_capacity(capacity: usize) -> String
-```
-
-بسیار خوب، بنابراین شما متوجه خواهید شد که یک عدد را در آن قرار می‌دهید و یک `String` به شما برمی‌گرداند. این آسان است، اما شاید ما کنجکاو باشیم و بخواهیم چیزهای بیشتری ببینیم. اگر روی Source کلیک کنید می‌توانید این را ببینید:
-
-```rust
-// 🚧
-pub fn with_capacity(capacity: usize) -> String {
-    String { vec: Vec::with_capacity(capacity) }
+fn returns_just_a_trait() -> Box<dyn JustATrait> {
+    let some_enum = EnumOfNumbers::I8(8);
+    Box::new(some_enum)
 }
 ```
 
-جالب است! اکنون می‌توانید ببینید که یک `String` نوعی `Vec` است. و در واقع یک `String` وکتوری از بایت `u8` است که شاید دانستن آن برایتان جالب باشد. هرچند برای استفاده از متد `with_capacity` نیازی به دانستن آن نداشتید، به همین خاطر فقط در صورت کلیک رویSource آن را مشاهده خواهید کرد. بنابراین اگر سند جزییات زیادی را توضیح نداده، اما شما می‌خواهید بیشتر بدانید، کلیک بر روی Source ایده خوبی است.
+و اکنون کار می‌کند، زیرا روی stack فقط یک `Box` است و ما اندازه `Box` را می‌دانیم.
 
-## اطلاعات در مورد traitها
+شما این را به شکل `Box<dyn Error>` زیاد می‌بینید، زیرا گاهی اوقات ممکن است بیش از یک خطای احتمالی وجود داشته باشد.
 
-بخش مهم مستندات برای یک trait(ویژگی) «Required Methods» یا «متدهای مورد نیاز» در سمت چپ است. اگر Required Methods را مشاهده کردید، احتمالا به این معنی است که خودتان باید متد را بنویسید. برای مثال، اگر یادتان باشد، برای `Iterator` باید متد `.next()` را خودمان می‌نوشتیم. یا برای `From` باید متد `.from()` را خودمان بنویسیم.
+ما می‌توانیم به سرعت دو نوع خطا ایجاد کنیم تا این را نشان دهیم. برای ایجاد یک نوع خطای رسمی، باید `std::error::Error` را برای آن پیاده‌سازی کنیم. این بخش آسان است: فقط `impl std::error::Error {}` را می‌نویسیم. اما خطاها همچنین به `Debug` و `Display` نیاز دارند تا بتوانند اطلاعاتی درباره مشکل ارایه دهند. `Debug` راحت است، به راحتی می‌نویسیم `#[derive(Debug)]`، اما `Display` به متد `.fmt()` نیاز دارد. قبلا یک بار این کار را انجام دادیم.
 
-اما برخی از traitها را می‌توان تنها با یک **attribute** یا **خاصیت** پیاده‌سازی کرد، مانند آنچه در `#[derive(Debug)]` می‌بینیم. `Debug` به متد `.fmt()` نیاز دارد، اما ما معمولا فقط از `#[derive(Debug)]` استفاده می‌کنیم مگر اینکه خودتان بخواهید این کار را انجام دهید. به همین دلیل است که مستندات `std::fmt::Debug` می‌گوید که «به طور کلی، شما باید فقط یک پیاده سازی Debug را derive(استخراج) کنید.»
+کد به شکل زیر است:
+
+```rust
+use std::error::Error;
+use std::fmt;
+
+#[derive(Debug)]
+struct ErrorOne;
+
+impl Error for ErrorOne {} // Now it is an error type with Debug. Time for Display:
+
+impl fmt::Display for ErrorOne {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "You got the first error!") // All it does is write this message
+    }
+}
+
+
+#[derive(Debug)] // Do the same thing with ErrorTwo
+struct ErrorTwo;
+
+impl Error for ErrorTwo {}
+
+impl fmt::Display for ErrorTwo {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "You got the second error!")
+    }
+}
+
+// Make a function that just returns a String or an error
+fn returns_errors(input: u8) -> Result<String, Box<dyn Error>> { // With Box<dyn Error> you can return anything that has the Error trait
+
+    match input {
+        0 => Err(Box::new(ErrorOne)), // Don't forget to put it in a box
+        1 => Err(Box::new(ErrorTwo)),
+        _ => Ok("Looks fine to me".to_string()), // This is the success type
+    }
+
+}
+
+fn main() {
+
+    let vec_of_u8s = vec![0_u8, 1, 80]; // Three numbers to try out
+
+    for number in vec_of_u8s {
+        match returns_errors(number) {
+            Ok(input) => println!("{}", input),
+            Err(message) => println!("{}", message),
+        }
+    }
+}
+```
+
+این چاپ خواهد شد:
+
+```text
+You got the first error!
+You got the second error!
+Looks fine to me
+```
+
+اگر `Box<dyn Error>` را نداشتیم و این را می‌نوشتیم، مشکل داشتیم:
+
+```rust
+// ⚠️
+fn returns_errors(input: u8) -> Result<String, Error> {
+    match input {
+        0 => Err(ErrorOne),
+        1 => Err(ErrorTwo),
+        _ => Ok("Looks fine to me".to_string()),
+    }
+}
+```
+
+به شما خواهد گفت:
+
+```text
+21  | fn returns_errors(input: u8) -> Result<String, Error> {
+    |                                 ^^^^^^^^^^^^^^^^^^^^^ doesn't have a size known at compile-time
+```
+
+این تعجب آور نیست، زیرا می‌دانیم که یک trait می‌تواند روی بسیاری از چیزها کار کند و هر کدام اندازه‌های متفاوتی دارند.
 
 

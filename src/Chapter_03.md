@@ -1,208 +1,48 @@
-# نوشتن Rust به زبان انگلیسی آسان
+# کامنت‌ها (Comments)
+**[این فصل را در YouTube ببینید](https://youtu.be/fJ7jBZG_Rpo)**
 
-‫*Rust in Easy English* از جولای تا آگوست 2020 نوشته شده است و بیش از 400 صفحه دارد ترجمه آن از اسفند ۱۴۰۴ تا فروردین ۱۴۰۵ انجام شده، اگر سؤالی دارید می‌توانید در [Linkedin](https://www.linkedin.com/in/davemacleod) یا [توییتر](https://twitter.com/mithridates) با نویسنده کتاب تماس بگیرید. اگر مشکلی دیدید یا درخواستی برای اضافه کردن چیزی به متن یا ترجمه دارید، حتما این کار را انجام دهید. بیش از ۲۰ نفر قبلا با رفع اشتباهات تایپی و مشکلات کد کمک کرده‌اند، بنابراین شما نیز می‌توانید. من بهترین متخصص Rust در جهان نیستم، بنابراین همیشه دوست دارم ایده‌های جدید را بشنوم یا ببینم کجا می‌توانم کتاب را بهتر کنم.
+کامنت‌ها نوشته می‌شوند تا برنامه‌نویسان آن‌ها را بخوانند، نه کامپیوترها. نوشتن کامنت‌ها برای کمک به دیگران برای درک کد شما خوب است، همچنین بعدا به شما در درک کد خود کمک خواهند کرد.(بسیاری از مردم کد خوبی می‌نویسند اما فراموش می‌کنند که چرا آن را نوشته اند.) برای نوشتن کامنت در Rust معمولا از `//` استفاده می‌کنید:
 
+```rust
+fn main() {
+    // Rust programs start with fn main()
+    // You put the code inside a block. It starts with { and ends with }
+    let some_number = 100; // We can write as much as we want here and the compiler won't look at it
+}
+```
 
-  - [به روز رسانی](#به-روز-رسانی)
-- [معرفی](#معرفی)
-- [من کی هستم؟](#من-کی-هستم)
-- [نوشتن Rust به زبان انگلیسی آسان](#نوشتن-rust-به-زبان-انگلیسی-آسان)
-- [🚧 و ⚠️](#🚧-و-⚠️)
+وقتی این کار را انجام می دهید، کامپایلر به هر چیزی که در سمت راست `//` نوشته شده باشد، نگاه نمی‌کند.
 
-**قسمت 1 - Rust در مرورگر شما**
+نوع دیگری از کامنت وجود دارد که با `/*` شروع و `*/` پایان می‌یابند. این نوع از کامنت‌ها برای نوشتن در وسط کد یا نوشتن نظرات چند خطی مفید هستند.
 
-- [زمین بازی Rust در مرورگر (Playground)](#زمین-بازی-rust-در-مرورگر-playground)
-- [کامنت‌ها (Comments)](#کامنت‌ها-comments)
-- [تایپ‌ها](#تایپ‌ها)
-  - [اعداد صحیح (integers)](#اعداد-صحیح-integers)
-  - [کاراکتر (char)](#کاراکتر-char)
-  - [اعداد اعشاری (float)](#اعداد-اعشاری-float)
-  - [کوچکترین و بزرگترین مقادیر در یک تایپ](#کوچکترین-و-بزرگترین-مقادیر-در-یک-تایپ)
-- [استنتاج تایپ(تشخیص خودکار تایپ)](#استنتاج-تایپتشخیص-خودکار-تایپ)
-- [چاپ "سلام، دنیا!"](#چاپ-سلام،-دنیا)
-- [نمایش و اشکال‌زدا (Display, Dibug)](#نمایش-و-اشکال‌زدا-display-dibug)
-- [تعریف متغیرها و بلوک‌های کد](#تعریف-متغیرها-و-بلوک‌های-کد)
-  - [let](#let)
-  - [تغییرپذیری (Mutability)](#تغییرپذیری-mutability)
-  - [Shadowing](#shadowing)
-- [تعریف مقادیر ثابت (const و static)](#تعریف-مقادیر-ثابت-const-و-static)
-- [ stack, heap و pointer(اشاره‌گر)](#stack-heap-و-pointerاشاره‌گر)
-- [بیشتر در مورد چاپ](#بیشتر-در-مورد-چاپ)
-  - [escape](#escape)
-  - [r#](#r)
-  - [بایت](#بایت)
-  - [آدرس‌ها](#آدرس‌ها)
-  - [مبناهای عددی](#مبناهای-عددی)
-  - [ترتیب‌ها و نام‌گذاری متغیرهای چاپ](#ترتیب‌ها-و-نام‌گذاری-متغیرهای-چاپ)
-  - [فرمت متغیرها](#فرمت-متغیرها)
-- [رشته‌ها (String)](#رشته‌ها-string)
-- [بیشتر در مورد ارجاع (reference)](#بیشتر-در-مورد-ارجاع-reference)
-  - [ایجاد یک ارجاع](#ایجاد-یک-ارجاع)
-  - [ارجاع‌های قابل تغییر (mutable references)](#ارجاع‌های-قابل-تغییر-mutable-references)
-  - [دوباره Shadowing](#دوباره-shadowing)
-- [ارسال ارجاع(reference) به توابع](#ارسال-ارجاعreference-به-توابع)
-- [تایپ‌های کپی (copy type)](#تایپ‌های-کپی-copy-type)
-- [متغیرهای بدون مقدار](#متغیرهای-بدون-مقدار)
-- تایپ‌های مجموعه‌ای (Collection types)
-  - [آرایه‌ (Array)](#آرایه‌-array)
-  - [بردار (Vector)](#بردار-vector)
-  - [تاپل (Tuple)](#تاپل-tuple)
-- [کنترل روند (Control flow)](#کنترل-روند-control-flow)
-  - [if / else / else if](#if--else--else-if)
-  - [match](#match)
-    - [let match](#let-match)
-    - [استفاده از تاپل‌ها در match](#استفاده-از-تاپل‌ها-در-match)
-    - [گارد تطبیق (match guard)](#گارد-تطبیق-match-guard)
-    - [نادیده گرفتن مقادیر](#نادیده-گرفتن-مقادیر)
-  - [نام‌گذاری مقادیر در match](#نام‌گذاری-مقادیر-در-match)
-- [Struct](#struct)
-  - [unit struct](#unit-struct)
-  - [tuple struct](#tuple-struct)
-  - [named struct](#named-struct)
-- [Enums](#enums)
-  - [ذخیره «داده» در enum ](#ذخیره-«داده»-در-enum)
-  - [import](#import)
-  - [تبدیل enum به مقدار](#تبدیل-enum-به-مقدار)
-  - [Enumها برای استفاده از تایپ‌های چندگانه](#enumها-برای-استفاده-از-تایپ‌های-چندگانه)
-- [حلقه‌ها](#حلقه‌ها)
-  - [loop](#loop)
-    - [برچسب نام](#برچسب-نام)
-    - [بازگرداندن مقدار](#بازگرداندن-مقدار)
-  - [while](#while)
-  - [for](#for)
-- [پیاده‌سازی structها و enumها (impl)](#پیاده‌سازی-structها-و-enumها-impl)
-- [تخریب (Destructuring)](#تخریب-destructuring)
-- [ارجاع(Reference) و عملگر نقطه](#ارجاعreference-و-عملگر-نقطه)
-- [تایپ‌های عمومی (Generics)](#تایپ‌های-عمومی-generics)
-- [Option و Result](#option-و-result)
-  - [Option](#option)
-  - [Result](#result)
-- [مجموعه‌های دیگر](#مجموعه‌های-دیگر)
-  - [HashMap (و BTreeMap)](#hashmap-و-btreemap)
-  - [HashSet و BTreeSet](#hashset-و-btreeset)
-  - [BinaryHeap](#binaryheap)
-  - [VecDeque](#vecdeque)
-- [اپراتور علامت سوال (?)](#اپراتور-علامت-سوال-)
-- [وقتی که panic و unwrap خوب هستند](#وقتی-که-panic-و-unwrap-خوب-هستند)
-- [trait (ویژگی)](#trait-ویژگی)
-  - [پیاده‌سازی Display](#پیاده‌سازی-display)
-  - [تعیین رفتار تایپ با کمک traitها](#تعیین-رفتار-تایپ-با-کمک-traitها)
-  - [اعمال محدودیت با کمک trait](#اعمال-محدودیت-با-کمک-trait)
-  - [ویژگی From](#ویژگی-from)
-  - [گرفتن یک String و یک `&str` در یک تابع](#گرفتن-یک-string-و-یک-str-در-یک-تابع)
-- [متدهای زنجیره‌ای (Chaining methods)](#متدهای-زنجیره‌ای-chaining-methods)
-- [تکرار کننده (iterator)](#تکرار-کننده-iterator)
-  - [iter / iter_mut / into_iter](#iter--iter_mut--into_iter)
-  - [map و foreach](#map-و-foreach)
-  - [چگونه یک تکرار کننده کار می‌کند](#چگونه-یک-تکرار-کننده-کار-می‌کند)
-  - [impl Iterator for <YOUR_TYPE>](#impl-iterator-for-your_type)
-- [بستار (Closure)](#بستار-closure)
-  - [unwrap_or_else](#unwrap_or_else)
-  - [map](#map)
-  - [enumerate](#enumerate)
-  - [collect](#collect)
-  - [zip](#zip)
-  - [|_| در یک closur](#|_|-در-یک-closur)
-  - [متدهای مفید برای closureها و تکرارکننده‌ها](#متدهای-مفید-برای-closureها-و-تکرارکننده‌ها)
-    - [filter](#filter)
-    - [filter_map](#filter_map)
-    - [ok](#ok)
-    - [parse](#parse)
-    - [ok_or و ok_or_else](#ok_or-و-ok_or_else)
-    - [and_then](#and_then)
-    - [and](#and)
-    - [any و all](#any-و-all)
-    - [rev](#rev)
-    - [find و position](#find-و-position)
-    - [cycle](#cycle)
-    - [skip و take](#skip-و-take)
-    - [fold](#fold)
-    - [take_while](#take_while)
-    - [cloned](#cloned)
-    - [by_ref](#by_ref)
-    - [map_while و skip_while](#map_while-و-skip_while)
-    - [sum](#sum)
-    - [chunks و windows](#chunks-و-windows)
-    - [match_indices](#match_indices)
-    - [peek و peekable](#peek-و-peekable)
-- [ماکروی `dbg!` و `.inspect`](#ماکروی-dbg-و-inspect)
-- [انواع تایپ‌های `&str`](#انواع-تایپ‌های-str)
-- [طول عمر](#طول-عمر)
-- [تغییرپذیری داخلی](#تغییرپذیری-داخلی)
-  - [سلول (Cell)](#سلول-cell)
-  - [RefCell](#refcell)
-  - [Mutex](#mutex)
-  - [RwLock](#rwlock)
-  - [Cow](#cow)
-- [نام‌های مستعار برای تایپ‌ها (Type aliases)](#نام‌های-مستعار-برای-تایپ‌ها-type-aliases)
-  - [تایپ مستعار](#تایپ-مستعار)
-  - [تایپ جدید](#تایپ-جدید)
-  - [‫Import کردن و تغییر نام در داخل یک تابع](#‫import-کردن-و-تغییر-نام-در-داخل-یک-تابع)
-- [ماکروی `todo!`](#ماکروی-todo)
-- [Rc](#rc)
-- [پردازش موازی [یا] رشته‌های چندگانه (Multiple threads)](#پردازش-موازی-یا-رشته‌های-چندگانه-multiple-threads)
-  - [استفاده از هسته‌های بیشتر](#استفاده-از-هسته‌های-بیشتر)
-  - [JoinHandle](#joinhandle)
-  - [انواع تایپ یک closure](#انواع-تایپ-یک-closure)
-  - [move](#move)
-- [بستار(Closure) در توابع](#بستارclosure-در-توابع)
-- [impl Trait](#impl-trait)
-- [Arc](#arc)
-- [کانال (Channel)](#کانال-channel)
-- [خواندن مستندات Rust](#خواندن-مستندات-rust)
-  - [assert_eq!](#assert_eq)
-  - [جستجوکردن](#جستجوکردن)
-  - [Source](#source)
-  - [اطلاعات در مورد traitها](#اطلاعات-در-مورد-traitها)
-- [Attributes](#attributes)
-  - [‫[allow(dead_code)] و [allow(unused_variables)]](#‫allowdead_code-و-allowunused_variables)
-  - [‫[derive(TraitName)]](#‫derivetraitname)
-  - [[cfg()]](#cfg)
-  - [[no_std]](#no_std)
-  - [Box](#box)
-- [‫Box اطراف traitها](#‫box-اطراف-traitها)
-- [‫Default و الگوی سازنده(builder pattern)](#‫default-و-الگوی-سازندهbuilder-pattern)
-- [Deref و DerefMut](#deref-و-derefmut)
-- [‫Crate و module](#‫crate-و-module)
-- [تست](#تست)
-- [توسعه آزمون محور](#توسعه-آزمون-محور)
-- [clippy و refactor](#clippy-و-refactor)
-- [‫crateهای خارجی](#‫crateهای-خارجی)
-  - [rand](#rand)
-  - [rayon](#rayon)
-  - [serde](#serde)
-  - [regex](#regex)
-  - [chrono](#chrono)
-- [گشت و گذار در کتابخانه استاندارد](#گشت-و-گذار-در-کتابخانه-استاندارد)
-  - [آرایه‌ها](#آرایه‌ها)
-  - [char](#char)
-  - [اعداد صحیح (Integers)](#اعداد-صحیح-integers-1)
-  - [bool](#bool)
-  - [Vec](#vec)
-  - [String](#string)
-  - [OsString و CString](#osstring-و-cstring)
-  - [mem](#mem)
-    - [swap](#swap)
-    - [replace](#replace)
-    - [take](#take)
-  - [پیش درآمد (prelude)](#پیش-درآمد-prelude)
-  - [time](#time)
-  - [سایر ماکروها](#سایر-ماکروها)
-    - [unreachable!](#unreachable)
-    - [column!, line!, file!, module_path!](#column-line-file-module_path)
-    - [cfg!](#cfg-1)
-- [نوشتن ماکرو](#نوشتن-ماکرو)
+```rust
+fn main() {
+let some_number/*: i16*/ = 100;
+}
+```
 
-**قسمت 2- Rust در کامپیوتر شما**
+در واقع برای کامپایلر، `let some_number/*: i16*/ = 100;` در اصل `let some_number = 100;` خواهد بود. 
 
-- [قسمت 2- Rust در کامپیوتر شما](#قسمت-2--rust-در-کامپیوتر-شما)
-- [cargo](#cargo)
-- [گرفتن ورودی از کاربر](#گرفتن-ورودی-از-کاربر)
-  - [stdin](#stdin)
-  - [Args](#args)
-  - [Vars](#vars)
-- [کار با فایل‌ها](#کار-با-فایل‌ها)
-- [cargo doc](#cargo-doc)
-- [پایان؟](#پایان؟)
+فرم `/* */` همچنین برای نظرات بسیار طولانی که بیش‌از از یک خط هستند، مفید است. در این مثال می‌بینید که برای هر خط باید `//` بنویسید. اما اگر `/*` را تایپ کنید، تا زمانی که آن را با `*/` تمام نکنید، میتوانید به نوشتن کامنت ادامه دهید.
+
+```rust
+fn main() {
+    let some_number = 100; /* Let me tell you
+    a little about this number.
+    It's 100, which is my favourite number.
+    It's called some_number but actually I think that... */
+
+    let some_number = 100; // Let me tell you
+    // a little about this number.
+    // It's 100, which is my favourite number.
+    // It's called some_number but actually I think that...
+    
+    // --- یا ---
+    
+    /* a little about this number.
+    It's 100, which is my favourite number.
+    It's called some_number but actually I think that... */
+}
+```
 
 

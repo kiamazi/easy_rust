@@ -1,13 +1,12 @@
 [book]
-authors = ["David MacLeod"]
+authors = ["Kiavash Mazi"]
 language = "fa"
-# multilingual = false
 src = "src"
-title = "Easy Rust"
+title = "Rust به زبان ساده"
 
 [output.html]
 additional-css = ["custom.css"]
-# additional-js = ["src/js/highlight.pack.js", "src/js/highlightjs-line-numbers.min.js", "src/js/hljs_init.js"]
+git-repository-url = "https://github.com/kiamazi/easy_rust"
 
 [output.html.playground]
 editable = true

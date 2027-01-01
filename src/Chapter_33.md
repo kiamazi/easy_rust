@@ -1,110 +1,64 @@
-# اپراتور علامت سوال (?)
+# متدهای زنجیره‌ای (Chaining methods)
 
-یک راه کوتاه‌تر برای تعامل با `Result` (و `Option`)، کوتاه‌تر از `match` و حتی کوتاه‌تر از `if let` وجود دارد. به آن «اپراتور علامت سوال» می گویند و فقط یک `?` است. بعد از تابعی که نتیجه‌ای را برمی‌گرداند، می‌توانید `?` را اضافه کنید. این کار را خواهد کرد:
-
-- اگر `Ok` باشد، آنچه را که در `Result` است، بر می‌گرداند.
-- اگر `Err` باشد خطای به وقوع پیوسته را باز می‌گرداند.
-
-به عبارت دیگر، تقریبا همه کارها را برای شما انجام می‌دهد.
-
-می‌توانیم `.parse()` را دوباره امتحان کنیم. ما تابعی به نام `parse_str` خواهیم نوشت که سعی می‌کند `&str` را به `i32` تبدیل کند:
+‫Rust یک زبان برنامه‌نویسی سیستمی مانند `C` و `C++` است و کد آن را می‌توان به صورت دستورات جداگانه در خطوط جداگانه نوشت، اما یک سبک functional(فانکشنال - تابع محور) نیز دارد. هر دو سبک خوب هستند، اما سبک فانکشنال معمولا کوتاه‌تر است. در اینجا مثالی از سبک غیر-فانکشنال(«سبک دستوری») برای ساخت `Vec` از مجموع اعداد بین 1 تا 10 آورده شده است:
 
 ```rust
-use std::num::ParseIntError;
-
-fn parse_str(input: &str) -> Result<i32, ParseIntError> {
-    let parsed_number = input.parse::<i32>()?; // <-- Here is the question mark
-    Ok(parsed_number)
-}
-
-fn main() {}
-```
-
-بیایید دقیق‌تر به آن نگاه کنیم:
-
-```rust
-fn parse_str(input: &str) -> Result<i32, ParseIntError> {
-```
-
-این تابع یک `&str` را می‌گیرد. اگر `Ok` باشد، یک `i32` را که در `Ok` پیچیده شده‌است باز می‌گرداند و اگر `Err` باشد، `ParseIntError` را پیچیده شده در `Err` بر می‌گرداند.
-
-```rust
-let parsed_number = input.parse::<i32>()?;
-```
-
-سپس سعی می‌کنیم ورودی(`&str`) را به یک عدد(`i32`) parse کنیم، و در انتهای تابع `parse` یک `?` را اضافه می‌کنیم. این به این معنی است که: «بررسی کن که آیا خطایی وجود خواهد داشت یا نه، و اگر خطایی وجود نداشت آنچه را که در داخل Result وجود دارد را باز گردان». اگر مشکلی بود و خطایی رخ داده باشد، کار تابع `parse_str` همین‌جا تمام می‌شود و `Err` را برمی‌گرداند. اما اگر مشکلی نباشد به خط بعدی می‌رود. در خط بعدی `parsed_number` را داخل `Ok()` قرار می‌دهد و `OK` را به عنوان نتیجه برمی‌گرداند. دقت کنید که ما حتما باید پاسخ نهایی را در `Ok` بپیچیم زیرا در تعریف تابع، مقدار بازگشتی تابع یک Result مشخص شده است: `Result<i32, ParseIntError>` است، نه `i32`.
-
-اکنون می‌توانیم تابع خود را امتحان کنیم. بیایید ببینیم که با یک vec از `&str` چه می‌کند.
-
-```rust
-fn parse_str(input: &str) -> Result<i32, std::num::ParseIntError> {
-    let parsed_number = input.parse::<i32>()?;
-    Ok(parsed_number)
-}
-
 fn main() {
-    let str_vec = vec!["Seven", "8", "9.0", "nice", "6060"];
-    for item in str_vec {
-        let parsed = parse_str(item);
-        println!("{:?}", parsed);
+    let mut new_vec = Vec::new();
+    let mut counter = 1;
+
+    while counter < 11 {
+        new_vec.push(counter);
+        counter += 1;
     }
+
+    println!("{:?}", new_vec);
 }
 ```
 
-این چاپ می‌شود:
+این کد `[1، 2، 3، 4، 5، 6، 7، 8، 9، 10]` را چاپ می‌کند.
 
-```text
-Err(ParseIntError { kind: InvalidDigit })
-Ok(8)
-Err(ParseIntError { kind: InvalidDigit })
-Err(ParseIntError { kind: InvalidDigit })
-Ok(6060)
-```
-
-چگونه `std::num::ParseIntError` را پیدا کردیم؟ یک راه آسان این است که دوباره از کامپایلر «پرسش» کنید.
+و در اینجا یک مثال از سبک فانکشنال:
 
 ```rust
 fn main() {
-    let failure = "Not a number".parse::<i32>();
-    failure.rbrbrb(); // ⚠️ Compiler: "What is rbrbrb()???"
+    let new_vec = (1..=10).collect::<Vec<i32>>();
+    // Or you can write it like this:
+    // let new_vec: Vec<i32> = (1..=10).collect();
+    println!("{:?}", new_vec);
 }
 ```
 
-کامپایلر متوجه نمی‌شود و می‌گوید:
+متد `.collect()` می‌تواند مجموعه‌هایی از انواع مختلف بسازد، بنابراین باید تایپ مجموعه‌ای که می‌خواهیم را به آن بگوییم.
 
-```text
-error[E0599]: no method named `rbrbrb` found for enum `std::result::Result<i32, std::num::ParseIntError>` in the current scope
- --> src\main.rs:3:13
-  |
-3 |     failure.rbrbrb();
-  |             ^^^^^^ method not found in `std::result::Result<i32, std::num::ParseIntError>`
-```
-
-بنابراین `std::result::Result<i32, std::num::ParseIntError>` همان چیزی است که ما نیاز داریم.
-
-ما نیازی به نوشتن `std::result::Result` نداریم زیرا `Result` همیشه در صحنه حاضر و آماده استفاده است(اصطلاحا همیشه in scope است). Rust این کار را برای همه تایپ‌هایی که زیاد استفاده می‌شوند انجام می‌دهد، بنابراین نیازی به نوشتن `std::result::Result` یا `std::collections::Vec` و غیره نیست.
-
-ما هنوز با چیزهایی مانند فایل‌ها کار نمی‌کنیم، بنابراین اپراتور `?` هنوز شاید خیلی مفید به نظر نرسد. اما در اینجا یک مثال بی‌فایده اما سریع دیگر می‌زنیم که نشان می‌دهد چگونه می‌توانید از `?` در یک خط استفاده کنید. به جای فقط ساختن مستقیم یک `i32` با `.parse()`، کارهای بیشتری انجام خواهیم داد. یک `u16` می‌سازیم، سپس آن را به `String`، سپس `u32`، سپس دوباره به `String` و در نهایت به `i32` تبدیل می‌کنیم.
+با سبک فانکشنال می‌توانید متدها را زنجیره‌ای کنید. «متدهای زنجیره‌ای» به معنای کنار هم قرار دادن بسیاری از متدها در یک عبارت واحد است. در اینجا مثالی از تعداد زیادی متد زنجیره‌ای در کنار هم را می‌بینیم:
 
 ```rust
-use std::num::ParseIntError;
-
-fn parse_str(input: &str) -> Result<i32, ParseIntError> {
-    let parsed_number = input.parse::<u16>()?.to_string().parse::<u32>()?.to_string().parse::<i32>()?; // Add a ? each time to check and pass it on
-    Ok(parsed_number)
-}
-
 fn main() {
-    let str_vec = vec!["Seven", "8", "9.0", "nice", "6060"];
-    for item in str_vec {
-        let parsed = parse_str(item);
-        println!("{:?}", parsed);
-    }
+    let my_vec = vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+    let new_vec = my_vec.into_iter().skip(3).take(4).collect::<Vec<i32>>();
+
+    println!("{:?}", new_vec);
 }
 ```
 
-این همان نتیجه قبلی را چاپ می‌کند، اما این بار سه `Result` را در یک خط بررسی کردیم. بعدا این کار را با فایل‌ها انجام خواهیم داد، زیرا آنها همیشه`Result` را برمی‌گردانند زیرا ممکن است بسیاری از چیزها اشتباه پیش بروند.
+این کد یک Vec را با `[3، 4، 5، 6]` ایجاد می‌کند. این اطلاعات زیادی برای یک خط است، اما قرار دادن هر متد در یک خط جدید می‌تواند به راحت‌تر خواندن کد کمک کند. بیایید این کار را انجام دهیم:
 
-این موارد را تصور کنید: می‌خواهید یک فایل را باز کنید، روی آن چیزی بنویسید و آن را ببندید. ابتدا باید فایل را با موفقیت پیدا کنید(این یک `Result` است). سپس باید با موفقیت روی آن بنویسید(این هم یک `Result` است). با `?` می توانید این کارها را در یک خط انجام دهید.
+```rust
+fn main() {
+    let my_vec = vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+    let new_vec = my_vec
+        .into_iter() // "iterate" over the items (iterate = work with each item inside it). into_iter() gives us owned values, not references
+        .skip(3) // skip over three items: 0, 1, and 2
+        .take(4) // take the next four: 3, 4, 5, and 6
+        .collect::<Vec<i32>>(); // put them in a new Vec<i32>
+
+    println!("{:?}", new_vec);
+}
+```
+
+هنگامی که closure(بستار) و iterator(تکرار کننده) را یاد بگیریم، می‌توانید از سبک فانکشنال بهترین استفاده را ببرید. پس در ادامه آنها را یاد خواهیم گرفت.
 
 

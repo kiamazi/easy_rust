@@ -1,6 +1,14 @@
+@font-face {
+  font-family: "Estedad";
+  src: url("./fonts/Estedad[wght].woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 html, body {
-    font-family: 'vazirmatn', serif;
-    /* font-family: 'Source Sans Pro', sans-serif; */
+    font-family: 'Estedad', serif;
+    font-size: 1.7rem;
 }
 
 /*html[lang=fa] {
@@ -8,8 +16,12 @@ html, body {
 }*/
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'sahel', serif;
+    font-family: 'Estedad', serif;
  }
+ 
+.content * {
+  line-height: 1.8em !important;;
+}
  
  b, strong {
      /*border-bottom: 1px solid hsl(204, 20%, 24%);*/
@@ -32,10 +44,11 @@ code {
 pre > code {
     overflow: scroll;
     border-radius: 10px;
+    font-size: 1.45rem;
 }
  
 :not(pre) > .hljs {
     display: inline-block;
     padding: 0.1em 0.3em;
-    border-radius: 3px;
+    border-radius: 5px;
 }

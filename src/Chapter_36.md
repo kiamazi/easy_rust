@@ -1,64 +1,158 @@
-# متدهای زنجیره‌ای (Chaining methods)
+# ماکروی `dbg!` و `.inspect`
 
-‫Rust یک زبان برنامه‌نویسی سیستمی مانند `C` و `C++` است و کد آن را می‌توان به صورت دستورات جداگانه در خطوط جداگانه نوشت، اما یک سبک functional(فانکشنال - تابع محور) نیز دارد. هر دو سبک خوب هستند، اما سبک فانکشنال معمولا کوتاه‌تر است. در اینجا مثالی از سبک غیر-فانکشنال(«سبک دستوری») برای ساخت `Vec` از مجموع اعداد بین 1 تا 10 آورده شده است:
-
-```rust
-fn main() {
-    let mut new_vec = Vec::new();
-    let mut counter = 1;
-
-    while counter < 11 {
-        new_vec.push(counter);
-        counter += 1;
-    }
-
-    println!("{:?}", new_vec);
-}
-```
-
-این کد `[1، 2، 3، 4، 5، 6، 7، 8، 9، 10]` را چاپ می‌کند.
-
-و در اینجا یک مثال از سبک فانکشنال:
+‫`dbg!` یک ماکرو بسیار مفید است که اطلاعات سریع را چاپ می‌کند. جایگزین خوبی برای `println!` است، زیرا اطلاعات بیشتری را ارایه می‌دهد و تایپ‌کردنش هم راحت‌تر است:
 
 ```rust
 fn main() {
-    let new_vec = (1..=10).collect::<Vec<i32>>();
-    // Or you can write it like this:
-    // let new_vec: Vec<i32> = (1..=10).collect();
-    println!("{:?}", new_vec);
+    let my_number = 8;
+    dbg!(my_number);
 }
 ```
 
-متد `.collect()` می‌تواند مجموعه‌هایی از انواع مختلف بسازد، بنابراین باید تایپ مجموعه‌ای که می‌خواهیم را به آن بگوییم.
+این را چاپ می‌کند: `[src\main.rs:4] my_number = 8`
 
-با سبک فانکشنال می‌توانید متدها را زنجیره‌ای کنید. «متدهای زنجیره‌ای» به معنای کنار هم قرار دادن بسیاری از متدها در یک عبارت واحد است. در اینجا مثالی از تعداد زیادی متد زنجیره‌ای در کنار هم را می‌بینیم:
+اما در واقع، می‌توانید `dbg!` را در خیلی جاهای دیگر هم استفاده کنید و حتی کد را در آن بپیچید. به عنوان مثال به این کد نگاه کنید:
 
 ```rust
 fn main() {
-    let my_vec = vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    let mut my_number = 9;
+    my_number += 10;
 
-    let new_vec = my_vec.into_iter().skip(3).take(4).collect::<Vec<i32>>();
+    let new_vec = vec![8, 9, 10];
 
-    println!("{:?}", new_vec);
+    let double_vec = new_vec.iter().map(|x| x * 2).collect::<Vec<i32>>();
 }
 ```
 
-این کد یک Vec را با `[3، 4، 5، 6]` ایجاد می‌کند. این اطلاعات زیادی برای یک خط است، اما قرار دادن هر متد در یک خط جدید می‌تواند به راحت‌تر خواندن کد کمک کند. بیایید این کار را انجام دهیم:
+این کد یک عدد قابل تغییر ایجاد می‌کند و آن را تغییر می‌دهد. سپس یک vec ایجاد می‌کند و از `iter` و `map` و `collect` برای ایجاد یک vec جدید استفاده می‌کند. می‌توانیم `dbg!` را تقریبا در همه جای این کد قرار دهیم. `dbg!` از کامپایلر می پرسد: «در این لحظه چه کار می‌کنی؟» و پاسخ را به شما می‌گوید.
 
 ```rust
 fn main() {
-    let my_vec = vec![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+    let mut my_number = dbg!(9);
+    dbg!(my_number += 10);
 
-    let new_vec = my_vec
-        .into_iter() // "iterate" over the items (iterate = work with each item inside it). into_iter() gives us owned values, not references
-        .skip(3) // skip over three items: 0, 1, and 2
-        .take(4) // take the next four: 3, 4, 5, and 6
-        .collect::<Vec<i32>>(); // put them in a new Vec<i32>
+    let new_vec = dbg!(vec![8, 9, 10]);
 
-    println!("{:?}", new_vec);
+    let double_vec = dbg!(new_vec.iter().map(|x| x * 2).collect::<Vec<i32>>());
+
+    dbg!(double_vec);
 }
 ```
 
-هنگامی که closure(بستار) و iterator(تکرار کننده) را یاد بگیریم، می‌توانید از سبک فانکشنال بهترین استفاده را ببرید. پس در ادامه آنها را یاد خواهیم گرفت.
+این‌ها را چاپ می‌کند:
+
+```text
+[src\main.rs:3] 9 = 9
+```
+
+و:
+
+```text
+[src\main.rs:4] my_number += 10 = ()
+```
+
+و:
+
+```text
+[src\main.rs:6] vec![8, 9, 10] = [
+    8,
+    9,
+    10,
+]
+```
+
+و این یکی، که حتی مقادیر درون عبارت را هم به شما نشان می‌دهد:
+
+```text
+[src\main.rs:8] new_vec.iter().map(|x| x * 2).collect::<Vec<i32>>() = [
+    16,
+    18,
+    20,
+]
+```
+
+و:
+
+```text
+[src\main.rs:10] double_vec = [
+    16,
+    18,
+    20,
+]
+```
+
+‫`.inspect` کمی شبیه به `dbg!` است اما شما مانند `map` از آن در یک تکرارکننده استفاده می‌کنید. آیتم تکرارکننده را به شما می‌دهد و می‌توانید آن را چاپ کنید یا هر کار دیگری که بخواهید. برای مثال، اجازه دهید دوباره به `double_vec` خود نگاه کنیم.
+
+```rust
+fn main() {
+    let new_vec = vec![8, 9, 10];
+
+    let double_vec = new_vec
+        .iter()
+        .map(|x| x * 2)
+        .collect::<Vec<i32>>();
+}
+```
+
+ما می خواهیم اطلاعات بیشتری در مورد کاری که کد انجام می‌دهد داشته باشیم. بنابراین `inspect()` را در دو مکان اضافه می‌کنیم:
+
+```rust
+fn main() {
+    let new_vec = vec![8, 9, 10];
+
+    let double_vec = new_vec
+        .iter()
+        .inspect(|first_item| println!("The item is: {}", first_item))
+        .map(|x| x * 2)
+        .inspect(|next_item| println!("Then it is: {}", next_item))
+        .collect::<Vec<i32>>();
+}
+```
+
+خروجی:
+
+```text
+The item is: 8
+Then it is: 16
+The item is: 9
+Then it is: 18
+The item is: 10
+Then it is: 20
+```
+
+و چون `.inspect` یک closure را می‌گیرد، می‌توانیم هر چقدر که می‌خواهیم کد درون آن‌را طولانی و پیچیده بنویسیم:
+
+```rust
+fn main() {
+    let new_vec = vec![8, 9, 10];
+
+    let double_vec = new_vec
+        .iter()
+        .inspect(|first_item| {
+            println!("The item is: {}", first_item);
+            match **first_item % 2 { // first item is a &&i32 so we use **
+                0 => println!("It is even."),
+                _ => println!("It is odd."),
+            }
+            println!("In binary it is {:b}.", first_item);
+        })
+        .map(|x| x * 2)
+        .collect::<Vec<i32>>();
+}
+```
+
+این را چاپ می‌کند:
+
+```text
+The item is: 8
+It is even.
+In binary it is 1000.
+The item is: 9
+It is odd.
+In binary it is 1001.
+The item is: 10
+It is even.
+In binary it is 1010.
+```
 
 

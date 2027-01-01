@@ -1,100 +1,282 @@
-# تایپ‌های مجموعه‌ای (Collection types)
-# آرایه‌ (Array)
+# کنترل روند (Control flow)
+**این فصل را در YouTube ببینید: [قسمت 1](https://youtu.be/UAymDOpv_us) و [بخش 2](https://youtu.be/eqysTfiiQZs)**
 
-‫Rust تایپ‌های زیادی برای ساخت مجموعه دارد. مجموعه‌ها برای زمانی هستند که به بیش از یک مقدار در یک متغیر نیاز دارید. به عنوان مثال، می‌توانید اطلاعاتی در مورد تمام شهرهای کشور خود در یک متغیر داشته باشید. ما با آرایه‌ها شروع می‌کنیم که سریع‌ترین هستند اما کمترین عملکرد را نیز دارند. آنها به نوعی شبیه `&str` هستند.
 
-یک آرایه، داده‌هایی است در داخل براکت‌های مربعی: `[ ]`.
-
-آرایه‌ها:
-
-- نباید اندازه آنها تغییر کند،
-- فقط باید دارای یک تایپ باشند.
-
-با این حال آن‌ها بسیار سریع هستند.
-
-تایپ آرایه این است: `[type; number]`. به عنوان مثال، نوع آرایه‌ی `["One", "Two"]` برابر `[&str; 2]` است. این بدان معنی است که حتی این دو آرایه تایپ‌های مختلفی دارند:
+## if / else / else if
+کنترل روند(یا جریان) به این معنی است که به کد خود بگویید در شرایط مختلف چه کاری انجام دهد. ساده‌ترین کنترل روند `if` است.
 
 ```rust
 fn main() {
-    let array1 = ["One", "Two"]; // تایپ: [&str; 2]
-    let array2 = ["One", "Two", "Five"]; // تایپ: [&str; 3].
+    let my_number = 5;
+    if my_number == 7 {
+        println!("It's seven");
+    }
 }
 ```
 
-در اینجا یک نکته خوب وجود دارد: برای دانستن تایپ یک متغیر، می‌توانید با دادن دستورالعمل‌های بد از کامپایلر «بپرسید». مثلا:
+توجه داشته باشید که از `==` استفاده کردیم و نه `=`. تفاوت چیست؟ `==` برای مقایسه است، اما `=` برای **تخصیص** دادن مقدار. همچنین توجه داشته باشید که شرط را به این شکل نوشتیم:
+
+```
+if my_number == 7
+```
+
+و نه:
+
+```
+if (my_number == 7)
+```
+
+در Rust برای نوشتن شرط‌های `if` به پرانتز نیازی ندارید.
+
+برای کنترل بیشتر شرط‌ها، دو گزینه دیگر هم داریم: `else if` و `else`
 
 ```rust
 fn main() {
-    let seasons = ["Spring", "Summer", "Autumn", "Winter"];
-    let seasons2 = ["Spring", "Summer", "Fall", "Autumn", "Winter"];
-    seasons.ddd(); // ⚠️
-    seasons2.thd(); // ⚠️ as well
+    let my_number = 5;
+    if my_number == 7 {
+        println!("It's seven");
+    } else if my_number == 6 {
+        println!("It's six")
+    } else {
+        println!("It's a different number")
+    }
 }
 ```
-کامپایلر می‌گوید، "چی؟ هیچ متد `.ddd()` برای seasons و هیچ متد `.thd()` برای seasons2 وجود ندارد! همانطور که می‌بینید:
+
+این کد `It's a different number` را چاپ می کند زیرا `my_number` با 7 یا 6 برابر نیست.
+
+می‌توانید با `&&` (و - and) و `||` (یا  - or) شرایط بیشتری اضافه کنید.
+
+```rust
+fn main() {
+    let my_number = 5;
+    if my_number % 2 == 1 && my_number > 0 { // (% 2) : باقی‌مانده بعد از تقسیم بر 2
+        println!("It's a positive odd number");
+    } else if my_number == 6 {
+        println!("It's six")
+    } else {
+        println!("It's a different number")
+    }
+}
+```
+
+این کد `It's a positive odd number` را چاپ می‌کند زیرا وقتی 5 را بر 2 تقسیم می‌کنید، باقیمانده 1 خواهید داشت و همچنین 5 بزرگتر از 0 است.
+
+
+## match
+می‌توانید ببینید که خواندن تعداد زیادی `if`, `else` و `else if` کار دشواری خواهد شد. در این مورد می توانید به جای آن‌ها از `Match` استفاده کنید، که بسیار تمیزتر به نظر خواهد رسید. اما شما باید برای هر نتیجه ممکن یک مطابقت تعریف کنید. به عنوان مثال، این کد کار نخواهد کرد:
+
+```rust
+fn main() {
+    let my_number: u8 = 5;
+    match my_number {
+        0 => println!("it's zero"),
+        1 => println!("it's one"),
+        2 => println!("it's two"),
+        // ⚠️
+    }
+}
+```
+
+کامپایلر می‌گوید:
 
 ```text
-error[E0599]: no method named `ddd` found for array `[&str; 4]` in the current scope
- --> src\main.rs:4:13
+error[E0004]: non-exhaustive patterns: `3u8..=std::u8::MAX` not covered
+ --> src\main.rs:3:11
   |
-4 |     seasons.ddd(); // 
-  |             ^^^ method not found in `[&str; 4]`
-
-error[E0599]: no method named `thd` found for array `[&str; 5]` in the current scope
- --> src\main.rs:5:14
-  |
-5 |     seasons2.thd(); // 
-  |              ^^^ method not found in `[&str; 5]`
+3 |     match my_number {
+  |           ^^^^^^^^^ pattern `3u8..=std::u8::MAX` not covered
 ```
 
-که می‌گوید: `` method not found in `[&str; 4]` ``. که همان تایپ seasons است.
-
-اگر یک آرایه با تمام مقادیر یکسان می‌خواهید، می‌توانید آن را به صورت زیر تعریف کنید:
+کامپایلر می‌گوید که «شما در مورد عداد 0 تا 2 به من گفتید که چه کار کنم، اما تایپ `u8` می‌تواند تا 255 برود. در مورد 3 چطور؟ 4 چطور؟ در مورد 5 چطور؟» و غیره. برای رفع این خطا، می توانید `_` را اضافه کنید که به معنای «هرچیز دیگری» است.
 
 ```rust
 fn main() {
-    let my_array = ["a"; 10];
-    println!("{:?}", my_array);
+    let my_number: u8 = 5;
+    match my_number {
+        0 => println!("it's zero"),
+        1 => println!("it's one"),
+        2 => println!("it's two"),
+        _ => println!("It's some other number"),
+    }
 }
 ```
 
-این کد عبارت `["a", "a", "a", "a", "a", "a", "a", "a", "a", "a"]` را چاپ می‌کند.
+حالا این کد به جای خطا این متن: `It's some other number` را چاپ می‌کند.
 
-از این روش خیلی وقت‌ها برای ایجاد بافر استفاده می‌شود. به عنوان مثال، `let mut buffer = [0; 640]` آرایه‌ای از 640 صفر ایجاد می‌کند. سپس می‌توانیم صفر را به اعداد دیگر تغییر دهیم تا داده‌ها را اضافه کنیم.
+در مورد Match این موارد را به خاطر بسپارید:
 
-شما می‌توانید ورودی‌های یک آرایه را با [] فهرست کنید(دریافت کنید). ورودی اول [0]، دومی [1] و غیره است.
+- شما `match` را می‌نویسید و سپس یک بلوک کد `{}` ایجاد می‌کنید.
+- **الگو**یی که میخواهید تطابق در مقایسه با آن انجام شود را در سمت چپ بنویسید و از یک `=>` ( پیکان چاق-fat arrow) استفاده کنید تا بگویید وقتی الگو مطابقت دارد چه کاری باید انجام شود.
+- هر خط یک"**بازو**" نامیده می شود.
+- بین بازوها کاما(`,`) قرار دهید، نه نقطه‌ویرگول (`;`).
+
+### let match
+شما می‌توانید یک متغیر را با یک Match مقدار دهی کنید:
 
 ```rust
 fn main() {
-    let my_numbers = [0, 10, -20];
-    println!("{}", my_numbers[1]); // prints 10
+    let my_number = 5;
+    let second_number = match my_number {
+        0 => 0,
+        5 => 10,
+        _ => 2,
+    };
 }
 ```
 
-شما می‌توانید یک برش(یک قطعه) از یک آرایه را دریافت کنید. ابتدا به یک & نیاز دارید، زیرا کامپایلر اندازه را نمی‌داند. سپس می‌توانید از `..` برای نشان دادن محدوده استفاده کنید.
+‫`second_number` برابر 10 خواهد بود. آیا به نقطه‌ویرگول در پایان بلوک توجه کردید؟ درواقع با استفاده از  match، ما به کامپایلر این را گفته‌ایم: `let second_number = 10;`.
 
-برای مثال، بیایید از این آرایه استفاده کنیم: `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]`.
+
+یک match باید تنها یک تایپ را برگرداند. بنابراین شما نمی‌توانید کاری مشابه این مثال را انجام دهید:
 
 ```rust
 fn main() {
-    let array_of_ten = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-
-    let three_to_five = &array_of_ten[2..5];
-    let start_at_two = &array_of_ten[1..];
-    let end_at_five = &array_of_ten[..5];
-    let everything = &array_of_ten[..];
-
-    println!("Three to five: {:?}, start at two: {:?}, end at five: {:?}, everything: {:?}", three_to_five, start_at_two, end_at_five, everything);
+    let my_number = 10;
+    let some_variable = match my_number {
+        10 => 8,
+        _ => "Not ten", // ⚠️
+    };
 }
 ```
 
-فراموش نکنید:
+کامپایلر به شما خواهد گفت:
 
-- اعداد اندیس از 0 شروع می شوند (نه 1)
-- محدوده‌های اندیس **انحصاری** هستند (آخرین عدد را شامل نمی‌شوند)
+```text
+error[E0308]: `match` arms have incompatible types
+  --> src\main.rs:17:14
+   |
+15 |       let some_variable = match my_number {
+   |  _________________________-
+16 | |         10 => 8,
+   | |               - this is found to be of type `{integer}`
+17 | |         _ => "Not ten",
+   | |              ^^^^^^^^^ expected integer, found `&str`
+18 | |     };
+   | |_____- `match` arms have incompatible types
+```
 
-بنابراین `[0..2]` به معنای اندیس اول و اندیس دوم (0 و 1) است. یا می‌توانید آن را اندیس «صفرم و یکم» بنامید. مورد سوم که اندیس 2 است را شامل نمی‌شود.
+این کد نیز به همین دلیل کار نخواهد کرد:
 
-شما همچنین می توانید یک محدوده **شامل** داشته باشید، به این معنی که شامل آخرین عدد نیز می‌شود. برای این کار، به `..`، یک `=` را اضافه می‌کنیم `..=`. بنابراین اگر مورد اول، دوم و سوم را می‌خواهید، به جای `[0..2]` می‌توانید بنویسید `[0..=2]`.
+```rust
+fn main() {
+    let some_variable = if my_number == 10 { 8 } else { "something else "}; // ⚠️
+}
+```
+
+اما این یکی کار می‌کند، زیرا match نیست، بنابراین هر بار یک عبارت `let` متفاوت دارید:
+
+```rust
+fn main() {
+    let my_number = 10;
+
+    if my_number == 10 {
+        let some_variable = 8;
+    } else {
+        let some_variable = "Something else";
+    }
+}
+```
+
+### استفاده از تاپل‌ها در match
+شما می‌توانید مطابقت‌ها را با چیزهای پیچیده‌تری نیز انجام دهید. مثلا می‌توانیم از تاپل استفاده کنیم.
+
+```rust
+fn main() {
+    let sky = "cloudy";
+    let temperature = "warm";
+
+    match (sky, temperature) {
+        ("cloudy", "cold") => println!("It's dark and unpleasant today"),
+        ("clear", "warm") => println!("It's a nice day"),
+        ("cloudy", "warm") => println!("It's dark but not bad"),
+        _ => println!("Not sure what the weather is."),
+    }
+}
+```
+
+این کد `It's dark but not bad` را چاپ می‌کند، زیرا `sky` و `temperature` به ترتیب با "cloudy" و "warm" مطابقت دارند.
+
+### گارد تطبیق (match guard)
+حتی می‌توانید `if` را در `match` قرار دهید. به این روش «گارد تطبیق» (match guard) می‌گویند:
+
+```rust
+fn main() {
+    let children = 5;
+    let married = true;
+
+    match (children, married) {
+        (children, married) if married == false => println!("Not married with {} children", children),
+        (children, married) if children == 0 && married == true => println!("Married but no children"),
+        _ => println!("Married? {}. Number of children: {}.", married, children),
+    }
+}
+```
+
+این متن چاپ خواهد شد: `Married? true. Number of children: 5.`
+
+### نادیده گرفتن مقادیر
+می‌توانید هر چند بار که می خواهید در match از _ استفاده کنید. در این مثال ما سه رنگ داریم اما هر بار فقط یکی را بررسی می‌کنیم:
+
+```rust
+fn match_colours(rbg: (i32, i32, i32)) {
+    match rbg {
+        (r, _, _) if r < 10 => println!("Not much red"),
+        (_, b, _) if b < 10 => println!("Not much blue"),
+        (_, _, g) if g < 10 => println!("Not much green"),
+        _ => println!("Each colour has at least 10"),
+    }
+}
+
+fn main() {
+    let first = (200, 0, 0);
+    let second = (50, 50, 50);
+    let third = (200, 50, 0);
+
+    match_colours(first);
+    match_colours(second);
+    match_colours(third);
+
+}
+```
+
+این چاپ می‌شود:
+
+```text
+Not much blue
+Each colour has at least 10
+Not much green
+```
+
+این همچنین به ما نشان می‌دهد که تطبیق در `match` چگونه کار می‌کنند، در مثال اول فقط `Not much blue` چاپ شد. اما مقدار سبز در تاپل `first` نیز برابر 0 است. `match` همیشه زمانی که یک مطابقت را پیدا می‌کند متوقف می‌شود و بقیه موارد را بررسی نمی‌کند. مثال بالا نمونه خوبی از کدی است که به خوبی کامپایل می شود اما کد مورد نظر شما نیست.
+
+می‌توانید یک تطبیق `match` واقعا بزرگ برای رفع آن ایجاد کنید، اما احتمالا بهتر است از حلقه `for` استفاده کنید. به زودی در مورد حلقه‌ها صحبت خواهیم کرد.
+
+## نام‌گذاری مقادیر در match
+همچنین می‌توانید از `@` برای دادن نام به مقدارهای مورد تطابق در الگوی `match` استفاده کنید و سپس می‌توانید از آن‌ها در کدی که می‌خواهید در صورت تطبیق اجرا شوند، استفاده کنید. در این مثال ما یک ورودی `i32` را در یک تابع، مورد مطابقت قرار می‌دهیم. اگر ورودی عددی برابر 4 یا 13 باشد، می‌خواهیم از آن عدد در عبارت `println!` استفاده کنیم. در غیر این صورت، ما نیازی به استفاده از آن نداریم.
+
+```rust
+fn match_number(input: i32) {
+    match input {
+    number @ 4 => println!("{} is an unlucky number in China (sounds close to 死)!", number),
+    number @ 13 => println!("{} is unlucky in North America, lucky in Italy! In bocca al lupo!", number),
+    _ => println!("Looks like a normal number"),
+    }
+}
+
+fn main() {
+    match_number(50);
+    match_number(13);
+    match_number(4);
+}
+```
+
+که این را چاپ می‌کند:
+
+```text
+Looks like a normal number
+13 is unlucky in North America, lucky in Italy! In bocca al lupo!
+4 is an unlucky number in China (sounds close to 死)!
+```
 
 

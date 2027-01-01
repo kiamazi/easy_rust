@@ -1,451 +1,144 @@
-# ‫Default و الگوی سازنده(builder pattern)
+# تست
 
-می‌توانید ویژگی `Default` را برای دادن مقادیر پیش‌فرضی که فکر می‌کنید ممکن است زیاد استفاده شوند برای `struct` یا `enum`، پیاده‌سازی کنید. و کار الگوی سازنده این است که به کاربران اجازه دهد هر زمان که می‌خواهند به راحتی تغییراتی را در پیش‌فرض‌ها ایجاد کنند. ابتدا به `Default` نگاه می‌کنیم. در واقع، بیشتر تایپ‌های عمومی در Rust از قبل `Default` دارند. مقادیر پیش‌فرض آن‌ها نا آشنا نیستند: 0، "" (string خالی)، `false`، و غیره.
+اکنون که ماژول‌ها را درک می‌کنیم، تست موضوع خوبی برای یادگیری است. تست کردن کد در Rust بسیار آسان است، زیرا می‌توانید تست‌هایی را درست در کنار کد خود بنویسید.
+
+ساده ترین راه برای شروع آزمایش اضافه کردن `#[test]` به بالای یک تابع است. در اینجا یک مثال ساده داریم:
 
 ```rust
-fn main() {
-    let default_i8: i8 = Default::default();
-    let default_str: String = Default::default();
-    let default_bool: bool = Default::default();
-
-    println!("'{}', '{}', '{}'", default_i8, default_str, default_bool);
+#[test]
+fn two_is_two() {
+    assert_eq!(2, 2);
 }
 ```
 
-این را چاپ خواهد کرد: `'0', '', 'false'`.
+اما اگر بخواهید آن را در Playground اجرا کنید، این خطا را نشان می دهد: ``error[E0601]: `main` function not found in crate `playground`` پیدا نشد. دلیلش این است که شما از _Run_ برای تست‌ها استفاده نمی کنید، بلکه از _Test_ استفاده می‌کنید. همچنین، شما از تابع `main()` برای تست‌ها استفاده نمی‌کنید، آنها بیرون می‌مانند. برای اجرای آن در Playground، روی `···` در کنار _RUN_ کلیک کنید و آن را به _Test_ تغییر دهید. حالا اگر روی آن کلیک کنید، تست را اجرا می کند. (اگر Rust را قبلا نصب کرده‌اید، برای این کار عبارت `cargo test` را تایپ کنید)
 
-بنابراین `Default` مانند تابع `new` است با این تفاوت که لازم نیست چیزی وارد کنید. ابتدا یک `struct` می‌سازیم که هنوز `Default` را پیاده‌سازی نمی‌کند. این struct یک تابع `new` دارد که از آن برای ساختن کاراکتری به نام Billy با مشخصه‌هایی که در ورودی از ما می‌گیرد استفاده می‌کنیم.
-
-```rust
-struct Character {
-    name: String,
-    age: u8,
-    height: u32,
-    weight: u32,
-    lifestate: LifeState,
-}
-
-enum LifeState {
-    Alive,
-    Dead,
-    NeverAlive,
-    Uncertain
-}
-
-impl Character {
-    fn new(name: String, age: u8, height: u32, weight: u32, alive: bool) -> Self {
-        Self {
-            name,
-            age,
-            height,
-            weight,
-            lifestate: if alive { LifeState::Alive } else { LifeState::Dead },
-        }
-    }
-}
-
-fn main() {
-    let character_1 = Character::new("Billy".to_string(), 15, 170, 70, true);
-}
-```
-
-اما شاید ما بخواهیم در دنیایمان بیشتر شخصیت‌هایی که Billy نام دارند، 15 ساله، قد 170، وزن 70 و زنده باشند. ما می‌توانیم `Default` را پیاده‌سازی کنیم تا بتوانیم `Character::default()` را بنویسیم. این کاری است که باید انجام دهیم:
-
-```rust
-#[derive(Debug)]
-struct Character {
-    name: String,
-    age: u8,
-    height: u32,
-    weight: u32,
-    lifestate: LifeState,
-}
-
-#[derive(Debug)]
-enum LifeState {
-    Alive,
-    Dead,
-    NeverAlive,
-    Uncertain,
-}
-
-impl Character {
-    fn new(name: String, age: u8, height: u32, weight: u32, alive: bool) -> Self {
-        Self {
-            name,
-            age,
-            height,
-            weight,
-            lifestate: if alive {
-                LifeState::Alive
-            } else {
-                LifeState::Dead
-            },
-        }
-    }
-}
-
-impl Default for Character {
-    fn default() -> Self {
-        Self {
-            name: "Billy".to_string(),
-            age: 15,
-            height: 170,
-            weight: 70,
-            lifestate: LifeState::Alive,
-        }
-    }
-}
-
-fn main() {
-    let character_1 = Character::default();
-
-    println!(
-        "The character {:?} is {:?} years old.",
-        character_1.name, character_1.age
-    );
-}
-```
-
-این را چاپ می‌کند: `The character "Billy" is 15 years old.` خیلی راحت!
-
-حالا برویم سراغ الگوی سازنده. ما Billyهای زیادی خواهیم داشت، بنابراین پیش فرض را حفظ می‌کنیم. اما به هرحال این Billyها کمی متفاوت خواهند بود. الگوی سازنده به ما امکان می‌دهد تا متدهای بسیار کوچک را زنجیره‌ای کنیم تا هر بار یک مقدار را تغییر دهیم. در اینجا یکی از این روش ها برای `Character` را می‌نویسیم:
-
-```rust
-fn height(mut self, height: u32) -> Self {    // 🚧
-    self.height = height;
-    self
-}
-```
-
-توجه داشته باشید که این یک `mut self` می‌خواهد. ما قبلا این را یک بار دیده بودیم. و دقت کنید یک ارجاع قابل تغییر(`&mut self`) نیست. مالکیت `Self` را می‌گیرد و با `mut` قابل تغییر خواهد بود، حتی اگر قبلا تغییرپذیر نبوده است. به این دلیل که `.height()` مالکیت کامل دارد و هیچ کس دیگری نمی‌تواند آن را لمس کند، بنابراین تغییرپذیر بودن آن بی‌خطر است. سپس `self.height` را تغییر می‌دهد و `Self` (که `Character` است) را برمی‌گرداند.
-
-پس بیایید سه تا از این متدهای سازنده را داشته باشیم. آنها تقریبا یکسان هستند:
-
-```rust
-fn height(mut self, height: u32) -> Self {     // 🚧
-    self.height = height;
-    self
-}
-
-fn weight(mut self, weight: u32) -> Self {
-    self.weight = weight;
-    self
-}
-
-fn name(mut self, name: &str) -> Self {
-    self.name = name.to_string();
-    self
-}
-```
-
-هر یک از آن ها یک متغیر را تغییر می‌دهد و `Self` را باز می‌گرداند: این همان کاری است که الگوی سازنده انجام می‌دهد. بنابراین اکنون می‌توانیم چیزی شبیه به این بنویسیم تا یک کاراکتر بسازیم: `let character_1 = Character::default().height(180).weight(60).name("Bobby");`. اگر در حال ساختن یک کتابخانه برای استفاده دیگران هستید، این کار می‌تواند کار را برای آنها آسان کند. برای کاربر نهایی آسان است زیرا تقریبا شبیه به انگلیسی طبیعی است:
-
-> ‪Give me a default character but with height of 180, weight of 60, and name of Bobby.
->
-> یک کاراکتر پیش فرض به من بدهید اما با قد 180، وزن 60 و با نام Bobby.
-
-تا اینجا کد ما به این صورت است:
-
-```rust
-#[derive(Debug)]
-struct Character {
-    name: String,
-    age: u8,
-    height: u32,
-    weight: u32,
-    lifestate: LifeState,
-}
-
-#[derive(Debug)]
-enum LifeState {
-    Alive,
-    Dead,
-    NeverAlive,
-    Uncertain,
-}
-
-impl Character {
-    fn new(name: String, age: u8, height: u32, weight: u32, alive: bool) -> Self {
-        Self {
-            name,
-            age,
-            height,
-            weight,
-            lifestate: if alive {
-                LifeState::Alive
-            } else {
-                LifeState::Dead
-            },
-        }
-    }
-
-    fn height(mut self, height: u32) -> Self {
-        self.height = height;
-        self
-    }
-
-    fn weight(mut self, weight: u32) -> Self {
-        self.weight = weight;
-        self
-    }
-
-    fn name(mut self, name: &str) -> Self {
-        self.name = name.to_string();
-        self
-    }
-}
-
-impl Default for Character {
-    fn default() -> Self {
-        Self {
-            name: "Billy".to_string(),
-            age: 15,
-            height: 170,
-            weight: 70,
-            lifestate: LifeState::Alive,
-        }
-    }
-}
-
-fn main() {
-    let character_1 = Character::default().height(180).weight(60).name("Bobby");
-
-    println!("{:?}", character_1);
-}
-```
-
-آخرین متد برای افزودن معمولا `.build()` نامیده می‌شود. این روش نوعی بررسی نهایی است. وقتی به کاربر متدی مانند `.height()` می‌دهید، می‌توانید مطمین شوید که او فقط یک `u32()` می‌تواند وارد کند، اما اگر 5000 را برای قد وارد کند چه؟ ممکن است در بازی‌ای که می‌سازید درست نباشد. ما از یک متد نهایی به نام `.build()` استفاده خواهیم کرد که یک `Result` را برمی‌گرداند. در داخل آن، بررسی می‌کنیم که ورودی کاربر درست است یا خیر، و اگر درست است، `Ok(Self)` را برمی‌گردانیم.
-
-ابتدا متد `.new()` را تغییر می‌دهیم. ما دیگر نمی‌خواهیم کاربرها برای خلق هر نوع شخصیتی آزاد باشند. بنابراین ما مقادیر را از `impl Default` به `.new()` منتقل می‌کنیم. و اکنون `.new()` هیچ ورودی نمی‌گیرد.
-
-```rust
-    fn new() -> Self {    // 🚧
-        Self {
-            name: "Billy".to_string(),
-            age: 15,
-            height: 170,
-            weight: 70,
-            lifestate: LifeState::Alive,
-        }
-    }
-```
-
-کاری که کردیم به این معناست که ما دیگر نیازی به `impl Default` نداریم، زیرا`.new()` همه مقادیر پیش‌فرض را دارد. بنابراین می‌توانیم `impl Default` را حذف کنیم.
-
-حالا کد ما به شکل زیر است:
-
-```rust
-#[derive(Debug)]
-struct Character {
-    name: String,
-    age: u8,
-    height: u32,
-    weight: u32,
-    lifestate: LifeState,
-}
-
-#[derive(Debug)]
-enum LifeState {
-    Alive,
-    Dead,
-    NeverAlive,
-    Uncertain,
-}
-
-impl Character {
-    fn new() -> Self {
-        Self {
-            name: "Billy".to_string(),
-            age: 15,
-            height: 170,
-            weight: 70,
-            lifestate: LifeState::Alive,
-        }
-    }
-
-    fn height(mut self, height: u32) -> Self {
-        self.height = height;
-        self
-    }
-
-    fn weight(mut self, weight: u32) -> Self {
-        self.weight = weight;
-        self
-    }
-
-    fn name(mut self, name: &str) -> Self {
-        self.name = name.to_string();
-        self
-    }
-}
-
-fn main() {
-    let character_1 = Character::new().height(180).weight(60).name("Bobby");
-
-    println!("{:?}", character_1);
-}
-```
-
-همان نتیجه قبلی چاپ می‌شود: `Character { name: "Bobby", age: 15, height: 180, weight: 60, lifestate: Alive }`.
-
-ما تقریبا آماده نوشتن متد `.build()` هستیم، اما یک مشکل وجود دارد: چگونه کاربر را مجبور به استفاده از آن کنیم؟ در حال حاضر یک کاربر می تواند `let x = Character::new().height(76767);` را بنویسد و یک `Character` بگیرد. راه‌های زیادی برای انجام این کار وجود دارد و شاید شما بتوانید راه‌های خود را تصور کنید. اما در حال حاضر ما مقدار `can_use: bool` را به `Character` اضافه می‌کنیم.
-
-```rust
-#[derive(Debug)]       // 🚧
-struct Character {
-    name: String,
-    age: u8,
-    height: u32,
-    weight: u32,
-    lifestate: LifeState,
-    can_use: bool, // Set whether the user can use the character
-}
-
-\\ Cut other code
-
-    fn new() -> Self {
-        Self {
-            name: "Billy".to_string(),
-            age: 15,
-            height: 170,
-            weight: 70,
-            lifestate: LifeState::Alive,
-            can_use: true, // .new() always gives a good character, so it's true
-        }
-    }
-```
-
-و برای متدهای دیگر مانند `.height()` ما `can_use` را روی `false` قرار می‌دهیم. فقط `.build()` دوباره آن را روی `true` تنظیم می‌کند، بنابراین اکنون کاربر باید با `.build()` بررسی نهایی را انجام دهد. ما مطمئن می‌شویم که `height` بالای 200 و وزن بالای 300 نباشد. همچنین در بازی ما یک کلمه ممنوعه به نام `smurf` وجود دارد که نمی‌خواهیم شخصیت‌ها از آن به هیچ شکلی در نام کاراکتر استفاده کنند.
-
-متد `.build()` ما به شکل زیر است:
-
-```rust
-fn build(mut self) -> Result<Character, String> {      // 🚧
-    if self.height < 200 && self.weight < 300 && !self.name.to_lowercase().contains("smurf") {
-        self.can_use = true;
-        Ok(self)
-    } else {
-        Err("Could not create character. Characters must have:
-1) Height below 200
-2) Weight below 300
-3) A name that is not Smurf (that is a bad word)"
-            .to_string())
-    }
-}
-```
-
-‫`!self.name.to_lowercase().contains("smurf")` اطمینان حاصل می‌کند که کاربر چیزی مانند "SMURF" یا "IamSmurf" یا هرچیز دیگری که smurf داشته باشد را به برای نام شخصیت انتخاب نمی‌کند. کل `String` را به حروف کوچک تبدیل می‌کند، و با `.contains()` به جای `==` بررسی می‌کند. و `!` جلوی عبارت به معنای `not`(نه) است.
-
-اگر همه چیز درست باشد، `can_use` را روی `true` تنظیم می‌کنیم و کاراکتر ساخته شده را در داخل `Ok` به کاربر می‌دهیم.
-
-اکنون که کد ما تمام شد، سه کاراکتر را ایجاد می‌کنیم که کار نمی‌کند و یک کاراکتر که کار می‌کند. کد نهایی به شکل زیر است:
-
-```rust
-#[derive(Debug)]
-struct Character {
-    name: String,
-    age: u8,
-    height: u32,
-    weight: u32,
-    lifestate: LifeState,
-    can_use: bool, // Here is the new value
-}
-
-#[derive(Debug)]
-enum LifeState {
-    Alive,
-    Dead,
-    NeverAlive,
-    Uncertain,
-}
-
-impl Character {
-    fn new() -> Self {
-        Self {
-            name: "Billy".to_string(),
-            age: 15,
-            height: 170,
-            weight: 70,
-            lifestate: LifeState::Alive,
-            can_use: true,  // .new() makes a fine character, so it is true
-        }
-    }
-
-    fn height(mut self, height: u32) -> Self {
-        self.height = height;
-        self.can_use = false; // Now the user can't use the character
-        self
-    }
-
-    fn weight(mut self, weight: u32) -> Self {
-        self.weight = weight;
-        self.can_use = false;
-        self
-    }
-
-    fn name(mut self, name: &str) -> Self {
-        self.name = name.to_string();
-        self.can_use = false;
-        self
-    }
-
-    fn build(mut self) -> Result<Character, String> {
-        if self.height < 200 && self.weight < 300 && !self.name.to_lowercase().contains("smurf") {
-            self.can_use = true;   // Everything is okay, so set to true
-            Ok(self)               // and return the character
-        } else {
-            Err("Could not create character. Characters must have:
-1) Height below 200
-2) Weight below 300
-3) A name that is not Smurf (that is a bad word)"
-                .to_string())
-        }
-    }
-}
-
-fn main() {
-    let character_with_smurf = Character::new().name("Lol I am Smurf!!").build(); // This one contains "smurf" - not okay
-    let character_too_tall = Character::new().height(400).build(); // Too tall - not okay
-    let character_too_heavy = Character::new().weight(500).build(); // Too heavy - not okay
-    let okay_character = Character::new()
-        .name("Billybrobby")
-        .height(180)
-        .weight(100)
-        .build();   // This character is okay. Name is fine, height and weight are fine
-
-    // Now they are not Character, they are Result<Character, String>. So let's put them in a Vec so we can see them:
-    let character_vec = vec![character_with_smurf, character_too_tall, character_too_heavy, okay_character];
-
-    for character in character_vec { // Now we will print the character if it's Ok, and print the error if it's Err
-        match character {
-            Ok(character_info) => println!("{:?}", character_info),
-            Err(err_info) => println!("{}", err_info),
-        }
-        println!(); // Then add one more line
-    }
-}
-```
-
-این چاپ خواهد شد:
+خروجی این خواهد بود:
 
 ```text
-Could not create character. Characters must have:
-1) Height below 200
-2) Weight below 300
-3) A name that is not Smurf (that is a bad word)
+running 1 test
+test two_is_two ... ok
 
-Could not create character. Characters must have:
-1) Height below 200
-2) Weight below 300
-3) A name that is not Smurf (that is a bad word)
-
-Could not create character. Characters must have:
-1) Height below 200
-2) Weight below 300
-3) A name that is not Smurf (that is a bad word)
-
-Character { name: "Billybrobby", age: 15, height: 180, weight: 100, lifestate: Alive, can_use: true }
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
+بیایید `assert_eq!(2, 2)` را به `assert_eq!(2, 3)` تغییر دهیم و ببینیم چه اتفاقی می‌افتد. هنگامی که یک تست با شکست مواجه می‌شود، اطلاعات بسیار بیشتری دریافت می‌کنید:
+
+```text
+running 1 test
+test two_is_two ... FAILED
+
+failures:
+
+---- two_is_two stdout ----
+thread 'two_is_two' panicked at 'assertion failed: `(left == right)`
+  left: `2`,
+ right: `3`', src/lib.rs:3:5
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    two_is_two
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out
+```
+
+‫`assert_eq!(left, right)` راه اصلی برای تست یک تابع در Rust است. اگر کار نکرد، یعنی مقادیر متفاوتی را مقایسه کرده: چپ 2 است، اما سمت راست 3 است.
+
+‫`RUST_BACKTRACE=1` به چه معناست؟ این تنظیمی است در کامپیوتر شما که باعث می‌شود کامپایلر اطلاعات بیشتری در مورد خطاها ارایه کند. خوشبختانه Playground نیز آن را دارد: روی `···` در کنار `STABLE` کلیک کنید و backtrace را روی `ENABLED` قرار دهید. اگر این کار را انجام دهید، **خیلی** اطلاعات بیشتری به شما می‌دهد:
+
+```text
+failures:
+
+---- two_is_two stdout ----
+thread 'two_is_two' panicked at 'assertion failed: `(left == right)`
+  left: `2`,
+ right: `3`', src/lib.rs:3:5
+stack backtrace:
+   0: rust_begin_unwind
+             at /rustc/cb75ad5db02783e8b0222fee363c5f63f7e2cf5b/library/std/src/panicking.rs:493:5
+   1: core::panicking::panic_fmt
+             at /rustc/cb75ad5db02783e8b0222fee363c5f63f7e2cf5b/library/core/src/panicking.rs:92:14
+   2: playground::two_is_two
+             at ./src/lib.rs:3:5
+   3: playground::two_is_two::{{closure}}
+             at ./src/lib.rs:2:1
+   4: core::ops::function::FnOnce::call_once
+             at /rustc/cb75ad5db02783e8b0222fee363c5f63f7e2cf5b/library/core/src/ops/function.rs:227:5
+   5: core::ops::function::FnOnce::call_once
+             at /rustc/cb75ad5db02783e8b0222fee363c5f63f7e2cf5b/library/core/src/ops/function.rs:227:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+
+failures:
+    two_is_two
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+```
+
+معمولا نیازی به استفاده از Backtrace ندارید مگر اینکه واقعا نتوانید پیدا کنید که مشکل از کجاست. اما خوشبختانه ما نیازی به درک همه آن نداریم. اگر به خواندن ادامه دهید، در نهایت خط 2 را می‌بینید که در آن کلمه `playground` نوشته شده است، این جایی است که در مورد کد شما صحبت می‌کند. همه چیزهای دیگر مربوط به کاری است که Rust در کتابخانه‌های دیگر برای اجرای برنامه شما انجام می‌دهد. اما این دو خط به شما نشان می‌دهد که به خط 2 و خط 3 playground نگاه کرده است، که یک اشاره برای بررسی وجود دارد. دوباره آن قسمت را ببینیم:
+
+```text
+   2: playground::two_is_two
+             at ./src/lib.rs:3:5
+   3: playground::two_is_two::{{closure}}
+             at ./src/lib.rs:2:1
+```
+
+حالا بیایید دوباره backtrace را خاموش کنیم و به تست‌های معمولی برگردیم. اکنون چند تابع دیگر را می‌نویسیم و از توابع تست برای آزمایش آن‌ها استفاده می‌کنیم:
+
+```rust
+fn return_two() -> i8 {
+    2
+}
+#[test]
+fn it_returns_two() {
+    assert_eq!(return_two(), 2);
+}
+
+fn return_six() -> i8 {
+    4 + return_two()
+}
+#[test]
+fn it_returns_six() {
+    assert_eq!(return_six(), 6)
+}
+```
+
+حالا هر دو تست را اجرا میکند:
+
+```text
+running 2 tests
+test it_returns_two ... ok
+test it_returns_six ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+```
+
+خیلی سخت نبود.
+
+معمولا می‌خواهید تست‌ها را در ماژول خودشان قرار دهید. برای انجام این کار، از همان کلمه کلیدی `mod` استفاده کنید و `#[cfg(test)]` را بالای آن اضافه کنید(مطمینم که فراموش نکرده‌اید: `cfg` مخفف «configure» به معنای پیکربندی است). همچنین در بالای هر تست هم `#[test]` را بنویسید، به این دلیل که اگر به جای playground کدتان را با کامپایلر نصب شده Rust روی کامپیوتر اجرا کنید، می‌توانید آزمایش‌های پیچیده‌تری انجام دهید. شما می‌توانید یک تست یا همه آنها را اجرا کنید یا چند تست را اجرا کنید. همچنین فراموش نکنید که `use super::*;` را هم بنویسید، زیرا ماژول تست باید از توابع بالای خود استفاده کند. حالا کد ما به این صورت خواهد بود:
+
+```rust
+fn return_two() -> i8 {
+    2
+}
+fn return_six() -> i8 {
+    4 + return_two()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn it_returns_six() {
+        assert_eq!(return_six(), 6)
+    }
+    #[test]
+    fn it_returns_two() {
+        assert_eq!(return_two(), 2);
+    }
+}
+```
 

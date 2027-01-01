@@ -1,150 +1,169 @@
-# Rc
+# impl Trait
 
-‫Rc مخفف «reference counter» به معنای «شمارنده ارجاع» است. می‌دانید که در Rust، هر متغیر فقط می‌تواند یک مالک داشته باشد. به همین دلیل است که این کد کار نمی‌کند:
+‫`Impl Trait` مشابه جنریک است. به یاد دارید که جنریک‌ها از یک تایپ T(یا هر نام دیگری) استفاده می‌کنند که پس از کامپایل شدن برنامه در مورد آن‌ها تصمیم گیری می‌شود. ابتدا به یک تایپ بنیادی نگاه کنیم:
 
 ```rust
-fn takes_a_string(input: String) {
-    println!("It is: {}", input)
-}
-
-fn also_takes_a_string(input: String) {
-    println!("It is: {}", input)
+fn gives_higher_i32(one: i32, two: i32) {
+    let higher = if one > two { one } else { two };
+    println!("{} is higher.", higher);
 }
 
 fn main() {
-    let user_name = String::from("User MacUserson");
-
-    takes_a_string(user_name);
-    also_takes_a_string(user_name); // ⚠️
+    gives_higher_i32(8, 10);
 }
 ```
 
-بعد از اینکه `takes_a_string` متغیر `user_name` را گرفت، دیگر نمی‌توانید از آن استفاده کنید. اما اگر `user_name.clone()` را به آن می‌دادید، دیگر مشکلی نبود. اما گاهی اوقات یک متغیر بخشی از یک struct است و شاید شما نتوانید ساختار را clone(شبیه‌سازی) کنید. یا شاید `String` واقعا طولانی است و شما نمی‌خواهید آن را clone کنید. اینها دلایلی برای وجود `Rc` است که به شما امکان می‌دهد برای یک متغیر بیش از یک مالک داشته باشید. `Rc` مانند یک کارمند اداری خوب است: ثبت می‌کند که چه کسی مالکیت دارد و چند نفر. سپس هنگامی که تعداد مالکان به 0 کاهش یابد، متغیر می‌تواند ناپدید شود.
+این کد چاپ می‌کند: `10 is higher.`.
 
-در اینجا نحوه استفاده از `Rc` آمده است. ابتدا دو struct را تصور کنید: یکی به نام `City` و دیگری به نام `CityData` که `City` اطلاعاتی برای یک شهر دارد و `CityData` همه شهرها را در دو `Vec` کنار هم قرار می‌دهد.
+اما این فقط `i32` را قبول می‌کند، حالا بیایید آن را عمومی(جنریک) کنیم. بیایید جزییات را بشماریم: ۱) می‌خواهیم یک مقایسه عددی انجام دهیم(آیا متغیر `one` از `two` بزرگ‌تر است؟) و ۲) همچنین می‌خواهیم با `{}` چاپ کنیم. بنابراین تایپ T ما باید تایپی باشد که دو ویژگی `PartialOrd` برای مقایسه‌پذیری و `Display` برای چاپ را از قبل داشته باشد..
 
 ```rust
-#[derive(Debug)]
-struct City {
-    name: String,
-    population: u32,
-    city_history: String,
-}
+use std::fmt::Display;
 
-#[derive(Debug)]
-struct CityData {
-    names: Vec<String>,
-    histories: Vec<String>,
+fn gives_higher_i32<T: PartialOrd + Display>(one: T, two: T) {
+    let higher = if one > two { one } else { two };
+    println!("{} is higher.", higher);
 }
 
 fn main() {
-    let calgary = City {
-        name: "Calgary".to_string(),
-        population: 1_200_000,
-           // Pretend that this string is very very long
-        city_history: "Calgary began as a fort called Fort Calgary that...".to_string(),
-    };
-
-    let canada_cities = CityData {
-        names: vec![calgary.name], // This is using calgary.name, which is short
-        histories: vec![calgary.city_history], // But this String is very long
-    };
-
-    println!("Calgary's history is: {}", calgary.city_history);  // ⚠️
+    gives_higher_i32(8, 10);
 }
 ```
 
-البته که کار نمی‌کند زیرا `canada_cities` اکنون مالک داده‌ی `city_history` است و `calgary` دیگر مالک این داده‌ها نیست. می‌گوید:
+حالا بیایید به `impl Trait` نگاه کنیم که مشابه همین است. فقط به جای مشخص کردن تایپ `T` برای تابع، می‌توانیم `impl Trait` دلخواه را داخل پرانتز‌های تابع مشخص کنیم. حالا تابع ما فقط تایپی را قبول می‌کند که آن ویژگی‌ها را پیاده‌سازی کرده باشد. مانند این مثال:
+
+```rust
+fn prints_it(input: impl Into<String> + std::fmt::Display) { //‫ هر چیزی که بتواند به یک String تبدیل شود و ویژگی Dispay را داشته باشد را قبول می‌کند
+    println!("You can print many things, including {}", input);
+}
+
+fn main() {
+    let name = "Tuon";
+    let string_name = String::from("Tuon");
+    prints_it(name);
+    prints_it(string_name);
+}
+```
+
+بخش جالب‌تر این است که می‌توانیم `impl Trait` را برگردانیم، و این به ما امکان می‌دهد closureها را هم برگردانیم زیرا اعلان‌های تابع آنها trait هستند. می‌توانید این را در اعلان متدهایی که آنها را دارند مشاهده کنید. برای مثال، این امضای `.map()` است:
+
+```rust
+fn map<B, F>(self, f: F) -> Map<Self, F>     // 🚧
+    where
+        Self: Sized,
+        F: FnMut(Self::Item) -> B,
+    {
+        Map::new(self, f)
+    }
+```
+
+‫`fn map<B, F>(self, f: F)` به این معنی است که دو تایپ عمومی خواهیم داشت. `F` تابعی است که یک آیتم را از کانتینر اجرای `.map()` می‌گیرد و `B` نوع برگشتی آن تابع است. سپس بعد از `where`، محدودیت‌های ویژگی‌ها(`Trait Bound`) را می‌بینیم. (Trait Bound به معنای «باید این ویژگی را داشته باشد».) یکی `Sized` است و دیگری اعلان یک closure است که باید یک `FnMut` باشد، که `Self::Item` را به عنوان ورودی closure بگیرد، که همان تکرارکننده‌ای است که به آن می‌دهید. سپس `B` را برمی گرداند.
+
+بنابراین ما می‌توانیم همین کار را برای بازگشت یک closure انجام دهیم. برای برگرداندن یک closure، از `impl` و سپس اعلان closure استفاده کنید. هنگامی که آن را برگردانید، می توانید از آن درست مانند یک تابع استفاده کنید. در اینجا یک مثال کوچک از یک تابع است که بسته به متنی که در آن قرار داده‌اید به شما یک closure می‌دهد. اگر «double» یا «triple» را در آن قرار دهید، آن را در 2 یا 3 ضرب می‌کند و در غیر این صورت همان عدد را به شما می‌دهد. از آنجا که این یک closure است، ما می‌توانیم هر کاری که بخواهیم انجام دهیم، بنابراین پیامی را نیز چاپ می‌کنیم.
+
+```rust
+fn returns_a_closure(input: &str) -> impl FnMut(i32) -> i32 {
+    match input {
+        "double" => |mut number| {
+            number *= 2;
+            println!("Doubling number. Now it is {}", number);
+            number
+        },
+        "triple" => |mut number| {
+            number *= 40;
+            println!("Tripling number. Now it is {}", number);
+            number
+        },
+        _ => |number| {
+            println!("Sorry, it's the same: {}.", number);
+            number
+        },
+    }
+}
+
+fn main() {
+    let my_number = 10;
+
+    // Make three closures
+    let mut doubles = returns_a_closure("double");
+    let mut triples = returns_a_closure("triple");
+    let mut quadruples = returns_a_closure("quadruple");
+
+    doubles(my_number);
+    triples(my_number);
+    quadruples(my_number);
+}
+```
+
+حالا برویم سراغ یک مثال کمی طولانی‌تر. بیایید یک بازی را تصور کنیم که در آن شخصیت شما با هیولاهایی روبرو می‌شود که در شب قوی‌تر هستند. ما می‌توانیم یک فهرست به نام `TimeOfDay` برای پیگیری زمان ایجاد کنیم. شخصیت شما Simon نام دارد و دارای یک مقدار عددی به نام `character_fear` است که یک `f64` است و میزان ترس او را نشان خواهد داد. میزان ترس در شب بالا می‌رود و در روز پایین می‌آید. ما یک تابع `change_fear` خواهیم ساخت که ترس او را تغییر می‌دهد، اما کارهای دیگری مانند نوشتن پیام را نیز انجام می‌دهد. کد ما در نهایت می‌تواند شبیه این باشد:
+
+
+```rust
+enum TimeOfDay { // just a simple enum
+    Dawn,
+    Day,
+    Sunset,
+    Night,
+}
+
+fn change_fear(input: TimeOfDay) -> impl FnMut(f64) -> f64 { // The function takes a TimeOfDay. It returns a closure.
+                                                             // We use impl FnMut(64) -> f64 to say that it needs to
+                                                             // change the value, and also gives the same type back.
+    use TimeOfDay::*; // So we only have to write Dawn, Day, Sunset, Night
+                      // Instead of TimeOfDay::Dawn, TimeOfDay::Day, etc.
+    match input {
+        Dawn => |x| { // This is the variable character_fear that we give it later
+            println!("The morning sun has vanquished the horrible night. You no longer feel afraid.");
+            println!("Your fear is now {}", x * 0.5);
+            x * 0.5
+        },
+        Day => |x| {
+            println!("What a nice day. Maybe put your feet up and rest a bit.");
+            println!("Your fear is now {}", x * 0.2);
+            x * 0.2
+        },
+        Sunset => |x| {
+            println!("The sun is almost down! This is no good.");
+            println!("Your fear is now {}", x * 1.4);
+            x * 1.4
+        },
+        Night => |x| {
+            println!("What a horrible night to have a curse.");
+            println!("Your fear is now {}", x * 5.0);
+            x * 5.0
+        },
+    }
+}
+
+fn main() {
+    use TimeOfDay::*;
+    let mut character_fear = 10.0; // Start Simon with 10
+
+    let mut daytime = change_fear(Day); // Make four closures here to call every time we want to change Simon's fear.
+    let mut sunset = change_fear(Sunset);
+    let mut night = change_fear(Night);
+    let mut morning = change_fear(Dawn);
+
+    character_fear = daytime(character_fear); // Call the closures on Simon's fear. They give a message and change the fear number.
+                                              // In real life we would have a Character struct and use it as a method instead,
+                                              // like this: character_fear.daytime()
+    character_fear = sunset(character_fear);
+    character_fear = night(character_fear);
+    character_fear = morning(character_fear);
+}
+```
+
+این را چاپ می‌کند:
 
 ```text
-error[E0382]: borrow of moved value: `calgary.city_history`
-  --> src\main.rs:27:42
-   |
-24 |         histories: vec![calgary.city_history], // But this String is very long
-   |                         -------------------- value moved here
-...
-27 |     println!("Calgary's history is: {}", calgary.city_history);  // ⚠️
-   |                                          ^^^^^^^^^^^^^^^^^^^^ value borrowed here after move
-   |
-   = note: move occurs because `calgary.city_history` has type `std::string::String`, which does not implement the `Copy` trait
+What a nice day. Maybe put your feet up and rest a bit.
+Your fear is now 2
+The sun is almost down! This is no good.
+Your fear is now 2.8
+What a horrible night to have a curse.
+Your fear is now 14
+The morning sun has vanquished the horrible night. You no longer feel afraid.
+Your fear is now 7
 ```
-
-ما می‌توانیم نام را شبیه‌سازی کنیم: `names: vec![calgary.name.clone()]` اما نمی‌خواهیم همین کار را با `city_history` هم انجام دهیم، زیرا که بسیار طولانی است. پس چه کار کنیم؟ ما می‌توانیم از یک `Rc` استفاده کنیم.
-
-اعلان `use` را اضافه کنید:
-
-```rust
-use std::rc::Rc;
-
-fn main() {}
-```
-
-سپس `Rc` را در اطراف `String` قرار دهید.
-
-```rust
-use std::rc::Rc;
-
-#[derive(Debug)]
-struct City {
-    name: String,
-    population: u32,
-    city_history: Rc<String>,
-}
-
-#[derive(Debug)]
-struct CityData {
-    names: Vec<String>,
-    histories: Vec<Rc<String>>,
-}
-
-fn main() {}
-```
-
-برای افزودن یک reference جدید، باید `Rc` را `clone` کنید. اما صبر کنید، آیا نمی‌خواستیم از استفاده از `.clone()` اجتناب کنیم؟ دقیقا نه: ما نمی‌خواستیم کل `String` را clone کنیم. اما یک clone از `Rc` فقط pointer(نشانگر) را شبیه‌سازی می‌کند، اساسا بدون هزینه است. مثل این است که به جای ساختن یک جعبه کاملا جدید، یک برچسب نام روی جعبه کتاب قرار دهید تا نشان دهید که دو نفر صاحب آن هستند.
-
-می‌توانید یک `Rc` به نام `item` را با `item.clone()` یا با `Rc::clone(&item)` شبیه‌سازی کنید. بنابراین `calgary.city_history ` دو مالک دارد. می‌توانیم تعداد مالکان را با `Rc::strong_count(&item)` بررسی کنیم. حالا بیایید یک مالک جدید اضافه کنیم:
-
-```rust
-use std::rc::Rc;
-
-#[derive(Debug)]
-struct City {
-    name: String,
-    population: u32,
-    city_history: Rc<String>, // String inside an Rc
-}
-
-#[derive(Debug)]
-struct CityData {
-    names: Vec<String>,
-    histories: Vec<Rc<String>>, // A Vec of Strings inside Rcs
-}
-
-fn main() {
-    let calgary = City {
-        name: "Calgary".to_string(),
-        population: 1_200_000,
-           // Pretend that this string is very very long
-        city_history: Rc::new("Calgary began as a fort called Fort Calgary that...".to_string()), // Rc::new() to make the Rc
-    };
-
-    let canada_cities = CityData {
-        names: vec![calgary.name],
-        histories: vec![calgary.city_history.clone()], // .clone() to increase the count
-    };
-
-    println!("Calgary's history is: {}", calgary.city_history);
-    println!("{}", Rc::strong_count(&calgary.city_history));
-    let new_owner = calgary.city_history.clone();
-}
-```
-
-این `2` را چاپ می کند. و `new_owner` اکنون یک `Rc<String>` است. اگر دوباره از `println!("{}", Rc::strong_count(&calgary.city_history));` استفاده کنیم، `3` چاپ می‌شود.
-
-می‌دانم شما هم دقت کرده‌اید که نوشتیم `Rc::strong_count`، اما این یعنی چه؟ آیا داریم تعداد pointerهای قوی را می‌شماریم؟ جواب: بله! پس اگر pointer(اشاره‌گر) قوی وجود دارد، آیا pointer ضعیف هم وجود دارد؟ باز هم بله، وجود دارد.
-
-اینجا قوی و ضعیف معانی استعاری هستند و در مورد مفید بودن یا کارکرد بهتر و بدتر آن‌ها نیست، پس البته که pointerهای ضعیف مفید هستند. اما چرا؟ چرا اصلا وجود دارند و چرا بسیار مفید هستند؟ 
-
-این را تصور کنید: دو `Rc` به یکدیگر اشاره کنند، یعنی هرکدام در لیست مالکان دیگری باشند، واضح است که در این وضعیت هیچ‌کدام نمی‌توانند بمیرند. به این «reference cycle» یا «چرخه ارجاع» می‌گویند. اگر آیتم 1 دارای Rc به آیتم 2 و همین‌طور آیتم 2 هم دارای Rc به آیتم 1 باشد، پس تعداد مالکان نمی‌تواند به 0 برسد. برای حل این مشکل از referenceهای ضعیف استفاده می‌کنید. پس وقتی `Rc` ارجاع‌ها را می‌شمرد، اگر مالک قوی باقی نمانده بود و فقط مالک‌های ضعیف باقی‌مانده باشند، می‌تواند بمیرد(مانند وقتی که تعداد مالک‌ها به 0 می‌رسید). شما می‌توانید از `Rc::downgrade(&item)` به جای `Rc::clone(&item)` برای ایجاد referenceهای ضعیف و همچنین، از `Rc::weak_count(&item)` برای مشاهده تعداد آن‌ها استفاده می‌کنید.
 
 

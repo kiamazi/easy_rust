@@ -1,135 +1,120 @@
-# Struct
-**این فصل را در یوتیوب ببینید: [بخش 1](https://youtu.be/W23uQghBOFk) و [قسمت 2](https://youtu.be/GSVhrjLCuNA)**
+# پیاده‌سازی structها و enumها (impl)
 
-با Structها می‌توانید تایپ‌های خودتان را ایجاد کنید. شما همیشه از Structها در Rust استفاده خواهید کرد زیرا بسیار راحت هستند. ساختارها با کلمه کلیدی `struct` ایجاد می‌شوند. نام ساختار باید به صورت UpperCamelCase باشد(حروف بزرگ برای هر کلمه، بدون فاصله). اگر یک ساختار را تماما با حروف کوچک بنویسید، کامپایلر به شما آن را گوشزد خواهد کرد.
+از اینجا می‌توانید شروع به دادن قدرت واقعی به structها و enumهای خود کنید. برای فراخوانی توابع در `struct` یا `enum`، از یک بلوک `impl` استفاده کنید. به این توابع **متد**(`method`) می‌گویند. دو نوع متد در بلوک `impl` وجود دارد.
 
-سه نوع ساختار وجود دارد. 
+-  متدها: `self` (یا `&self` یا `&mut self`) را می‌گیرند. متدهای معمولی از یک `.` (نقطه) استفاده می‌کنند. `.clone()` مثالی از یک متد معمولی است.
+- توابع وابسته(که در برخی از زبان ها به عنوان متدهای `static` شناخته می‌شوند): `self` را نمی‌گیرند. اینجا منظور از وابسته «مرتبط با ...» است. آنها متفاوت نوشته و فراخوانی می‌شوند، با استفاده از `::`. برای مثال `String::from()` یک تابع وابسته است، و همچنین `Vec::new()`. 
+توابع وابسته اغلب برای ایجاد متغیرهای جدید استفاده می‌شوند.
 
-## unit struct
-‫«unit struct» یا «ساختار تک». تک در این‌جا به معنی فقط یک قسمت دارد، نام ساختار. برای ساختار تک، فقط نام و نقطه ویرگول را بنویسید.
+در مثال بعدی ما قصد داریم پیاده‌سازی از حیوانات را بسازیم و آنها را چاپ کنیم.
 
-```rust
-struct FileDirectory;
-fn main() {}
-```
-
-## tuple struct
-‫«tuple struct» یا «ساختار تاپل» یا «ساختار بی‌نام». «بی‌نام» است زیرا فقط باید تایپ‌ها را بنویسید نه نام فیلدها. tuple structها زمانی خوب هستند که به یک ساختار ساده نیاز دارید و نیازی به نام برای هر فیلد ندارید.
+برای یک `struct` یا `enum` جدید، اگر می‌خواهید از `{:?}` برای چاپ استفاده کنید، باید ویژگی **Debug** را به آن بدهید. اگر `#[derive(Debug)]` را بالای `struct` یا `enum` بنویسید، می‌توانید آن را با `{:?}` چاپ کنید. این پیام‌های دارای `#[]` **خاصیت** نامیده می‌شوند. گاهی اوقات می‌توانید از آنها استفاده کنید تا به کامپایلر بگویید که به ساختار شما توانایی‌هایی مانند `Debug` بدهد. خاصیت‌های زیادی وجود دارد که بعدا با آنها آشنا خواهیم شد. اما `derive` احتمالا رایج‌ترین است و شما آن را در بالای structها و enumها زیاد خواهید دید.
 
 ```rust
-struct Colour(u8, u8, u8);
+#[derive(Debug)]
+struct Animal {
+    age: u8,
+    animal_type: AnimalType,
+}
+
+#[derive(Debug)]
+enum AnimalType {
+    Cat,
+    Dog,
+}
+
+impl Animal {
+    fn new() -> Self {
+        // Self means Animal.
+        // You can also write Animal instead of Self
+
+        Self {
+            // When we write Animal::new(), we always get a cat that is 10 years old
+            age: 10,
+            animal_type: AnimalType::Cat,
+        }
+    }
+
+    fn change_to_dog(&mut self) { // because we are inside Animal, &mut self means &mut Animal
+                                  // use .change_to_dog() to change the cat to a dog
+                                  // with &mut self we can change it
+        println!("Changing animal to dog!");
+        self.animal_type = AnimalType::Dog;
+    }
+
+    fn change_to_cat(&mut self) {
+        // use .change_to_cat() to change the dog to a cat
+        // with &mut self we can change it
+        println!("Changing animal to cat!");
+        self.animal_type = AnimalType::Cat;
+    }
+
+    fn check_type(&self) {
+        // we want to read self
+        match self.animal_type {
+            AnimalType::Dog => println!("The animal is a dog"),
+            AnimalType::Cat => println!("The animal is a cat"),
+        }
+    }
+}
+
+
 
 fn main() {
-    let my_colour = Colour(50, 0, 50); // Make a colour out of RGB (red, green, blue)
-    println!("The second part of the colour is: {}", my_colour.1);
+    let mut new_animal = Animal::new(); // Associated function to create a new animal
+                                        // It is a cat, 10 years old
+    new_animal.check_type();
+    new_animal.change_to_dog();
+    new_animal.check_type();
+    new_animal.change_to_cat();
+    new_animal.check_type();
 }
 ```
 
-این چاپ می‌شود؛ `The second part of the colour is: 0`.
+این را چاپ می‌کند:
 
-## named struct
-«ساختار با نام». این احتمالا رایج‌ترین نوع ساختار است. در این struct شما نام و تایپ فیلدها را در داخل یک بلوک کد `{}` تعریف می‌کنید. توجه داشته باشید که بعد از یک ساختار با نام نقطه‌ویرگول نمی‌گذاریم، زیرا یک بلوک کد کامل است.
-
-```rust
-struct Colour(u8, u8, u8); // Declare the same Colour tuple struct
-
-struct SizeAndColour {
-    size: u32,
-    colour: Colour, // And we put it in our new named struct
-}
-
-fn main() {
-    let my_colour = Colour(50, 0, 50);
-
-    let size_and_colour = SizeAndColour {
-        size: 150,
-        colour: my_colour
-    };
-}
+```text
+The animal is a cat
+Changing animal to dog!
+The animal is a dog
+Changing animal to cat!
+The animal is a cat
 ```
 
-فیلدها را با کاما در یک ساختار با نام جدا می‌کنیم. برای آخرین فیلد می‌توانید کاما اضافه کنید یا نه، این به شما بستگی دارد. `SizeAndColour` بعد از `colour` یک کاما داشت:
+
+به یاد داشته باشید که Self(تایپ Self) و self(متغیر self) اختصار هستند.(اختصار = راه کوتاه برای نوشتن)
+
+بنابراین در کد ما، `Self = Animal`. همچنین `fn change_to_dog(&mut self)` به معنای `fn change_to_dog(&mut Animal)` است.
+
+در اینجا یک مثال کوچک دیگر داریم. این بار از `impl` برای `enum` استفاده خواهیم کرد:
 
 ```rust
-struct Colour(u8, u8, u8);
-
-struct SizeAndColour {
-    size: u32,
-    colour: Colour, // <---
+enum Mood {
+    Good,
+    Bad,
+    Sleepy,
 }
 
-fn main() {}
-```
-
-اما شما به آن نیاز ندارید هرچند گذاشتن کاما می تواند ایده خوبی باشد، زیرا گاهی اوقات ترتیب فیلدها را تغییر می‌دهید:
-
-```rust
-struct Colour(u8, u8, u8); // Declare the same Colour tuple struct
-
-struct SizeAndColour {
-    size: u32,
-    colour: Colour // No comma here
-}
-
-fn main() {}
-```
-
-سپس تصمیم می‌گیریم ترتیب را تغییر دهیم...
-
-```rust
-struct SizeAndColour {
-    colour: Colour // ⚠️ Whoops! Now this doesn't have a comma.
-    size: u32,
-}
-
-fn main() {}
-```
-
-اما به هیچ وجه خیلی مهم نیست، بنابراین می‌توانید انتخاب کنید که از کاما استفاده کنید یا نه.
-
-
-بیایید یک ساختار `Country` برای مثال ایجاد کنیم. ساختار `Country` دارای فیلدهای `population`، `capital` و `leader_name` است.
-
-```rust
-struct Country {
-    population: u32,
-    capital: String,
-    leader_name: String
-}
-
-fn main() {
-    let population = 500_000;
-    let capital = String::from("Elista");
-    let leader_name = String::from("Batu Khasikov");
-
-    let kalmykia = Country {
-        population: population,
-        capital: capital,
-        leader_name: leader_name,
-    };
-}
-```
-
-دقت کردید که دوبار یک چیز را نوشتیم؟ `population: population`, `capital: capital` و `leader_name: leader_name`. در واقع، شما نیازی به انجام این کار ندارید. اگر نام فیلد و نام متغیر یکسان است، لازم نیست آن را دو بار بنویسید.
-
-```rust
-struct Country {
-    population: u32,
-    capital: String,
-    leader_name: String
+impl Mood {
+    fn check(&self) {
+        match self {
+            Mood::Good => println!("Feeling good!"),
+            Mood::Bad => println!("Eh, not feeling so good"),
+            Mood::Sleepy => println!("Need sleep NOW"),
+        }
+    }
 }
 
 fn main() {
-    let population = 500_000;
-    let capital = String::from("Elista");
-    let leader_name = String::from("Batu Khasikov");
-
-    let kalmykia = Country {
-        population,
-        capital,
-        leader_name,
-    };
+    let my_mood = Mood::Sleepy;
+    my_mood.check();
 }
+```
+
+این عبارت چاپ خواهد شد:
+
+```
+Need sleep NOW
 ```
 
 

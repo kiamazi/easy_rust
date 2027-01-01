@@ -1,169 +1,103 @@
-# impl Trait
+# خواندن مستندات Rust
 
-‫`Impl Trait` مشابه جنریک است. به یاد دارید که جنریک‌ها از یک تایپ T(یا هر نام دیگری) استفاده می‌کنند که پس از کامپایل شدن برنامه در مورد آن‌ها تصمیم گیری می‌شود. ابتدا به یک تایپ بنیادی نگاه کنیم:
+مهم است که بدانید چگونه اسناد را در Rust بخوانید تا بتوانید بفهمید دیگران چه نوشته‌اند. در اینجا تعدادی از مواردی که باید در خواندن مستندات Rust مورد توجه قرار دهید را ذکر می‌کنیم:
+
+## assert_eq!
+
+دیدید که از `assert_eq!` برای انجام تست استفاده می‌شود. شما دو مورد را داخل تابع قرار می‌دهید و اگر برابر نباشند برنامه دچار وحشت می‌شود. در اینجا یک مثال ساده داریم که در آن تست ما برای درست بودن، به یک عدد زوج نیاز دارد:
 
 ```rust
-fn gives_higher_i32(one: i32, two: i32) {
-    let higher = if one > two { one } else { two };
-    println!("{} is higher.", higher);
+fn main() {
+    prints_number(56);
 }
 
-fn main() {
-    gives_higher_i32(8, 10);
+fn prints_number(input: i32) {
+    assert_eq!(input % 2, 0); // number must be equal.
+                              // If number % 2 is not 0, it panics
+    println!("The number is not odd. It is {}", input);
 }
 ```
 
-این کد چاپ می‌کند: `10 is higher.`.
-
-اما این فقط `i32` را قبول می‌کند، حالا بیایید آن را عمومی(جنریک) کنیم. بیایید جزییات را بشماریم: ۱) می‌خواهیم یک مقایسه عددی انجام دهیم(آیا متغیر `one` از `two` بزرگ‌تر است؟) و ۲) همچنین می‌خواهیم با `{}` چاپ کنیم. بنابراین تایپ T ما باید تایپی باشد که دو ویژگی `PartialOrd` برای مقایسه‌پذیری و `Display` برای چاپ را از قبل داشته باشد..
+شاید تصمیم به استفاده از `assert_eq!` در کد خود نداشته باشید، اما در مستندات Rust، همه‌جا حضور دارد. و دلیل آن این است که در یک سند شما به فضای زیادی برای `println!` همه چیز نیاز دارید. همچنین، برای چیزهایی که می‌خواهید چاپ کنید، به `Display` یا `Debug` هم نیاز دارید. به همین دلیل است که اسناد در همه جا دارای `adsert_eq!` هستند. بیایید یک مثال از اینجا [https://doc.rust-lang.org/std/vec/struct.Vec.html](https://doc.rust-lang.org/std/vec/struct.Vec.html) را ببینیم که نحوه استفاده از Vec را نشان می‌دهد:
 
 ```rust
-use std::fmt::Display;
-
-fn gives_higher_i32<T: PartialOrd + Display>(one: T, two: T) {
-    let higher = if one > two { one } else { two };
-    println!("{} is higher.", higher);
-}
-
 fn main() {
-    gives_higher_i32(8, 10);
-}
-```
+    let mut vec = Vec::new();
+    vec.push(1);
+    vec.push(2);
 
-حالا بیایید به `impl Trait` نگاه کنیم که مشابه همین است. فقط به جای مشخص کردن تایپ `T` برای تابع، می‌توانیم `impl Trait` دلخواه را داخل پرانتز‌های تابع مشخص کنیم. حالا تابع ما فقط تایپی را قبول می‌کند که آن ویژگی‌ها را پیاده‌سازی کرده باشد. مانند این مثال:
+    assert_eq!(vec.len(), 2);
+    assert_eq!(vec[0], 1);
 
-```rust
-fn prints_it(input: impl Into<String> + std::fmt::Display) { //‫ هر چیزی که بتواند به یک String تبدیل شود و ویژگی Dispay را داشته باشد را قبول می‌کند
-    println!("You can print many things, including {}", input);
-}
+    assert_eq!(vec.pop(), Some(2));
+    assert_eq!(vec.len(), 1);
 
-fn main() {
-    let name = "Tuon";
-    let string_name = String::from("Tuon");
-    prints_it(name);
-    prints_it(string_name);
-}
-```
+    vec[0] = 7;
+    assert_eq!(vec[0], 7);
 
-بخش جالب‌تر این است که می‌توانیم `impl Trait` را برگردانیم، و این به ما امکان می‌دهد closureها را هم برگردانیم زیرا اعلان‌های تابع آنها trait هستند. می‌توانید این را در اعلان متدهایی که آنها را دارند مشاهده کنید. برای مثال، این امضای `.map()` است:
+    vec.extend([1, 2, 3].iter().copied());
 
-```rust
-fn map<B, F>(self, f: F) -> Map<Self, F>     // 🚧
-    where
-        Self: Sized,
-        F: FnMut(Self::Item) -> B,
-    {
-        Map::new(self, f)
+    for x in &vec {
+        println!("{}", x);
     }
+    assert_eq!(vec, [7, 1, 2, 3]);
+}
 ```
 
-‫`fn map<B, F>(self, f: F)` به این معنی است که دو تایپ عمومی خواهیم داشت. `F` تابعی است که یک آیتم را از کانتینر اجرای `.map()` می‌گیرد و `B` نوع برگشتی آن تابع است. سپس بعد از `where`، محدودیت‌های ویژگی‌ها(`Trait Bound`) را می‌بینیم. (Trait Bound به معنای «باید این ویژگی را داشته باشد».) یکی `Sized` است و دیگری اعلان یک closure است که باید یک `FnMut` باشد، که `Self::Item` را به عنوان ورودی closure بگیرد، که همان تکرارکننده‌ای است که به آن می‌دهید. سپس `B` را برمی گرداند.
-
-بنابراین ما می‌توانیم همین کار را برای بازگشت یک closure انجام دهیم. برای برگرداندن یک closure، از `impl` و سپس اعلان closure استفاده کنید. هنگامی که آن را برگردانید، می توانید از آن درست مانند یک تابع استفاده کنید. در اینجا یک مثال کوچک از یک تابع است که بسته به متنی که در آن قرار داده‌اید به شما یک closure می‌دهد. اگر «double» یا «triple» را در آن قرار دهید، آن را در 2 یا 3 ضرب می‌کند و در غیر این صورت همان عدد را به شما می‌دهد. از آنجا که این یک closure است، ما می‌توانیم هر کاری که بخواهیم انجام دهیم، بنابراین پیامی را نیز چاپ می‌کنیم.
+در این مثال‌ها، می‌توانید `assert_eq!(a, b)` را به عنوان «a برابر b است» در نظر بگیرید. اکنون به همان مثال با comment(کامنت/توضیحات) سمت راست خطوط کد نگاه کنید. کامنت‌ها نشان می‌دهند که کد در واقع چه معنایی دارد.
 
 ```rust
-fn returns_a_closure(input: &str) -> impl FnMut(i32) -> i32 {
-    match input {
-        "double" => |mut number| {
-            number *= 2;
-            println!("Doubling number. Now it is {}", number);
-            number
-        },
-        "triple" => |mut number| {
-            number *= 40;
-            println!("Tripling number. Now it is {}", number);
-            number
-        },
-        _ => |number| {
-            println!("Sorry, it's the same: {}.", number);
-            number
-        },
-    }
-}
-
 fn main() {
-    let my_number = 10;
+    let mut vec = Vec::new();
+    vec.push(1);
+    vec.push(2);
 
-    // Make three closures
-    let mut doubles = returns_a_closure("double");
-    let mut triples = returns_a_closure("triple");
-    let mut quadruples = returns_a_closure("quadruple");
+    assert_eq!(vec.len(), 2); // "The vec length is 2"
+    assert_eq!(vec[0], 1); // "vec[0] is 1"
 
-    doubles(my_number);
-    triples(my_number);
-    quadruples(my_number);
+    assert_eq!(vec.pop(), Some(2)); // "When you use .pop(), you get Some()"
+    assert_eq!(vec.len(), 1); // "The vec length is now 1"
+
+    vec[0] = 7;
+    assert_eq!(vec[0], 7); // "Vec[0] is 7"
+
+    vec.extend([1, 2, 3].iter().copied());
+
+    for x in &vec {
+        println!("{}", x);
+    }
+    assert_eq!(vec, [7, 1, 2, 3]); // "The vec now has [7, 1, 2, 3]"
 }
 ```
 
-حالا برویم سراغ یک مثال کمی طولانی‌تر. بیایید یک بازی را تصور کنیم که در آن شخصیت شما با هیولاهایی روبرو می‌شود که در شب قوی‌تر هستند. ما می‌توانیم یک فهرست به نام `TimeOfDay` برای پیگیری زمان ایجاد کنیم. شخصیت شما Simon نام دارد و دارای یک مقدار عددی به نام `character_fear` است که یک `f64` است و میزان ترس او را نشان خواهد داد. میزان ترس در شب بالا می‌رود و در روز پایین می‌آید. ما یک تابع `change_fear` خواهیم ساخت که ترس او را تغییر می‌دهد، اما کارهای دیگری مانند نوشتن پیام را نیز انجام می‌دهد. کد ما در نهایت می‌تواند شبیه این باشد:
+## جستجوکردن
 
+نوار بالای صفحه‌ی اسناد Rust نوار جستجو است. در حین تایپ نتایج را به شما نشان می‌دهد. وقتی در صفحه‌ای پایین می‌روید، دیگر نمی‌توانید نوار جستجو را ببینید، اما اگر کلید **s** را روی صفحه‌کلید فشار دهید، می‌توانید به نوار جستجو دسترسی داشته باشید. پس به یاد داشته باشید، فشار دادن **s** در هر نقطه به شما امکان می‌دهد بلافاصله جستجو کنید.
+
+## Source
+
+معمولا کدی که برای یک متد، struct و غیره در صفحه می‌بینید کامل نخواهد بود. به این دلیل که معمولا برای دانستن نحوه کارکرد آن نیازی به دیدن منبع کامل ندارید و کد کامل ممکن است گیج کننده باشد. اما اگر می‌خواهید بیشتر بدانید، می توانید روی **Source** کلیک کنید و همه چیز را ببینید. برای مثال، در صفحه `String` می‌توانید این اعلان را برای `.with_capacity()` ببینید:
 
 ```rust
-enum TimeOfDay { // just a simple enum
-    Dawn,
-    Day,
-    Sunset,
-    Night,
-}
+// 🚧
+pub fn with_capacity(capacity: usize) -> String
+```
 
-fn change_fear(input: TimeOfDay) -> impl FnMut(f64) -> f64 { // The function takes a TimeOfDay. It returns a closure.
-                                                             // We use impl FnMut(64) -> f64 to say that it needs to
-                                                             // change the value, and also gives the same type back.
-    use TimeOfDay::*; // So we only have to write Dawn, Day, Sunset, Night
-                      // Instead of TimeOfDay::Dawn, TimeOfDay::Day, etc.
-    match input {
-        Dawn => |x| { // This is the variable character_fear that we give it later
-            println!("The morning sun has vanquished the horrible night. You no longer feel afraid.");
-            println!("Your fear is now {}", x * 0.5);
-            x * 0.5
-        },
-        Day => |x| {
-            println!("What a nice day. Maybe put your feet up and rest a bit.");
-            println!("Your fear is now {}", x * 0.2);
-            x * 0.2
-        },
-        Sunset => |x| {
-            println!("The sun is almost down! This is no good.");
-            println!("Your fear is now {}", x * 1.4);
-            x * 1.4
-        },
-        Night => |x| {
-            println!("What a horrible night to have a curse.");
-            println!("Your fear is now {}", x * 5.0);
-            x * 5.0
-        },
-    }
-}
+بسیار خوب، بنابراین شما متوجه خواهید شد که یک عدد را در آن قرار می‌دهید و یک `String` به شما برمی‌گرداند. این آسان است، اما شاید ما کنجکاو باشیم و بخواهیم چیزهای بیشتری ببینیم. اگر روی Source کلیک کنید می‌توانید این را ببینید:
 
-fn main() {
-    use TimeOfDay::*;
-    let mut character_fear = 10.0; // Start Simon with 10
-
-    let mut daytime = change_fear(Day); // Make four closures here to call every time we want to change Simon's fear.
-    let mut sunset = change_fear(Sunset);
-    let mut night = change_fear(Night);
-    let mut morning = change_fear(Dawn);
-
-    character_fear = daytime(character_fear); // Call the closures on Simon's fear. They give a message and change the fear number.
-                                              // In real life we would have a Character struct and use it as a method instead,
-                                              // like this: character_fear.daytime()
-    character_fear = sunset(character_fear);
-    character_fear = night(character_fear);
-    character_fear = morning(character_fear);
+```rust
+// 🚧
+pub fn with_capacity(capacity: usize) -> String {
+    String { vec: Vec::with_capacity(capacity) }
 }
 ```
 
-این را چاپ می‌کند:
+جالب است! اکنون می‌توانید ببینید که یک `String` نوعی `Vec` است. و در واقع یک `String` وکتوری از بایت `u8` است که شاید دانستن آن برایتان جالب باشد. هرچند برای استفاده از متد `with_capacity` نیازی به دانستن آن نداشتید، به همین خاطر فقط در صورت کلیک رویSource آن را مشاهده خواهید کرد. بنابراین اگر سند جزییات زیادی را توضیح نداده، اما شما می‌خواهید بیشتر بدانید، کلیک بر روی Source ایده خوبی است.
 
-```text
-What a nice day. Maybe put your feet up and rest a bit.
-Your fear is now 2
-The sun is almost down! This is no good.
-Your fear is now 2.8
-What a horrible night to have a curse.
-Your fear is now 14
-The morning sun has vanquished the horrible night. You no longer feel afraid.
-Your fear is now 7
-```
+## اطلاعات در مورد traitها
+
+بخش مهم مستندات برای یک trait(ویژگی) «Required Methods» یا «متدهای مورد نیاز» در سمت چپ است. اگر Required Methods را مشاهده کردید، احتمالا به این معنی است که خودتان باید متد را بنویسید. برای مثال، اگر یادتان باشد، برای `Iterator` باید متد `.next()` را خودمان می‌نوشتیم. یا برای `From` باید متد `.from()` را خودمان بنویسیم.
+
+اما برخی از traitها را می‌توان تنها با یک **attribute** یا **خاصیت** پیاده‌سازی کرد، مانند آنچه در `#[derive(Debug)]` می‌بینیم. `Debug` به متد `.fmt()` نیاز دارد، اما ما معمولا فقط از `#[derive(Debug)]` استفاده می‌کنیم مگر اینکه خودتان بخواهید این کار را انجام دهید. به همین دلیل است که مستندات `std::fmt::Debug` می‌گوید که «به طور کلی، شما باید فقط یک پیاده سازی Debug را derive(استخراج) کنید.»
 
 
